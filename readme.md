@@ -11,6 +11,7 @@
 [![Kapsam](https://img.shields.io/badge/KAPSAM-374_Disiplin-18453B?style=for-the-badge&logo=rocket)](./SUMMARY.md)
 [![Kademeler](https://img.shields.io/badge/KADEMELER-2618_Mod%C3%BCl-6f42c1?style=for-the-badge&logo=diagram)](./SUMMARY.md)
 [![Monograflar](https://img.shields.io/badge/MONOGRAFLAR-30_Derin_Arastirma-ff69b4?style=for-the-badge&logo=googlescholar&logoColor=white)](./assets/curriculum_index.json)
+[![Lisans](https://img.shields.io/badge/L%C4%B0SANS-MIT-2ea44f?style=for-the-badge&logo=open-source-initiative&logoColor=white)](./LICENSE)
 
 ---
 
@@ -31,6 +32,20 @@
 
 ---
 
+## 🧭 HIZLI ERİŞİM HARİTASI (İÇİNDEKİLER)
+
+| Bölüm | Odak Alanı | Bölüm | Odak Alanı |
+| :--- | :--- | :--- | :--- |
+| 📜 [Manifesto](#-evrensel-akil-ve-bireysel-egemenlik-manifestosu) | Epistemik vizyon & bireysel egemenlik | 🏗️ [Sistem Mimarisi](#%EF%B8%8F-uaos-sistem-mimarisi-ve-depo-topolojisi) | Katmanlı mimari & dizin yapısı |
+| 🏛️ [Polimatlar Panteonu](#%EF%B8%8F-büyük-düşünürler-ve-polimatlar-panteonu-the-polymath-pantheon) | 8 alanda büyük düşünürlerden seçkiler | ⏳ [Medeniyet Kronolojisi](#-epistemik-medeniyet-ve-bilim-kronolojisi) | Antik Çağ'dan Yapay Zeka Çağı'na |
+| 🧠 [Zihinsel Modeller](#-zihinsel-modeller-ve-polimatik-düşünce-alet-çantasi) | 16 temel akıl yürütme ve karar modeli | 📜 [10 Epistemik Aksiyom](#-polimatin-10-epistemik-aksiyomu) | Polimatik düşünce ilkeleri |
+| ⚙️ [7-Kademeli Protokol](#%EF%B8%8F-sistematik-yapi-7-kademeli-standartlaştirilmiş-protokol-00-06) | `00-06` müfredat ve üretim omurgası | 🛤️ [Öğrenme Rotaları](#%EF%B8%8F-disiplinlerarasi-polimatik-öğrenme-rotalari) | 6 yüksek kaldıraçlı sentez yolu |
+| 📊 [Konteyner Dağılımı](#-21-tematik-konteyner-dağilimi-ve-istatistiksel-matris) | 21 fakülte, 374 disiplin analizi | 📖 [Evrensel Disiplin Matrisi](#-the-universal-discipline-matrix-374-bölüm--2618-kademe) | 3 sütunlu açık erişim arşivi |
+| 🔍 [CLI & Otomasyon](#-müfredat-disiplin-ve-araştirma-tarama-motoru-cli) | Terminal arama, ağaç & indeksleme | 🔬 [30 Master Monograf](#-uaos-ileri-akademik-ve-teknolojik-araştirma-monograflari-30-master-eser) | İleri düzey bilimsel araştırmalar |
+| ⏱️ [Çalışma Metodolojisi](#-sistematik-öğrenme--bilişsel-kaldiraç-metodolojileri) | Deep Work, PKM, Feynman & haftalık ritim | 🗺️ [Yol Haritası & SSS](#%EF%B8%8F-proje-yol-haritasi-roadmap) | Fazlar, atıf (BibTeX) & katkı |
+
+---
+
 ## 📜 EVRENSEL AKIL VE BİREYSEL EGEMENLİK MANİFESTOSU
 
 **University Courses (UC)**; sıradan bir ders notu arşivi veya pasif bir dokümantasyon havuzu değildir. **Yüksek Kaldıraçlı Bireyin (Solopreneur Polymath) Zihinsel Karargâhı, Bilişsel İşletim Sistemi ve Epistemik Sermaye Mimarisi**dir.
@@ -38,6 +53,82 @@
 Bilginin hızla çoğaldığı ama derinliğin, odaklanmanın ve sentez gücünün aşındığı modern bilgi çağında, asıl üstünlük bilginin ham hacminde değil; onun **bütüncül kavranışında, felsefi temellendirilişinde, zihinsel modellerle sentezlenmesinde ve somut katma değere dönüştürülme mimarisindedir.**
 
 Eğitimi tek tip kalıpların, hantal bürokratik duvarların ve dar uzmanlaşma tuzaklarının ötesine taşıyarak; **İslam Altın Çağı'nın polimatik dehasını, Rönesans'ın evrensel araştırma merakını ve modern bilişim çağının yüksek teknoloji disiplinini** tek bir epistemik çatı altında birleştiriyoruz.
+
+> [!IMPORTANT]
+> **Neden Bir "Akademik İşletim Sistemi"?**  
+> Geleneksel eğitim modeli bireyi dar bir dikey koridora hapseder. UAOS ise her disiplini aynı 7-kademeli arayüzle (`00-06`) standartlaştırır; böylece bir yazılım mühendisi biyoinformatik veya hukuk teorisine, bir hekim makine öğrenmesi veya sistem mühendisliğine sıfır sürtünmeyle geçiş yapabilir.
+
+---
+
+## 🏗️ UAOS SİSTEM MİMARİSİ VE DEPO TOPOLOJİSİ
+
+UAOS, insan bilgisini hem insanlar hem de yapay zeka ajanları/otomasyon araçları tarafından okunabilir, doğrulanabilir ve indekslenebilir bir graf yapısında organize eder:
+
+```mermaid
+flowchart TB
+    subgraph L1["1. Epistemik Çekirdek"]
+        M1["Manifesto & 10 Aksiyom"]
+        M2["16 Zihinsel Model"]
+        M3["Polimatlar Panteonu"]
+    end
+
+    subgraph L2["2. Evrensel Disiplin Matrisi"]
+        C1["21 Tematik Konteyner"]
+        C2["374 Akademik & Teknik Disiplin"]
+        C3["2618 Modüler Kademe (00-06)"]
+        C1 --> C2 --> C3
+    end
+
+    subgraph L3["3. Sınır Araştırma Katmanı"]
+        R1["30 İleri Araştırma Monografı"]
+        R2["LaTeX Modeller & Referans Algoritmalar"]
+        R1 --> R2
+    end
+
+    subgraph L4["4. Otomasyon, İndeksleme & Doğrulama"]
+        A1["scripts/manage_repo.py"]
+        A2["scripts/search_curriculum.py (CLI)"]
+        A3["assets/curriculum_index.json"]
+        A4["CI/CD: .github/workflows/validate.yml"]
+        A1 --> A3
+        A2 --> A3
+        A4 --> A1
+    end
+
+    L1 --> L2
+    L2 --> L3
+    L3 --> L4
+```
+
+### 📂 Depo Dizin Topolojisi
+
+```text
+university-courses/
+├── readme.md                              # Evrensel Akademik İşletim Sistemi ana rehberi (otomatik senkronize)
+├── SUMMARY.md                             # Tüm 21 konteyner ve 374 disiplinin tam hiyerarşik haritası
+├── CITATION.cff                           # Akademik atıf üstverisi (Citation File Format 1.2.0)
+├── CONTRIBUTING.md / CODE_OF_CONDUCT.md   # Katkı protokolü ve topluluk etik ilkeleri
+├── .github/workflows/validate.yml         # CI/CD otomatik bütünlük, indeks ve README doğrulama hattı
+├── assets/
+│   ├── uaos_hero_banner.png               # Polimatik gözlemevi temalı ana görsel
+│   └── curriculum_index.json              # Makine tarafından okunabilir tam müfredat & monograf indeksi
+├── scripts/
+│   ├── manage_repo.py                     # Merkezi doğrulama, istatistik, SUMMARY/README/indeks üretim paketi
+│   ├── search_curriculum.py               # Yüksek hızlı CLI arama, kademe ağacı ve monograf okuyucu
+│   ├── generate_encyclopedic_readme.py    # Ansiklopedik README üretim motoru
+│   ├── generate_summary.py                # SUMMARY.md harita üreteci
+│   └── final_sanity_check.py              # 21 konteyner / 374 disiplin / 2618 kademe bütünlük denetleyicisi
+└── <21_tematik_konteyner>/
+    └── <disiplin_adi>/
+        ├── README.md                      # Disiplin vizyonu, yol haritası ve kaynakça
+        ├── 00_Akademik_Hazirlik_ve_Dil/
+        ├── 01_Temel_Bilimler_ve_Giris/
+        ├── 02_Alan_Dersleri/
+        ├── 03_Secmeli_ve_Ileri_Uygulama/
+        ├── 04_Arastirma_ve_Bitirme/       # İleri araştırma monografları (arastirma_*.md) & AR-GE sentezleri
+        ├── 05_Lisansustu_ve_Akademik_Kariyer/
+        └── 06_Sertifikasyon_ve_Endustriyel_Standartlar/
+```
 
 ---
 
@@ -120,6 +211,21 @@ Eğitimi tek tip kalıpların, hantal bürokratik duvarların ve dar uzmanlaşma
 
 ---
 
+## ⏳ EPİSTEMİK MEDENİYET VE BİLİM KRONOLOJİSİ
+
+UAOS bilgi mimarisi, insanlığın beş bin yıllık birikimini kesintisiz bir akıl zinciri olarak görür:
+
+| Dönem | Tarih Aralığı | Epistemik Kırılma | Öncü Polimatlar & Kurumlar |
+| :--- | :---: | :--- | :--- |
+| **Antik Çağ & Klasik Bilgelik** | MÖ 3000 – MS 500 | Geometri, biçimsel mantık, tıp etiği, devlet felsefesi | Thales, Pisagor, Hipokrat, Sokrates, Platon, Aristoteles, Öklid, Arşimet |
+| **İslam Altın Çağı & Beytü'l-Hikme** | 8. – 14. Yüzyıl | Cebir, algoritmik düşünce, deneysel optik, sibernetik mekanizmalar, tarih sosyolojisi | El-Hârizmî, El-Kindî, El-Fârâbî, İbn-i Heysem, El-Bîrûnî, İbn-i Sînâ, El-Cezerî, İbn-i Haldun |
+| **Rönesans & Bilimsel Devrim** | 15. – 17. Yüzyıl | Gözlemsel astronomi, kalkülüs, mekanik yasalar, sanat-bilim sentezi | Ali Kuşçu, Leonardo da Vinci, Mimar Sinan, Kopernik, Galileo, Kepler, Descartes, Newton, Leibniz |
+| **Aydınlanma & Endüstriyel Çağ** | 18. – 19. Yüzyıl | Termodinamik, elektromanyetizma, evrim teorisi, modern kimya ve iktisat | Euler, Gauss, Lavoisier, Faraday, Maxwell, Darwin, Mendel, Ada Lovelace, Nikola Tesla |
+| **Kuantum & Bilişim Çağı** | 20. Yüzyıl | Görelilik, kuantum mekaniği, hesaplama kuramı, enformasyon teorisi, moleküler biyoloji | Einstein, Dirac, Turing, von Neumann, Shannon, Wiener, Feynman, Cahit Arf, Aziz Sancar |
+| **Polimatik Yapay Zeka Çağı (UAOS)** | 21. Yüzyıl | Büyük dil modelleri, nöroteknoloji, sentetik biyoloji, kuantum hesaplama ve bireysel kaldıraç | Açık bilim toplulukları, otonom araştırma sistemleri ve Solopreneur Polymath mimarisi |
+
+---
+
 ## 🌟 TARİHİN BÜYÜK POLİMATLARININ ZİHİNSEL İLKELERİ
 
 Evrensel dehaların düşünme ve üretme yöntemleri, bu repo mimarisinin ilham kaynağıdır:
@@ -143,29 +249,39 @@ graph TD
     *   *Connessione:* Görünüşte alakasız alanlar (anatomi, hidrolik, resim, müzik, harp sanatı) arasında yapısal örüntüler kurma.
 *   **2. İbn-i Sînâ Modeli (Ansiklopedik Epistemoloji & Sentez):**
     *   Tıbbi gözlem ile Aristo mantığını ve metafiziği sentezleyerek dönemin tüm bilgisini *El-Kânûn fî't-Tıbb* ve *Kitâbü'ş-Şifâ* ile modülerleştirdi.
-*   **3. Gottfried Wilhelm Leibniz Modeli (Evrensel Karakteristika):**
+*   **3. El-Bîrûnî Modeli (Karşılaştırmalı Ampirik Doğrulama):**
+    *   Astronomi, jeodezi, farmakoloji ve kültür tarihini önyargısız gözlem, hassas ölçüm ve çapraz kaynak doğrulamasıyla birleştirdi.
+*   **4. Gottfried Wilhelm Leibniz Modeli (Evrensel Karakteristika):**
     *   Matematiksel kalkülüsü, felsefi monadolojiyi ve ikili sayı sistemini (binary) tek bir evrensel sembolik dil potasında eritti.
-*   **4. Johann Wolfgang von Goethe Modeli (Morfolojik Düşünce):**
+*   **5. Johann Wolfgang von Goethe Modeli (Morfolojik Düşünce):**
     *   Edebiyat şaheserleri üretirken aynı zamanda bitki morfolojisi, anatomi ve renk teorisi üzerine çığır açan bilimsel eserler verdi.
-*   **5. Nikola Tesla Modeli (Zihinsel Simülasyon & Prototipleme):**
+*   **6. Nikola Tesla Modeli (Zihinsel Simülasyon & Prototipleme):**
     *   Fikirleri fiziksel olarak üretmeden önce zihninde 3 boyutlu çalıştırıp aşınma paylarına kadar test etme yeteneği.
 
 ---
 
 ## 🧠 ZİHİNSEL MODELLER VE POLİMATİK DÜŞÜNCE ALET ÇANTASI
 
-Modern polimatın zihinsel alet çantasında yer alan temel akıl yürütme modelleri:
+Modern polimatın karar alma, problem çözme ve sistem tasarımı için kullandığı 16 temel akıl yürütme modeli:
 
-| Zihinsel Model | Açıklama | Temsilci Düşünür |
-| :--- | :--- | :--- |
-| **First Principles (İlk İlkeler)** | Bir problemi kabullerden değil, temel doğa gerçeklerinden sıfırdan kurma | Aristoteles, Elon Musk |
-| **Second-Order Thinking** | "Ve sonra ne olacak?" sorusuyla kararların dolaylı sonuçlarını analiz etme | Howard Marks, Frédéric Bastiat |
-| **Inversion (Tersine Çevirme)** | Başarıyı nasıl elde edeceğini değil, başarısızlıktan nasıl kaçınacağını planlama | Carl Jacobi, Charlie Munger |
-| **Systems Thinking (Sistem Düşüncesi)** | Parçaları değil, aralarındaki geri besleme döngülerini ve dinamikleri anlama | Norbert Wiener, Donella Meadows |
-| **Occam's Razor (Ockham'ın Usturası)** | Eşit geçerlilikteki hipotezlerden en az varsayım içerenini tercih etme | William of Ockham |
-| **Antifragility (Antikırılganlık)** | Şok ve stres altında kırılmak yerine güçlenen yapılar inşa etme | Nassim Nicholas Taleb |
-| **Pareto İlkesi (80/20 Kuralı)** | Sonuçların %80'inin girdilerin %20'sinden kaynaklandığı kaldıraç odağı | Vilfredo Pareto |
-| **Circle of Competence** | Gerçekte bildiğin ile bildiğini sandığın arasındaki sınırı net çizme | Warren Buffett, Richard Feynman |
+| # | Zihinsel Model | Açıklama | Temsilci Düşünür |
+| :---: | :--- | :--- | :--- |
+| **01** | **First Principles (İlk İlkeler)** | Bir problemi kabullerden değil, temel doğa gerçeklerinden sıfırdan kurma | Aristoteles, Elon Musk |
+| **02** | **Second-Order Thinking** | "Ve sonra ne olacak?" sorusuyla kararların dolaylı ve uzun vadeli sonuçlarını analiz etme | Howard Marks, Frédéric Bastiat |
+| **03** | **Inversion (Tersine Çevirme)** | Başarıyı nasıl elde edeceğini değil, başarısızlıktan nasıl kaçınacağını planlama | Carl Jacobi, Charlie Munger |
+| **04** | **Systems Thinking (Sistem Düşüncesi)** | Parçaları tekil değil, geri besleme döngüleri ve gecikmeler üzerinden anlama | Norbert Wiener, Donella Meadows |
+| **05** | **Occam's Razor (Ockham'ın Usturası)** | Eşit geçerlilikteki hipotezlerden en az varsayım içerenini tercih etme | William of Ockham |
+| **06** | **Antifragility (Antikırılganlık)** | Şok, belirsizlik ve stres altında kırılmak yerine güçlenen yapılar inşa etme | Nassim Nicholas Taleb |
+| **07** | **Pareto İlkesi (80/20 Kuralı)** | Sonuçların %80'inin girdilerin %20'sinden kaynaklandığı yüksek kaldıraç odağı | Vilfredo Pareto |
+| **08** | **Circle of Competence** | Gerçekte bildiğin ile bildiğini sandığın arasındaki sınırı dürüstçe çizme | Warren Buffett, Richard Feynman |
+| **09** | **Bayesian Updating** | Yeni kanıtlar geldikçe inanç ve hipotez olasılıklarını sistematik olarak güncelleme | Thomas Bayes, Pierre-Simon Laplace |
+| **10** | **Game Theory & Nash Dengesi** | Çok aktörlü stratejik ortamlarda teşvikleri ve denge noktalarını modelleme | John von Neumann, John Nash |
+| **11** | **Entropi & Termodinamik Sınır** | Her sistemin bakım ve enerji girişi olmadan düzensizliğe sürüklendiğini kavrama | Rudolf Clausius, Ludwig Boltzmann |
+| **12** | **Lindy Etkisi** | Yüzyıllardır ayakta kalan fikir, kitap ve ilkelerin gelecekte de kalıcı olma olasılığı | Benoit Mandelbrot, Nassim Taleb |
+| **13** | **Harita Bölge Değildir** | Her model ve soyutlama gerçeğin basitleştirilmiş bir temsilidir; sınırları unutulmamalıdır | Alfred Korzybski |
+| **14** | **Chesterton'ın Çiti** | Bir kurumun veya kuralın neden var olduğunu anlamadan onu yıkmaktan kaçınma | G. K. Chesterton |
+| **15** | **Kaldıraç ve Bileşik Etki** | Kod, medya, bilgi ve sermayenin zaman içinde üstel büyüme üreten bileşik dinamikleri | Arşimet, Naval Ravikant |
+| **16** | **Yanlışlanabilirlik (Falsifiability)** | Bir iddianın bilimsel olabilmesi için hangi deneyle çürütülebileceğinin tanımlı olması | Karl Popper |
 
 ---
 
@@ -203,13 +319,60 @@ graph LR
     style G fill:#D4AF37,stroke:#333,stroke-width:2px,color:#000
 ```
 
-1. **`00 — Akademik Hazırlık ve Dil`**: Terminoloji, metodolojik kurulum ve küresel dil yetkinliği.
-2. **`01 — Temel Bilimler ve Giriş`**: Aksiyomatik prensipler, doğa kanunları ve kuramsal omurga.
-3. **`02 — Alan Dersleri ve Pratik`**: Disiplinin çekirdek müfredatı, laboratuvar ve problem çözümleri.
-4. **`03 — Seçmeli & İleri Uzmanlık`**: Niş alanlar, derinleşme modülleri ve mikro-uzmanlıklar.
-5. **`04 — Araştırma, AR-GE ve Sentez`**: Özgün projeler, açık kaynak kodlama ve Proof-of-Concept üretimi.
-6. **`05 — Lisansüstü ve Akademik Kariyer`**: Literatür taraması, tez çalışmaları ve akademik yayın hazırlığı.
-7. **`06 — Sertifikasyon ve Endüstriyel Standartlar`**: Uluslararası akreditasyonlar, ISO/IEEE normları ve sektörel yetkinlik.
+| Kademe | Dizin Standardı | Hedef Yetkinlik | Somut Çıktı / Artefakt | Bilişsel Yöntem |
+| :---: | :--- | :--- | :--- | :--- |
+| **00** | `00_Akademik_Hazirlik_ve_Dil` | Terminoloji, akademik dil ve çalışma ortamı kurulumu | Kavram sözlüğü, araç zinciri, okuma listesi | Aktif Okuma & Zettelkasten |
+| **01** | `01_Temel_Bilimler_ve_Giris` | Aksiyomatik prensipler, doğa kanunları ve kuramsal omurga | Kavram haritaları, temel ispat ve problem setleri | İlk İlkeler (First Principles) |
+| **02** | `02_Alan_Dersleri` | Disiplinin çekirdek müfredatı ve laboratuvar pratiği | Uygulamalı ödevler, simülasyonlar, saha notları | Feynman Tekniği & Pratik |
+| **03** | `03_Secmeli_ve_Ileri_Uygulama` | Niş alanlar, mikro-uzmanlık ve disiplinlerarası köprüler | İleri düzey vaka analizleri, özel modül tasarımları | Karşılaştırmalı Sentez |
+| **04** | `04_Arastirma_ve_Bitirme` | Özgün AR-GE, açık kaynak kodlama ve PoC üretimi | Araştırma monografı (`arastirma_*.md`), çalışan prototip | Derin Çalışma (Deep Work) |
+| **05** | `05_Lisansustu_ve_Akademik_Kariyer` | Sistematik literatür taraması, tez ve hakemli yayın | Makale taslağı, referans veritabanı, seminer sunumu | Hakemli Eleştiri & Metodoloji |
+| **06** | `06_Sertifikasyon_ve_Endustriyel_Standartlar` | Uluslararası akreditasyonlar, ISO/IEEE normları ve saha hakimiyeti | Endüstriyel sertifika, üretim standardı, portfolyo | Ölçümleme & Sürekli Denetim |
+
+---
+
+## 🛤️ DİSİPLİNLERARASI POLİMATİK ÖĞRENME ROTALARI
+
+Tek bir fakülteye sıkışmadan, yüksek kaldıraçlı sentez becerisi kazanmak isteyenler için UAOS içindeki doğrudan bağlantılı 6 örnek polimatik rota:
+
+| Rota | Hedef Profil | Önerilen Disiplin Zinciri (Doğrudan Erişim) |
+| :--- | :--- | :--- |
+| **🤖 1. Yapay Zeka & Bilişsel Sistemler** | AI Mimarisi & AGI Araştırmacısı | [Matematik](./temel_bilimler/matematik/) ➔ [Bilgisayar Müh.](./meta_muhendislik/bilgisayar_muhendisligi/) ➔ [Yapay Zeka & Veri Müh.](./meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/) ➔ [BCI](./ozel_arastirma_alanlari/bci/) ➔ [Psikoloji](./sosyal_ve_beseri_bilimler/psikoloji/) ➔ [Felsefe](./sosyal_ve_beseri_bilimler/felsefe/) |
+| **🚀 2. Uzay, Havacılık & İleri Enerji** | Derin Teknoloji (Deep-Tech) Mühendisi | [Fizik](./temel_bilimler/fizik/) ➔ [Astronomi & Uzay](./temel_bilimler/astronomi_ve_uzay_bilimleri/) ➔ [Havacılık & Uzay Müh.](./meta_muhendislik/havacilik_ve_uzay_muhendisligi/) ➔ [Kontrol & Otomasyon](./meta_muhendislik/kontrol_ve_otomasyon_muhendisligi/) ➔ [Nükleer Enerji](./meta_muhendislik/nukleer_enerji_muhendisligi/) ➔ [Uzay Madenciliği](./ozel_arastirma_alanlari/uzay_madenciligi_ve_lojistigi/) |
+| **🛡️ 3. Siber Egemenlik & Stratejik Savunma** | Siber Savunma & Kriptografi Uzmanı | [Yazılım Müh.](./meta_muhendislik/yazilim_muhendisligi/) ➔ [Siber Güvenlik Müh.](./meta_muhendislik/siber_guvenlik_muhendisligi/) ➔ [Kuantum Kriptografi](./ozel_arastirma_alanlari/kuantum_iletisim_ve_kriptografi/) ➔ [Elektronik Harp](./askeri_bilimler_ve_savunma_teknolojileri/siber_savunma_ve_elektronik_harp/) ➔ [OSINT İleri](./ozel_arastirma_alanlari/osint_ileri_seviye/) ➔ [Hukuk & AI Etiği](./ozel_arastirma_alanlari/hukuk_ve_ai_etigi/) |
+| **🧬 4. Biyoteknoloji & Longevity** | Hesaplamalı Biyoloji & Hassas Tıp | [Biyoloji](./temel_bilimler/biyoloji/) ➔ [Kimya](./temel_bilimler/kimya/) ➔ [Moleküler Biyoloji](./saglik/molekuler_biyoloji_ve_genetik/) ➔ [Biyoinformatik](./ozel_arastirma_alanlari/biyoinformatik/) ➔ [Biyomedikal Müh.](./meta_muhendislik/biyomedikal_muhendisligi/) ➔ [Bio-Hacking & Longevity](./ozel_arastirma_alanlari/bio_hacking_ve_longevity/) ➔ [Tıp](./saglik/tip/) |
+| **💼 5. Solopreneur Kaldıraç & Fintek** | Bağımsız Kurucu & Sistem Stratejisti | [İktisat](./sosyal_ve_beseri_bilimler/iktisat/) ➔ [Finans Müh.](./meta_muhendislik/finans_muhendisligi/) ➔ [Fintek AI](./ozel_arastirma_alanlari/fintek_ai/) ➔ [Blokzincir & Web3](./ozel_arastirma_alanlari/blokzincir_ve_web3/) ➔ [Monk Mode](./meta_yetkinlikler_ve_gelisim/monk_mode_disiplin_sistemi/) ➔ [Müzakere & İkna](./meta_yetkinlikler_ve_gelisim/muzakere_ve_ikna_sanati/) |
+| **🏛️ 6. Medeniyet, Estetik & Mekân** | Tasarım Filozofu & Kültürel Mimar | [Tarih](./sosyal_ve_beseri_bilimler/tarih/) ➔ [Zihin Mimarisi](./epistemik/zihin_mimarisi/) ➔ [Mimarlık](./mimarlik_ve_tasarim/mimarlik/) ➔ [Şehir & Bölge Planlama](./mimarlik_ve_tasarim/sehir_ve_bolge_planlama/) ➔ [Endüstriyel Tasarım](./mimarlik_ve_tasarim/endustriyel_tasarim/) ➔ [Sanat Tarihi](./sosyal_ve_beseri_bilimler/sanat_tarihi/) |
+
+---
+
+## 📊 21 TEMATİK KONTEYNER DAĞILIMI VE İSTATİSTİKSEL MATRİS
+
+Aşağıdaki dağılım tablosu depo dizin yapısından dinamik olarak doğrulanmaktadır (**21 Konteyner · 374 Disiplin · 2618 Kademe · 30 Monograf**):
+
+| Sıra | Tematik Konteyner / Fakülte | Disiplin | Kademe (00-06) | Monograf | Pay | Temel Kapsam & Uzmanlık Odağı |
+| :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| **01** | [📋 Mesleki Yüksekokul & Uygulamalı Teknik Disiplinler](./on_lisans_programlari/) | **72** | 504 | 0 | %19.3 | Uygulamalı teknik uzmanlık, klinik teknikerlik, endüstriyel üretim ve mesleki saha becerileri |
+| **02** | [🛠️ Mühendislik & İleri Teknoloji Bilimleri](./meta_muhendislik/) | **64** | 448 | 9 | %17.1 | Bilgisayar, yapay zeka, havacılık, nükleer, biyomedikal, mekatronik ve ileri mühendislik bilimleri |
+| **03** | [⚖️ Sosyal, Beşeri, İdari & Davranışsal Bilimler](./sosyal_ve_beseri_bilimler/) | **39** | 273 | 3 | %10.4 | İktisat, psikoloji, sosyoloji, tarih, felsefe, uluslararası ilişkiler ve yönetim bilişim sistemleri |
+| **04** | [🔬 Özel Araştırma, Füzyon & Sınır Disiplinler](./ozel_arastirma_alanlari/) | **39** | 273 | 8 | %10.4 | Kuantum mühendisliği, BCI, longevity, Web3/zk-SNARKs, fintek AI, uzay madenciliği ve iklim teknolojileri |
+| **05** | [🩺 Sağlık Bilimleri, Klinik Tıp & Yaşam](./saglik/) | **30** | 210 | 1 | %8.0 | Klinik tıp, eczacılık, moleküler genetik, biyomedikal güvenlik, rehabilitasyon ve hassas tıp |
+| **06** | [📚 Filoloji, Dilbilim & Dünya Edebiyatı](./edebiyat_ve_diller/) | **17** | 119 | 0 | %4.5 | Dünya dilleri, karşılaştırmalı edebiyat, antik filoloji, çeviribilim ve dilbilimsel çözümleme |
+| **07** | [🎓 Eğitim Fakültesi, Pedagoji & Didaktik](./ogretmenlik/) | **16** | 112 | 0 | %4.3 | Pedagoji, eğitim teknolojileri, didaktik, özel eğitim ve rehberlik-psikolojik danışmanlık |
+| **08** | [🏛️ Mimarlık, Tasarım & Mekânsal Şehircilik](./mimarlik_ve_tasarim/) | **15** | 105 | 1 | %4.0 | Mekânsal tasarım, şehircilik, endüstriyel tasarım, görsel iletişim ve hesaplamalı mimarlık |
+| **09** | [🚀 Kariyer, Portfolyo, Standartlar & Sertifikasyon](./kariyer_ve_sertifikasyonlar/) | **12** | 84 | 0 | %3.2 | Bulut mimarisi (AWS/Azure/GCP), siber güvenlik, finans (CFA), proje yönetimi (PMP) ve dil akreditasyonları |
+| **10** | [🧪 Temel Fen Bilimleri (Fizik, Kimya, Matematik)](./temel_bilimler/) | **12** | 84 | 5 | %3.2 | Matematik, kuramsal fizik, kuantum kimyası, yapısal biyoloji, astronomi ve istatistik |
+| **11** | [🌱 Tarım, Ziraat, Biyosistem & Doğa Bilimleri](./tarim_ve_ziraat_bilimleri/) | **8** | 56 | 0 | %2.1 | Toprak bilimi, bitki koruma, biyolojik ıslah, zootekni ve sürdürülebilir agro-ekosistemler |
+| **12** | [🏅 Spor Bilimleri, Kinetik & Fiziksel Performans](./spor_bilimleri/) | **8** | 56 | 0 | %2.1 | Kinetik performans, antrenman bilimi, biyomekanik, rekreasyon ve spor yöneticiliği |
+| **13** | [🖼️ Güzel Sanatlar, Estetik & Görsel Kültür](./guzel_sanatlar/) | **8** | 56 | 0 | %2.1 | Estetik felsefesi, görsel sanatlar, geleneksel zanaat, fotoğraf ve dijital sahne sanatları |
+| **14** | [🧠 Meta-Zihin, Otonom İrade & Bilişsel Disiplin](./meta_yetkinlikler_ve_gelisim/) | **8** | 56 | 0 | %2.1 | Stoisizm, Monk Mode disiplini, hızlı öğrenme, finansal okuryazarlık ve stratejik müzakere |
+| **15** | [🏨 Turizm, Ağırlama & Gastronomi Sanatı](./turizm_ve_gastronomi/) | **7** | 49 | 0 | %1.9 | Gastronomi bilimi, kahve mühendisliği, ağırlama işletmeciliği ve uluslararası turizm stratejileri |
+| **16** | [⚔️ Savunma Sanayii, Harp Doktrini & Askeri Strateji](./askeri_bilimler_ve_savunma_teknolojileri/) | **6** | 42 | 1 | %1.6 | Harp doktrini, elektronik harp, siber savunma, istihbarat analizi ve stratejik komuta-kontrol |
+| **17** | [📡 İletişim, Medya Ekolojisi & Dijital Anlatı](./iletisim/) | **4** | 28 | 0 | %1.1 | Medya ekolojisi, gazetecilik, dijital anlatı, halkla ilişkiler ve görsel-işitsel yayıncılık |
+| **18** | [👁️ Epistemik Vizyon & Bilgi Felsefesi](./epistemik/) | **3** | 21 | 1 | %0.8 | Bilgi ontolojisi, felsefi sorgulama, zihin mimarisi ve ikinci beyin (PKM) temelleri |
+| **19** | [📂 Genel Metodoloji, Arşiv & Ortak Alanlar](./genel/) | **3** | 21 | 0 | %0.8 | Afet yönetimi, uluslararası akademik değişim ve profesyonel iş hayatına geçiş metodolojisi |
+| **20** | [⚖️ Adalet, Hukuk Kuramı & Yasal Düzen](./hukuk_bilimi/) | **2** | 14 | 1 | %0.5 | Anayasa, özel/kamu hukuku, deniz hukuku, yapay zeka hukuku ve algoritmik sorumluluk |
+| **21** | [📚 İlahiyat, Dinler Tarihi & Karşılaştırmalı Felsefe](./ilahiyat_ve_din/) | **1** | 7 | 0 | %0.3 | Karşılaştırmalı dinler tarihi, kelam, felsefi teoloji ve kadim hikmet geleneği |
 
 ---
 
@@ -708,9 +871,22 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 ## 🔍 MÜFREDAT, DİSİPLİN VE ARAŞTIRMA TARAMA MOTORU (CLI)
 
-Depoda bulunan **21 Konteyner, 374 Disiplin, 2.618 Modüler Kademe ve 30 İleri Araştırma Monografı**; entegre ve yüksek performanslı CLI aracı `scripts/search_curriculum.py` ile anında aranabilir, filtrelenebilir, kademe ağaçları incelenebilir ve doğrudan terminal üzerinden okunabilir.
+Depoda bulunan **21 Konteyner, 374 Disiplin, 2,618 Modüler Kademe ve 30 İleri Araştırma Monografı**; entegre ve yüksek performanslı CLI araçları (`scripts/search_curriculum.py` ve `scripts/manage_repo.py`) ile anında aranabilir, filtrelenebilir, kademe ağaçları incelenebilir ve doğrudan terminal üzerinden okunabilir.
 
-### ⚡ Temel CLI Komutları:
+### 🚀 Hızlı Başlangıç ve Yerel Kurulum
+```bash
+# 1. Depoyu yerel makinenize klonlayın
+git clone https://github.com/bahattinyunus/university-courses.git
+cd university-courses
+
+# 2. Python 3.10+ kurulu olduğunu doğrulayın (harici bağımlılık gerektirmez)
+python --version
+
+# 3. Depo bütünlüğünü ve tüm 2618 kademeyi doğrulayın
+python scripts/manage_repo.py --verify
+```
+
+### ⚡ Temel CLI ve Yönetim Komutları
 ```bash
 # 1. Genel depo istatistikleri ve fakülte/disiplin dağılımı
 python scripts/search_curriculum.py --stats
@@ -729,6 +905,9 @@ python scripts/search_curriculum.py "kuantum"
 
 # 6. İnteraktif arama ve gezinme modunu başlat
 python scripts/search_curriculum.py --interactive
+
+# 7. Tüm indeksleri, SUMMARY.md ve readme.md dosyalarını senkronize et
+python scripts/manage_repo.py --build-all
 ```
 
 ---
@@ -785,16 +964,25 @@ Bu kütüphanedeki verimi en üst düzeye çıkarmak için kanıtlanmış biliş
 *   **Derin Çalışma (Deep Work & Monk Mode):** Dikkat dağıtıcı uyaranları tamamen susturarak bilişsel akış (Flow State) durumunda kesintisiz odak blokları oluşturun.
 *   **Solopreneur Kaldıraç Matrisi:** Öğrendiğiniz her soyut teoriyi, sıfır marjinal maliyetle çoğaltılabilen yazılıma, açık kaynak araca veya dijital esere dönüştürün.
 
+### ⏱️ Haftalık Polimatik Çalışma Ritmi (Örnek Şablon)
+
+| Zaman Bloğu | Odak Modu | UAOS Kademesi | Somut Üretim Hedefi |
+| :--- | :--- | :---: | :--- |
+| **Pazartesi – Çarşamba (Sabah)** | Deep Work (90+90 dk) | `01` – `02` | Ana dikey disiplinde kuram, problem çözümü ve kod/laboratuvar pratiği |
+| **Perşembe – Cuma (Sabah)** | Sentez & Prototipleme | `03` – `04` | Açık kaynak PoC, simülasyon veya araştırma monografı taslağı |
+| **Cumartesi (Sabah)** | Yatay Polimatik Keşif | `00` – `01` | İkincil bir fakülteden (felsefe, hukuk, biyoloji, iktisat) çapraz okuma |
+| **Pazar (Akşam)** | Arşivleme & Retrospektif | `05` – `06` | Zettelkasten bağlantıları, Anki kartları ve haftalık bilgi denetimi |
+
 ---
 
 ## 🗺️ PROJE YOL HARİTASI (ROADMAP)
 
 - [x] **Faz 1:** Temel mühendislik ve bilim disiplinlerinin 7-kademeli iskeletinin oluşturulması.
 - [x] **Faz 2:** Universal Discipline Matrix (374 Akademik Alan / 2618 Kademe) entegrasyonu.
-- [x] **Faz 3:** CI/CD otomatik repo bütünlüğü ve indeks doğrulama test hattı.
+- [x] **Faz 3:** CI/CD otomatik repo bütünlüğü ve indeks doğrulama test hattı (`.github/workflows/validate.yml`).
 - [x] **Faz 4:** Polimatik zihinsel modeller, düşünürler panteonu ve felsefi aksiyomların mimariye kazandırılması.
 - [x] **Faz 5:** İnteraktif CLI arama ve ağaç görselleştirme motoru (`scripts/search_curriculum.py`) ve 30 derin akademik araştırma monografı (`assets/curriculum_index.json`).
-- [ ] **Faz 6:** Uluslararası çok dilli akademik genişleme.
+- [ ] **Faz 6:** Uluslararası çok dilli akademik genişleme ve etkileşimli bilgi grafiği arayüzü.
 
 ---
 
@@ -808,6 +996,36 @@ Bu kütüphanedeki verimi en üst düzeye çıkarmak için kanıtlanmış biliş
 
 **S: Bir disiplini çalışırken 7 kademeyi nasıl takip etmeliyim?**  
 **C:** `00` ile terminoloji ve dil hazırlığını tamamlayın; `01` ve `02` ile teorik ve çekirdek müfredatı hazmedin; `03` ile niş alanlarda derinleşip `04` ve `06` ile somut açık kaynak projeler ve endüstriyel sertifikasyonlarla süreci taçlandırın.
+
+**S: CLI araçlarını çalıştırmak için ekstra paket kurmam gerekiyor mu?**  
+**C:** Hayır. `scripts/search_curriculum.py` ve `scripts/manage_repo.py` yalnızca Python standart kütüphanesi ile çalışacak şekilde sıfır bağımlılıkla (zero-dependency) tasarlanmıştır.
+
+**S: Yeni bir disiplin veya araştırma monografı nasıl ekleyebilirim?**  
+**C:** İlgili disiplinin `04_Arastirma_ve_Bitirme/` klasörüne `arastirma_<konu>.md` formatında monografınızı ekledikten sonra `python scripts/manage_repo.py --build-all` komutunu çalıştırarak tüm indeksleri ve bütünlük testlerini güncelleyip Pull Request gönderebilirsiniz.
+
+**S: Bu depoyu Obsidian veya Notion gibi İkinci Beyin (PKM) araçlarıyla kullanabilir miyim?**  
+**C:** Evet. Depo tamamen düz Markdown (`.md`) dosyalarından oluştuğu için doğrudan bir Obsidian kasası (Vault) olarak açılabilir, graf görünümünde (Graph View) gezilebilir ve kişisel notlarınızla çatallanarak (fork) özelleştirilebilir.
+
+**S: Akademik çalışmalarımda UAOS'a nasıl atıf verebilirim?**  
+**C:** Depo kök dizinindeki [CITATION.cff](./CITATION.cff) dosyasını veya aşağıdaki BibTeX kaydını doğrudan kullanabilirsiniz.
+
+---
+
+## 📚 AKADEMİK ATIF (CITATION)
+
+Bu akademik işletim sistemini, müfredat mimarisini veya araştırma monograflarını çalışmalarınızda kullanırsanız aşağıdaki şekilde atıf verebilirsiniz:
+
+```bibtex
+@dataset{cetin_2026_uaos,
+  author       = {Çetin, Bahattin Yunus},
+  title        = {University Courses (UC): Evrensel Akademik İşletim Sistemi \& Solopreneur Bilgi Mimarisi},
+  year         = {2026},
+  version      = {4.6.0},
+  publisher    = {GitHub},
+  url          = {https://github.com/bahattinyunus/university-courses},
+  license      = {MIT}
+}
+```
 
 ---
 
