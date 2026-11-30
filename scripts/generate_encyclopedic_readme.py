@@ -170,6 +170,10 @@ Eğitimi tek tip kalıpların, hantal bürokratik duvarların ve dar uzmanlaşma
 
 ## 🏗️ UAOS SİSTEM MİMARİSİ VE DEPO TOPOLOJİSİ
 
+<div align="center">
+  <img src="assets/uaos_system_architecture.jpg" alt="UAOS Sistem Mimarisi ve Bilgi Kalesi" width="100%" />
+</div>
+
 UAOS, insan bilgisini hem insanlar hem de yapay zeka ajanları/otomasyon araçları tarafından okunabilir, doğrulanabilir ve indekslenebilir bir graf yapısında organize eder:
 
 ```mermaid
@@ -219,6 +223,10 @@ university-courses/
 ├── .github/workflows/validate.yml         # CI/CD otomatik bütünlük, indeks ve README doğrulama hattı
 ├── assets/
 │   ├── uaos_hero_banner.png               # Polimatik gözlemevi temalı ana görsel
+│   ├── uaos_system_architecture.jpg       # 4 katmanlı bilgi kalesi mimari görseli
+│   ├── uaos_polymath_pantheon.jpg         # Polimatlar Panteonu tematik illüstrasyonu
+│   ├── uaos_7_tier_protocol.jpg           # 7-kademeli (00-06) protokol kulesi görseli
+│   ├── uaos_monographs_lab.jpg            # İleri araştırma monografları laboratuvar görseli
 │   └── curriculum_index.json              # Makine tarafından okunabilir tam müfredat & monograf indeksi
 ├── scripts/
 │   ├── manage_repo.py                     # Merkezi doğrulama, istatistik, SUMMARY/README/indeks üretim paketi
@@ -242,10 +250,15 @@ university-courses/
 
 ## 🏛️ BÜYÜK DÜŞÜNÜRLER VE POLİMATLAR PANTEONU (THE POLYMATH PANTHEON)
 
+<div align="center">
+  <img src="assets/uaos_polymath_pantheon.jpg" alt="Büyük Düşünürler ve Polimatlar Panteonu" width="100%" />
+</div>
+
 > *“Bütün bilimler birbirine bağlıdır; biri tam kavranmadan diğeri hakkıyla anlaşılamaz.”* — **Roger Bacon**
 
 ### 1. 🧪 Bilim, Matematik ve Doğa Felsefesi
 *   > *“Matematik, doğanın gizli kalmış armonisini insan aklına tercüme eden ilahi dildir.”* — **Leonhard Euler**
+*   > *“Matematik bilimlerin kraliçesi, sayılar teorisi ise matematiğin kraliçesidir.”* — **Carl Friedrich Gauss**
 *   > *“Doğa kanunları öylesine kusursuz bir simetriye sahiptir ki, onları keşfetmek adeta bir ibadettir.”* — **Johannes Kepler**
 *   > *“Fizikte önemli olan gerçeği bulmaktır, popüler olanı değil.”* — **Richard Feynman**
 *   > *“Evren, matematiksel bir düşünceden ibarettir.”* — **Sir James Jeans**
@@ -254,6 +267,8 @@ university-courses/
 *   > *“Bilim yapmak sadece zeka işi değildir; bilakis büyük bir tutku, disiplin ve fedakarlık gerektirir.”* — **Aziz Sancar**
 *   > *“Hayatta hiçbir şeyden korkmayın, yalnızca anlamaya çalışın. Şimdi daha fazlasını anlama ve daha az korkma zamanıdır.”* — **Marie Curie**
 *   > *“Bana bir dayanak noktası verin, dünyayı yerinden oynatayım.”* — **Arşimet (Archimedes)**
+*   > *“Hakikati arayan kişi, okuduklarına hemen inanmamalı; aksine onları kendi aklı ve deneyiyle acımasızca sınamalıdır.”* — **İbn-i Heysem (Alhazen)**
+*   > *“Doğadaki her simetri, arkasında bir korunum yasası gizler.”* — **Emmy Noether**
 
 ### 2. 👁️ Epistemoloji, Mantık ve Zihin Mimarisi
 *   > *“Zihin doldurulacak bir kap değil, tutuşturulacak bir meşaledir.”* — **Plutarkhos**
@@ -265,6 +280,8 @@ university-courses/
 *   > *“Özgürlük, aklın zorunlulukları kavraması ve ona göre eylemesidir.”* — **Baruch Spinoza**
 *   > *“Bilim yanılabilir teorilerin cesurca öne sürülmesi ve onların acımasızca sınanması sürecidir.”* — **Karl Popper**
 *   > *“Bildiğim tek şey, hiçbir şey bilmediğimdir.”* — **Sokrates**
+*   > *“İlim, ilim bilmektir; ilim kendin bilmektir. Sen kendini bilmezsin, ya nice okumaktır.”* — **Yunus Emre**
+*   > *“Hayatta en hakiki mürşit ilimdir, fendir.”* — **Mustafa Kemal Atatürk**
 
 ### 3. ⚙️ Mühendislik, Sibernetik ve Hesaplama Zekası
 *   > *“Makineler düşünebilir mi sorusu, denizaltılar yüzebilir mi sorusu kadar anlamsızdır.”* — **Edsger W. Dijkstra**
@@ -276,6 +293,9 @@ university-courses/
 *   > *“Basit bir mekanizma tasarlamak karmaşık bir mekanizma tasarlamaktan yüz kat daha fazla zeka ister.”* — **El-Cezerî**
 *   > *“Mühendislik, kaynakların sınırlı olduğu bir dünyada hayal gücünü gerçeğe dönüştürme disiplinidir.”* — **John von Neumann**
 *   > *“Biz makineleri biçimlendiririz, sonra da makineler bizi biçimlendirir.”* — **Norbert Wiener**
+*   > *“Analitik Motor, cebirin dokuma tezgahının çiçek ve yaprakları dokuduğu gibi, cebirsel örüntüleri dokur.”* — **Ada Lovelace**
+*   > *“Hesaplama sanatının amacı sayılar değil, içgörüdür.”* — **Richard Hamming**
+*   > *“Şu an benim zamanım geldiyse, insanlık için tasarladığım her şeyi gerçeğe dönüştüreceğim; gelecek benimdir.”* — **Nikola Tesla**
 
 ### 4. ⚔️ Strateji, İrade ve Bilişsel Disiplin (Stoic & Strategic Mastery)
 *   > *“Dış olayları kontrol edemezsin, ama kendi zihnini ve tepkilerini her an kontrol edebilirsin.”* — **Marcus Aurelius**
@@ -287,6 +307,8 @@ university-courses/
 *   > *“Zihni sakinleştirmeden dünyayı fethedemezsiniz; en büyük savaş kendi dürtülerinizle yapılandır.”* — **Seneca**
 *   > *“Beni öldürmeyen şey, beni daha güçlü kılar.”* — **Friedrich Nietzsche**
 *   > *“Savaşta kuvvetten çok muhakeme, hırstan çok sükunet kazandırır.”* — **Carl von Clausewitz**
+*   > *“İmkanın sınırını görmek için imkansızı denemek gerekir.”* — **Fatih Sultan Mehmet**
+*   > *“Rüzgar mumu söndürür ama yangını körükler; kırılgan olmayan sistemler kaostan beslenir.”* — **Nassim Nicholas Taleb**
 
 ### 5. 🌌 Kozmoloji, Evren ve Varlık Düzeni
 *   > *“Bir yerlerde inanılmaz bir şey keşfedilmeyi bekliyor.”* — **Carl Sagan**
@@ -295,6 +317,7 @@ university-courses/
 *   > *“Göklerin ilmi aklın kanatlarıdır; insan yıldızlara baktıkça kendi hakiki yerini idrak eder.”* — **Ali Kuşçu**
 *   > *“Hakikat zamanın kızıdır; otoritenin değil.”* — **Giordano Bruno**
 *   > *“Düşünce, bir kıvılcımdan ibarettir sonsuz karanlıkta; lakin her şeyi aydınlatan da o kıvılcımdır.”* — **Henri Poincaré**
+*   > *“Sen okyanusta bir damla değil, bir damlanın içindeki koca okyanussun.”* — **Mevlânâ Celâleddîn-i Rûmî**
 
 ### 6. 🎨 Estetik, Sanat ve Yaratıcı Deha
 *   > *“Sanat, doğanın gizemlerini keşfetme ve görünmeyeni görünür kılma çabasıdır.”* — **Leonardo da Vinci**
@@ -303,6 +326,7 @@ university-courses/
 *   > *“Taşın içindeki heykeli görüyorum; tek yapmam gereken fazlalıkları yontup onu özgür bırakmak.”* — **Michelangelo**
 *   > *“Bilmek yetmez, uygulamalıyız. İstemek yetmez, yapmalıyız.”* — **Johann Wolfgang von Goethe**
 *   > *“Sanatçı, doğanın kölesi değil, onun sırdaşı ve tamamlayıcısıdır.”* — **John Ruskin**
+*   > *“Her bir eserimi, sanki sonsuzluğa mühür vurur gibi sabır, ölçü ve aşkla inşa ettim.”* — **Mimar Sinan**
 
 ### 7. 📜 Medeniyet, Tarihsel Dinamikler ve Toplum Kuramı
 *   > *“Coğrafya kaderdir; lakin toplumların yükselişi ve çöküşü adalet, asabiyet ve üretim dengesine bağlıdır.”* — **İbn-i Haldun**
@@ -310,12 +334,21 @@ university-courses/
 *   > *“İnsan, kendi yarattığı kurumların tutsağı olmamak için sürekli sorgulayan varlıktır.”* — **Max Weber**
 *   > *“İşbölümü ve uzmanlaşma insanlığın zenginliğini artırır; lakin sentez gücü o zenginliğe ruh verir.”* — **Adam Smith**
 *   > *“Medeniyetler dışarıdan fethedilmeden önce içeriden çözülürler.”* — **Arnold Toynbee**
+*   > *“Geçmişini bilmeyen toplumlar, geleceğin rüzgarında savrulmaya mahkumdur.”* — **Halil İnalcık**
 
 ### 8. 🧬 Biyoloji, Yaşamın Kodu ve Adaptasyon
 *   > *“Hayatta kalanlar en güçlüler ya da en zekiler değil; değişime en hızlı ayak uydurabilenlerdir.”* — **Charles Darwin**
 *   > *“Yaşam, entropinin kaosuna karşı düzen ve bilgi inşa etme sanatıdır.”* — **Erwin Schrödinger**
 *   > *“Doğa acele etmez, yine de her şey vaktinde tamamlanır.”* — **Lao Tzu**
 *   > *“Hücrelerimizin her birinde milyarlarca yıllık evrimsel mirasın şifresi saklıdır.”* — **Francis Crick**
+*   > *“Biyoloji mühendislik haline geldiğinde, yaşamın kendisi programlanabilir bir yazılıma dönüşür.”* — **Jennifer Doudna**
+
+### 9. 🚀 Solopreneur Kaldıraç, Özgün Bilgi ve Bağımsız Üretim
+*   > *“İzin gerektirmeyen kaldıraçlar — kod ve medya — siz uyurken bile sizin için çalışan ordulardır.”* — **Naval Ravikant**
+*   > *“Dünyadaki en değerli beceri, kimsenin size öğretemeyeceği özgün bilgiyi (specific knowledge) inşa etmektir.”* — **Paul Graham**
+*   > *“Alanınızda gerçekten önemli problemler üzerinde çalışmıyorsanız, neden zamanınızı harcıyorsunuz?”* — **Richard Hamming**
+*   > *“Rekabet kaybedenler içindir; gerçek değer, kimsenin inşa etmeye cesaret edemediği tekil sentezlerden doğar.”* — **Peter Thiel**
+*   > *“Aletleriniz zihninizin bisikleti olduğunda, tek bir birey koca bir enstitüye bedel olur.”* — **Steve Jobs**
 
 ---
 
@@ -409,6 +442,10 @@ Modern polimatın karar alma, problem çözme ve sistem tasarımı için kulland
 ---
 
 ## ⚙️ SİSTEMATİK YAPI: 7-KADEMELİ STANDARTLAŞTIRILMIŞ PROTOKOL (00-06)
+
+<div align="center">
+  <img src="assets/uaos_7_tier_protocol.jpg" alt="7-Kademeli Standartlaştırılmış Protokol (00-06)" width="100%" />
+</div>
 
 UAOS bünyesindeki her bir bilgi düğümü, çıraklıktan bağımsız üretim ustalığına kadar uzanan 7 kademeli bir omurga ile yönetilir:
 
@@ -552,6 +589,10 @@ python scripts/manage_repo.py --build-all
 
 ## 🔬 UAOS İLERİ AKADEMİK VE TEKNOLOJİK ARAŞTIRMA MONOGRAFLARI ({total_monographs} MASTER ESER)
 
+<div align="center">
+  <img src="assets/uaos_monographs_lab.jpg" alt="UAOS İleri Araştırma Laboratuvarı" width="100%" />
+</div>
+
 Her biri alanın en ileri matematiksel, algoritmik ve kuramsal sınırlarını ele alan, LaTeX denklemleri, Mermaid mimari diyagramları, kanonik kaynakçalar ve somut referans algoritmalar içeren {total_monographs} başyapıt araştırma monografı:
 
 | No | Araştırma Monografı | Disiplin & Konteyner | Odak Alanı & Temel Modeller |
@@ -610,6 +651,18 @@ Bu kütüphanedeki verimi en üst düzeye çıkarmak için kanıtlanmış biliş
 | **Perşembe – Cuma (Sabah)** | Sentez & Prototipleme | `03` – `04` | Açık kaynak PoC, simülasyon veya araştırma monografı taslağı |
 | **Cumartesi (Sabah)** | Yatay Polimatik Keşif | `00` – `01` | İkincil bir fakülteden (felsefe, hukuk, biyoloji, iktisat) çapraz okuma |
 | **Pazar (Akşam)** | Arşivleme & Retrospektif | `05` – `06` | Zettelkasten bağlantıları, Anki kartları ve haftalık bilgi denetimi |
+
+### 🏛️ Uzmanlık Geometrisi & 4 Kaldıraç Katmanı
+
+| Uzmanlık Profili | Yapısı | UAOS Karşılığı | Stratejik Avantajı |
+| :--- | :--- | :--- | :--- |
+| **I-Tipi (Dar Uzman)** | Tek dikey sütun | 1 Disiplin (`00–06`) | Standart kurumsal rol; teknolojik kırılmalara karşı kırılgan |
+| **T-Tipi (Genelci Uzman)** | 1 derin dikey + geniş yatay | 1 Ana + 5 Yardımcı (`00–01`) | Disiplinlerarası iletişim ve sistem mimarisi kurma gücü |
+| **Π-Tipi (Çift Çekirdekli Polimat)** | 2 derin dikey + geniş yatay | 2 Tam Disiplin (`00–06`) + Sentez | Alanların kesişiminde tekel değer üretimi (ör. Yapay Zeka × Biyoloji) |
+| **M-Tipi (Solopreneur Polymath)** | Çoklu derin sütun + otomasyon | 3+ Disiplin + CLI & Araştırma | Tek başına bir Ar-Ge enstitüsü ve ürün stüdyosu ölçeğinde çıktı |
+
+> [!NOTE]
+> **4 Kaldıraç Katmanı:** Bilgi tek başına statiktir; kaldıraçla birleştiğinde üstel etki doğurur. UAOS çıktılarınızı şu dört eksende somutlaştırın: **1) Kod & Otomasyon** (sıfır marjinal maliyetli yazılımlar), **2) Açık Bilim & Medya** (monograflar, teknik makaleler, eğitim serileri), **3) Epistemik Sermaye** (Zettelkasten ağları ve patent/standart üretimi), **4) Topluluk & Kurumsal Mimari** (açık kaynak ekosistemler).
 
 ---
 
