@@ -42,7 +42,7 @@
 
 | Bölüm | Odak Alanı | Bölüm | Odak Alanı |
 | :--- | :--- | :--- | :--- |
-| 📜 [Manifesto](#-evrensel-akil-ve-bireysel-egemenlik-manifestosu) | Epistemik vizyon & bireysel egemenlik | 🏗️ [Sistem Mimarisi](#%EF%B8%8F-uaos-sistem-mimarisi) | 4 katmanlı mimari & otomasyon hattı |
+| 📜 [Manifesto](#-evrensel-akil-ve-bireysel-egemenlik-manifestosu) | Epistemik vizyon & bireysel egemenlik | 📚 [Akademik Atıf & Katkı](#-akademik-atif-citation) | BibTeX, katkı & MIT lisansı |
 | 🏛️ [Polimatlar Panteonu](#%EF%B8%8F-büyük-düşünürler-ve-polimatlar-panteonu-the-polymath-pantheon) | 8 alanda büyük düşünürlerden seçkiler | ⏳ [Medeniyet Kronolojisi](#-epistemik-medeniyet-ve-bilim-kronolojisi) | Antik Çağ'dan Yapay Zeka Çağı'na |
 | 🧠 [Zihinsel Modeller](#-zihinsel-modeller-ve-polimatik-düşünce-alet-çantasi) | 16 temel akıl yürütme ve karar modeli | 📜 [10 Epistemik Aksiyom](#-polimatin-10-epistemik-aksiyomu) | Polimatik düşünce ilkeleri |
 | ⚙️ [7-Kademeli Protokol](#%EF%B8%8F-sistematik-yapi-7-kademeli-standartlaştirilmiş-protokol-00-06) | `00-06` müfredat ve üretim omurgası | 🛤️ [Öğrenme Rotaları](#%EF%B8%8F-disiplinlerarasi-polimatik-öğrenme-rotalari) | 6 yüksek kaldıraçlı sentez yolu |
@@ -63,53 +63,6 @@ Eğitimi tek tip kalıpların, hantal bürokratik duvarların ve dar uzmanlaşma
 > [!IMPORTANT]
 > **Neden Bir "Akademik İşletim Sistemi"?**  
 > Geleneksel eğitim modeli bireyi dar bir dikey koridora hapseder. UAOS ise her disiplini aynı 7-kademeli arayüzle (`00-06`) standartlaştırır; böylece bir yazılım mühendisi biyoinformatik veya hukuk teorisine, bir hekim makine öğrenmesi veya sistem mühendisliğine sıfır sürtünmeyle geçiş yapabilir.
-
----
-
-## 🏗️ UAOS SİSTEM MİMARİSİ
-
-<div align="center">
-  <img src="assets/uaos_system_architecture.jpg" alt="UAOS Sistem Mimarisi ve Bilgi Kalesi" width="100%" />
-  <sub><i>UAOS 4 Katmanlı Bilgi Kalesi: Epistemik Çekirdek, Evrensel Disiplin Matrisi, Sınır Araştırma Katmanı ve Otomasyon Motoru.</i></sub>
-</div>
-
-UAOS, insan bilgisini hem insanlar hem de yapay zeka ajanları/otomasyon araçları tarafından okunabilir, doğrulanabilir ve indekslenebilir bir graf yapısında organize eder:
-
-```mermaid
-flowchart TB
-    subgraph L1["1. Epistemik Çekirdek"]
-        M1["Manifesto & 10 Aksiyom"]
-        M2["16 Zihinsel Model"]
-        M3["Polimatlar Panteonu"]
-    end
-
-    subgraph L2["2. Evrensel Disiplin Matrisi"]
-        C1["21 Tematik Konteyner"]
-        C2["374 Akademik & Teknik Disiplin"]
-        C3["2618 Modüler Kademe (00-06)"]
-        C1 --> C2 --> C3
-    end
-
-    subgraph L3["3. Sınır Araştırma Katmanı"]
-        R1["30 İleri Araştırma Monografı"]
-        R2["LaTeX Modeller & Referans Algoritmalar"]
-        R1 --> R2
-    end
-
-    subgraph L4["4. Otomasyon, İndeksleme & Doğrulama"]
-        A1["scripts/manage_repo.py"]
-        A2["scripts/search_curriculum.py (CLI)"]
-        A3["assets/curriculum_index.json"]
-        A4["CI/CD: .github/workflows/validate.yml"]
-        A1 --> A3
-        A2 --> A3
-        A4 --> A1
-    end
-
-    L1 --> L2
-    L2 --> L3
-    L3 --> L4
-```
 
 ---
 
