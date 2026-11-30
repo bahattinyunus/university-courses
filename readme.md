@@ -117,7 +117,10 @@ university-courses/
 │   ├── uaos_hero_banner.png               # Polimatik gözlemevi temalı ana görsel
 │   ├── uaos_system_architecture.jpg       # 4 katmanlı bilgi kalesi mimari görseli
 │   ├── uaos_polymath_pantheon.jpg         # Polimatlar Panteonu tematik illüstrasyonu
+│   ├── uaos_civilization_timeline.jpg     # Epistemik medeniyet ve bilim kronolojisi panoraması
+│   ├── uaos_mental_models.jpg             # Zihinsel modeller ve bilişsel alet çantası görseli
 │   ├── uaos_7_tier_protocol.jpg           # 7-kademeli (00-06) protokol kulesi görseli
+│   ├── uaos_discipline_matrix.jpg         # Evrensel Disiplin Matrisi göksel kütüphane mandalası
 │   ├── uaos_monographs_lab.jpg            # İleri araştırma monografları laboratuvar görseli
 │   └── curriculum_index.json              # Makine tarafından okunabilir tam müfredat & monograf indeksi
 ├── scripts/
@@ -246,6 +249,10 @@ university-courses/
 
 ## ⏳ EPİSTEMİK MEDENİYET VE BİLİM KRONOLOJİSİ
 
+<div align="center">
+  <img src="assets/uaos_civilization_timeline.jpg" alt="Epistemik Medeniyet ve Bilim Kronolojisi" width="100%" />
+</div>
+
 UAOS bilgi mimarisi, insanlığın beş bin yıllık birikimini kesintisiz bir akıl zinciri olarak görür:
 
 | Dönem | Tarih Aralığı | Epistemik Kırılma | Öncü Polimatlar & Kurumlar |
@@ -294,6 +301,10 @@ graph TD
 ---
 
 ## 🧠 ZİHİNSEL MODELLER VE POLİMATİK DÜŞÜNCE ALET ÇANTASI
+
+<div align="center">
+  <img src="assets/uaos_mental_models.jpg" alt="Zihinsel Modeller ve Polimatik Düşünce Alet Çantası" width="100%" />
+</div>
 
 Modern polimatın karar alma, problem çözme ve sistem tasarımı için kullandığı 16 temel akıl yürütme modeli:
 
@@ -414,6 +425,10 @@ Aşağıdaki dağılım tablosu depo dizin yapısından dinamik olarak doğrulan
 ---
 
 ## 📖 THE UNIVERSAL DISCIPLINE MATRIX (374 BÖLÜM / 2618 KADEME)
+
+<div align="center">
+  <img src="assets/uaos_discipline_matrix.jpg" alt="Evrensel Disiplin Matrisi — Göksel Kütüphane Mandalası" width="100%" />
+</div>
 
 Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yapılandırılmış 3-sütunlu ızgarada listelenmiştir.
 
