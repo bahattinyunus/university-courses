@@ -46,8 +46,7 @@
 | 🏛️ [Polimatlar Panteonu](#%EF%B8%8F-büyük-düşünürler-ve-polimatlar-panteonu-the-polymath-pantheon) | 8 alanda büyük düşünürlerden seçkiler | ⏳ [Medeniyet Kronolojisi](#-epistemik-medeniyet-ve-bilim-kronolojisi) | Antik Çağ'dan Yapay Zeka Çağı'na |
 | 🧠 [Zihinsel Modeller](#-zihinsel-modeller-ve-polimatik-düşünce-alet-çantasi) | 16 temel akıl yürütme ve karar modeli | 📜 [10 Epistemik Aksiyom](#-polimatin-10-epistemik-aksiyomu) | Polimatik düşünce ilkeleri |
 | 🌟 [Polimat İlkeleri](#-tarihin-büyük-polimatlarinin-zihinsel-ilkeleri) | 6 tarihsel sentez ve düşünce modeli | 🛤️ [Öğrenme Rotaları](#%EF%B8%8F-disiplinlerarasi-polimatik-öğrenme-rotalari) | 6 yüksek kaldıraçlı sentez yolu |
-| 📊 [Konteyner Dağılımı](#-21-tematik-konteyner-dağilimi-ve-istatistiksel-matris) | 21 fakülte, 374 disiplin analizi | 📖 [Evrensel Disiplin Matrisi](#-the-universal-discipline-matrix-374-bölüm--2618-kademe) | 3 sütunlu açık erişim arşivi |
-| 🔍 [CLI & Otomasyon](#-müfredat-disiplin-ve-araştirma-tarama-motoru-cli) | Terminal arama, ağaç & indeksleme | 🔬 [30 Master Monograf](#-uaos-ileri-akademik-ve-teknolojik-araştirma-monograflari-30-master-eser) | İleri düzey bilimsel araştırmalar |
+| 📖 [Evrensel Disiplin Matrisi](#-the-universal-discipline-matrix-374-bölüm--2618-kademe) | 3 sütunlu açık erişim arşivi | 🔬 [30 Master Monograf](#-uaos-ileri-akademik-ve-teknolojik-araştirma-monograflari-30-master-eser) | İleri düzey bilimsel araştırmalar |
 | ⏱️ [Çalışma Metodolojisi](#-sistematik-öğrenme--bilişsel-kaldiraç-metodolojileri) | Deep Work, PKM, Feynman & haftalık ritim | 🗺️ [Yol Haritası & SSS](#%EF%B8%8F-proje-yol-haritasi-roadmap) | Fazlar, atıf (BibTeX) & katkı |
 
 ---
@@ -282,36 +281,6 @@ Tek bir fakülteye sıkışmadan, yüksek kaldıraçlı sentez becerisi kazanmak
 | **🧬 4. Biyoteknoloji & Longevity** | Hesaplamalı Biyoloji & Hassas Tıp | [Biyoloji](./temel_bilimler/biyoloji/) ➔ [Kimya](./temel_bilimler/kimya/) ➔ [Moleküler Biyoloji](./saglik/molekuler_biyoloji_ve_genetik/) ➔ [Biyoinformatik](./ozel_arastirma_alanlari/biyoinformatik/) ➔ [Biyomedikal Müh.](./meta_muhendislik/biyomedikal_muhendisligi/) ➔ [Bio-Hacking & Longevity](./ozel_arastirma_alanlari/bio_hacking_ve_longevity/) ➔ [Tıp](./saglik/tip/) |
 | **💼 5. Solopreneur Kaldıraç & Fintek** | Bağımsız Kurucu & Sistem Stratejisti | [İktisat](./sosyal_ve_beseri_bilimler/iktisat/) ➔ [Finans Müh.](./meta_muhendislik/finans_muhendisligi/) ➔ [Fintek AI](./ozel_arastirma_alanlari/fintek_ai/) ➔ [Blokzincir & Web3](./ozel_arastirma_alanlari/blokzincir_ve_web3/) ➔ [Monk Mode](./meta_yetkinlikler_ve_gelisim/monk_mode_disiplin_sistemi/) ➔ [Müzakere & İkna](./meta_yetkinlikler_ve_gelisim/muzakere_ve_ikna_sanati/) |
 | **🏛️ 6. Medeniyet, Estetik & Mekân** | Tasarım Filozofu & Kültürel Mimar | [Tarih](./sosyal_ve_beseri_bilimler/tarih/) ➔ [Zihin Mimarisi](./epistemik/zihin_mimarisi/) ➔ [Mimarlık](./mimarlik_ve_tasarim/mimarlik/) ➔ [Şehir & Bölge Planlama](./mimarlik_ve_tasarim/sehir_ve_bolge_planlama/) ➔ [Endüstriyel Tasarım](./mimarlik_ve_tasarim/endustriyel_tasarim/) ➔ [Sanat Tarihi](./sosyal_ve_beseri_bilimler/sanat_tarihi/) |
-
----
-
-## 📊 21 TEMATİK KONTEYNER DAĞILIMI VE İSTATİSTİKSEL MATRİS
-
-Aşağıdaki dağılım tablosu depo dizin yapısından dinamik olarak doğrulanmaktadır (**21 Konteyner · 374 Disiplin · 2618 Kademe · 30 Monograf**):
-
-| Sıra | Tematik Konteyner / Fakülte | Disiplin | Kademe (00-06) | Monograf | Pay | Temel Kapsam & Uzmanlık Odağı |
-| :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| **01** | [📋 Mesleki Yüksekokul & Uygulamalı Teknik Disiplinler](./on_lisans_programlari/) | **72** | 504 | 0 | %19.3 | Uygulamalı teknik uzmanlık, klinik teknikerlik, endüstriyel üretim ve mesleki saha becerileri |
-| **02** | [🛠️ Mühendislik & İleri Teknoloji Bilimleri](./meta_muhendislik/) | **64** | 448 | 9 | %17.1 | Bilgisayar, yapay zeka, havacılık, nükleer, biyomedikal, mekatronik ve ileri mühendislik bilimleri |
-| **03** | [⚖️ Sosyal, Beşeri, İdari & Davranışsal Bilimler](./sosyal_ve_beseri_bilimler/) | **39** | 273 | 3 | %10.4 | İktisat, psikoloji, sosyoloji, tarih, felsefe, uluslararası ilişkiler ve yönetim bilişim sistemleri |
-| **04** | [🔬 Özel Araştırma, Füzyon & Sınır Disiplinler](./ozel_arastirma_alanlari/) | **39** | 273 | 8 | %10.4 | Kuantum mühendisliği, BCI, longevity, Web3/zk-SNARKs, fintek AI, uzay madenciliği ve iklim teknolojileri |
-| **05** | [🩺 Sağlık Bilimleri, Klinik Tıp & Yaşam](./saglik/) | **30** | 210 | 1 | %8.0 | Klinik tıp, eczacılık, moleküler genetik, biyomedikal güvenlik, rehabilitasyon ve hassas tıp |
-| **06** | [📚 Filoloji, Dilbilim & Dünya Edebiyatı](./edebiyat_ve_diller/) | **17** | 119 | 0 | %4.5 | Dünya dilleri, karşılaştırmalı edebiyat, antik filoloji, çeviribilim ve dilbilimsel çözümleme |
-| **07** | [🎓 Eğitim Fakültesi, Pedagoji & Didaktik](./ogretmenlik/) | **16** | 112 | 0 | %4.3 | Pedagoji, eğitim teknolojileri, didaktik, özel eğitim ve rehberlik-psikolojik danışmanlık |
-| **08** | [🏛️ Mimarlık, Tasarım & Mekânsal Şehircilik](./mimarlik_ve_tasarim/) | **15** | 105 | 1 | %4.0 | Mekânsal tasarım, şehircilik, endüstriyel tasarım, görsel iletişim ve hesaplamalı mimarlık |
-| **09** | [🚀 Kariyer, Portfolyo, Standartlar & Sertifikasyon](./kariyer_ve_sertifikasyonlar/) | **12** | 84 | 0 | %3.2 | Bulut mimarisi (AWS/Azure/GCP), siber güvenlik, finans (CFA), proje yönetimi (PMP) ve dil akreditasyonları |
-| **10** | [🧪 Temel Fen Bilimleri (Fizik, Kimya, Matematik)](./temel_bilimler/) | **12** | 84 | 5 | %3.2 | Matematik, kuramsal fizik, kuantum kimyası, yapısal biyoloji, astronomi ve istatistik |
-| **11** | [🌱 Tarım, Ziraat, Biyosistem & Doğa Bilimleri](./tarim_ve_ziraat_bilimleri/) | **8** | 56 | 0 | %2.1 | Toprak bilimi, bitki koruma, biyolojik ıslah, zootekni ve sürdürülebilir agro-ekosistemler |
-| **12** | [🏅 Spor Bilimleri, Kinetik & Fiziksel Performans](./spor_bilimleri/) | **8** | 56 | 0 | %2.1 | Kinetik performans, antrenman bilimi, biyomekanik, rekreasyon ve spor yöneticiliği |
-| **13** | [🖼️ Güzel Sanatlar, Estetik & Görsel Kültür](./guzel_sanatlar/) | **8** | 56 | 0 | %2.1 | Estetik felsefesi, görsel sanatlar, geleneksel zanaat, fotoğraf ve dijital sahne sanatları |
-| **14** | [🧠 Meta-Zihin, Otonom İrade & Bilişsel Disiplin](./meta_yetkinlikler_ve_gelisim/) | **8** | 56 | 0 | %2.1 | Stoisizm, Monk Mode disiplini, hızlı öğrenme, finansal okuryazarlık ve stratejik müzakere |
-| **15** | [🏨 Turizm, Ağırlama & Gastronomi Sanatı](./turizm_ve_gastronomi/) | **7** | 49 | 0 | %1.9 | Gastronomi bilimi, kahve mühendisliği, ağırlama işletmeciliği ve uluslararası turizm stratejileri |
-| **16** | [⚔️ Savunma Sanayii, Harp Doktrini & Askeri Strateji](./askeri_bilimler_ve_savunma_teknolojileri/) | **6** | 42 | 1 | %1.6 | Harp doktrini, elektronik harp, siber savunma, istihbarat analizi ve stratejik komuta-kontrol |
-| **17** | [📡 İletişim, Medya Ekolojisi & Dijital Anlatı](./iletisim/) | **4** | 28 | 0 | %1.1 | Medya ekolojisi, gazetecilik, dijital anlatı, halkla ilişkiler ve görsel-işitsel yayıncılık |
-| **18** | [👁️ Epistemik Vizyon & Bilgi Felsefesi](./epistemik/) | **3** | 21 | 1 | %0.8 | Bilgi ontolojisi, felsefi sorgulama, zihin mimarisi ve ikinci beyin (PKM) temelleri |
-| **19** | [📂 Genel Metodoloji, Arşiv & Ortak Alanlar](./genel/) | **3** | 21 | 0 | %0.8 | Afet yönetimi, uluslararası akademik değişim ve profesyonel iş hayatına geçiş metodolojisi |
-| **20** | [⚖️ Adalet, Hukuk Kuramı & Yasal Düzen](./hukuk_bilimi/) | **2** | 14 | 1 | %0.5 | Anayasa, özel/kamu hukuku, deniz hukuku, yapay zeka hukuku ve algoritmik sorumluluk |
-| **21** | [📚 İlahiyat, Dinler Tarihi & Karşılaştırmalı Felsefe](./ilahiyat_ve_din/) | **1** | 7 | 0 | %0.3 | Karşılaştırmalı dinler tarihi, kelam, felsefi teoloji ve kadim hikmet geleneği |
 
 ---
 
@@ -810,49 +779,6 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 | [Gastronomi Ve Mutfak Sanatlari](./turizm_ve_gastronomi/gastronomi_ve_mutfak_sanatlari/) | [Kahve Bilimi Ve Mühendisliği](./turizm_ve_gastronomi/kahve_bilimi_ve_muhendisligi/) | [Konaklama İşletmeciligi](./turizm_ve_gastronomi/konaklama_isletmeciligi/) |
 | [Turizm İşletmeciligi](./turizm_ve_gastronomi/turizm_isletmeciligi/) | [Turizm Rehberligi](./turizm_ve_gastronomi/turizm_rehberligi/) | [Uluslararasi Kruvaziyer Yonetimi](./turizm_ve_gastronomi/uluslararasi_kruvaziyer_yonetimi/) |
 | [Yiyecek Icecek İşletmeciligi](./turizm_ve_gastronomi/yiyecek_icecek_isletmeciligi/) |   |   |
-
----
-
-## 🔍 MÜFREDAT, DİSİPLİN VE ARAŞTIRMA TARAMA MOTORU (CLI)
-
-Depoda bulunan **21 Konteyner, 374 Disiplin, 2,618 Modüler Kademe ve 30 İleri Araştırma Monografı**; entegre ve yüksek performanslı CLI araçları (`scripts/search_curriculum.py` ve `scripts/manage_repo.py`) ile anında aranabilir, filtrelenebilir, kademe ağaçları incelenebilir ve doğrudan terminal üzerinden okunabilir.
-
-### 🚀 Hızlı Başlangıç ve Yerel Kurulum
-```bash
-# 1. Depoyu yerel makinenize klonlayın
-git clone https://github.com/bahattinyunus/university-courses.git
-cd university-courses
-
-# 2. Python 3.10+ kurulu olduğunu doğrulayın (harici bağımlılık gerektirmez)
-python --version
-
-# 3. Depo bütünlüğünü ve tüm 2618 kademeyi doğrulayın
-python scripts/manage_repo.py --verify
-```
-
-### ⚡ Temel CLI ve Yönetim Komutları
-```bash
-# 1. Genel depo istatistikleri ve fakülte/disiplin dağılımı
-python scripts/search_curriculum.py --stats
-
-# 2. Tüm 30 araştırma monografını listele
-python scripts/search_curriculum.py --research
-
-# 3. İlgili monografı doğrudan terminalde oku (Örn: No 12 - Yazılım Mühendisliği)
-python scripts/search_curriculum.py --read 12
-
-# 4. Bir disiplinin 7-kademeli ağaç yapısını görselleştir
-python scripts/search_curriculum.py --tree "yazilim_muhendisligi"
-
-# 5. Hızlı kavram veya disiplin araması
-python scripts/search_curriculum.py "kuantum"
-
-# 6. İnteraktif arama ve gezinme modunu başlat
-python scripts/search_curriculum.py --interactive
-
-# 7. Tüm indeksleri, SUMMARY.md ve readme.md dosyalarını senkronize et
-python scripts/manage_repo.py --build-all
-```
 
 ---
 

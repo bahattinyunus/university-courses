@@ -154,8 +154,7 @@ def generate_encyclopedic_readme():
 | 🏛️ [Polimatlar Panteonu](#%EF%B8%8F-büyük-düşünürler-ve-polimatlar-panteonu-the-polymath-pantheon) | 8 alanda büyük düşünürlerden seçkiler | ⏳ [Medeniyet Kronolojisi](#-epistemik-medeniyet-ve-bilim-kronolojisi) | Antik Çağ'dan Yapay Zeka Çağı'na |
 | 🧠 [Zihinsel Modeller](#-zihinsel-modeller-ve-polimatik-düşünce-alet-çantasi) | 16 temel akıl yürütme ve karar modeli | 📜 [10 Epistemik Aksiyom](#-polimatin-10-epistemik-aksiyomu) | Polimatik düşünce ilkeleri |
 | 🌟 [Polimat İlkeleri](#-tarihin-büyük-polimatlarinin-zihinsel-ilkeleri) | 6 tarihsel sentez ve düşünce modeli | 🛤️ [Öğrenme Rotaları](#%EF%B8%8F-disiplinlerarasi-polimatik-öğrenme-rotalari) | 6 yüksek kaldıraçlı sentez yolu |
-| 📊 [Konteyner Dağılımı](#-21-tematik-konteyner-dağilimi-ve-istatistiksel-matris) | {total_containers} fakülte, {total_depts} disiplin analizi | 📖 [Evrensel Disiplin Matrisi](#-the-universal-discipline-matrix-{total_depts}-bölüm--{total_tiers}-kademe) | 3 sütunlu açık erişim arşivi |
-| 🔍 [CLI & Otomasyon](#-müfredat-disiplin-ve-araştirma-tarama-motoru-cli) | Terminal arama, ağaç & indeksleme | 🔬 [{total_monographs} Master Monograf](#-uaos-ileri-akademik-ve-teknolojik-araştirma-monograflari-{total_monographs}-master-eser) | İleri düzey bilimsel araştırmalar |
+| 📖 [Evrensel Disiplin Matrisi](#-the-universal-discipline-matrix-{total_depts}-bölüm--{total_tiers}-kademe) | 3 sütunlu açık erişim arşivi | 🔬 [{total_monographs} Master Monograf](#-uaos-ileri-akademik-ve-teknolojik-araştirma-monograflari-{total_monographs}-master-eser) | İleri düzey bilimsel araştırmalar |
 | ⏱️ [Çalışma Metodolojisi](#-sistematik-öğrenme--bilişsel-kaldiraç-metodolojileri) | Deep Work, PKM, Feynman & haftalık ritim | 🗺️ [Yol Haritası & SSS](#%EF%B8%8F-proje-yol-haritasi-roadmap) | Fazlar, atıf (BibTeX) & katkı |
 
 ---
@@ -393,16 +392,6 @@ Tek bir fakülteye sıkışmadan, yüksek kaldıraçlı sentez becerisi kazanmak
 
 ---
 
-## 📊 {total_containers} TEMATİK KONTEYNER DAĞILIMI VE İSTATİSTİKSEL MATRİS
-
-Aşağıdaki dağılım tablosu depo dizin yapısından dinamik olarak doğrulanmaktadır (**{total_containers} Konteyner · {total_depts} Disiplin · {total_tiers} Kademe · {total_monographs} Monograf**):
-
-| Sıra | Tematik Konteyner / Fakülte | Disiplin | Kademe (00-06) | Monograf | Pay | Temel Kapsam & Uzmanlık Odağı |
-| :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-{container_stats_table}
-
----
-
 ## 📖 THE UNIVERSAL DISCIPLINE MATRIX ({total_depts} BÖLÜM / {total_tiers} KADEME)
 
 <div align="center">
@@ -451,50 +440,7 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
         section += "\n---\n\n"
         body += section
 
-    footer = f"""## 🔍 MÜFREDAT, DİSİPLİN VE ARAŞTIRMA TARAMA MOTORU (CLI)
-
-Depoda bulunan **{total_containers} Konteyner, {total_depts} Disiplin, {total_tiers:,} Modüler Kademe ve {total_monographs} İleri Araştırma Monografı**; entegre ve yüksek performanslı CLI araçları (`scripts/search_curriculum.py` ve `scripts/manage_repo.py`) ile anında aranabilir, filtrelenebilir, kademe ağaçları incelenebilir ve doğrudan terminal üzerinden okunabilir.
-
-### 🚀 Hızlı Başlangıç ve Yerel Kurulum
-```bash
-# 1. Depoyu yerel makinenize klonlayın
-git clone https://github.com/bahattinyunus/university-courses.git
-cd university-courses
-
-# 2. Python 3.10+ kurulu olduğunu doğrulayın (harici bağımlılık gerektirmez)
-python --version
-
-# 3. Depo bütünlüğünü ve tüm 2618 kademeyi doğrulayın
-python scripts/manage_repo.py --verify
-```
-
-### ⚡ Temel CLI ve Yönetim Komutları
-```bash
-# 1. Genel depo istatistikleri ve fakülte/disiplin dağılımı
-python scripts/search_curriculum.py --stats
-
-# 2. Tüm 30 araştırma monografını listele
-python scripts/search_curriculum.py --research
-
-# 3. İlgili monografı doğrudan terminalde oku (Örn: No 12 - Yazılım Mühendisliği)
-python scripts/search_curriculum.py --read 12
-
-# 4. Bir disiplinin 7-kademeli ağaç yapısını görselleştir
-python scripts/search_curriculum.py --tree "yazilim_muhendisligi"
-
-# 5. Hızlı kavram veya disiplin araması
-python scripts/search_curriculum.py "kuantum"
-
-# 6. İnteraktif arama ve gezinme modunu başlat
-python scripts/search_curriculum.py --interactive
-
-# 7. Tüm indeksleri, SUMMARY.md ve readme.md dosyalarını senkronize et
-python scripts/manage_repo.py --build-all
-```
-
----
-
-## 🔬 UAOS İLERİ AKADEMİK VE TEKNOLOJİK ARAŞTIRMA MONOGRAFLARI ({total_monographs} MASTER ESER)
+    footer = f"""## 🔬 UAOS İLERİ AKADEMİK VE TEKNOLOJİK ARAŞTIRMA MONOGRAFLARI ({total_monographs} MASTER ESER)
 
 <div align="center">
   <img src="assets/uaos_monographs_lab.jpg" alt="UAOS İleri Araştırma Laboratuvarı" width="100%" />
