@@ -45,7 +45,7 @@
 | 📜 [Manifesto](#-evrensel-akil-ve-bireysel-egemenlik-manifestosu) | Epistemik vizyon & bireysel egemenlik | 📚 [Akademik Atıf & Katkı](#-akademik-atif-citation) | BibTeX, katkı & MIT lisansı |
 | 🏛️ [Polimatlar Panteonu](#%EF%B8%8F-büyük-düşünürler-ve-polimatlar-panteonu-the-polymath-pantheon) | 8 alanda büyük düşünürlerden seçkiler | ⏳ [Medeniyet Kronolojisi](#-epistemik-medeniyet-ve-bilim-kronolojisi) | Antik Çağ'dan Yapay Zeka Çağı'na |
 | 🧠 [Zihinsel Modeller](#-zihinsel-modeller-ve-polimatik-düşünce-alet-çantasi) | 16 temel akıl yürütme ve karar modeli | 📜 [10 Epistemik Aksiyom](#-polimatin-10-epistemik-aksiyomu) | Polimatik düşünce ilkeleri |
-| ⚙️ [7-Kademeli Protokol](#%EF%B8%8F-sistematik-yapi-7-kademeli-standartlaştirilmiş-protokol-00-06) | `00-06` müfredat ve üretim omurgası | 🛤️ [Öğrenme Rotaları](#%EF%B8%8F-disiplinlerarasi-polimatik-öğrenme-rotalari) | 6 yüksek kaldıraçlı sentez yolu |
+| 🌟 [Polimat İlkeleri](#-tarihin-büyük-polimatlarinin-zihinsel-ilkeleri) | 6 tarihsel sentez ve düşünce modeli | 🛤️ [Öğrenme Rotaları](#%EF%B8%8F-disiplinlerarasi-polimatik-öğrenme-rotalari) | 6 yüksek kaldıraçlı sentez yolu |
 | 📊 [Konteyner Dağılımı](#-21-tematik-konteyner-dağilimi-ve-istatistiksel-matris) | 21 fakülte, 374 disiplin analizi | 📖 [Evrensel Disiplin Matrisi](#-the-universal-discipline-matrix-374-bölüm--2618-kademe) | 3 sütunlu açık erişim arşivi |
 | 🔍 [CLI & Otomasyon](#-müfredat-disiplin-ve-araştirma-tarama-motoru-cli) | Terminal arama, ağaç & indeksleme | 🔬 [30 Master Monograf](#-uaos-ileri-akademik-ve-teknolojik-araştirma-monograflari-30-master-eser) | İleri düzey bilimsel araştırmalar |
 | ⏱️ [Çalışma Metodolojisi](#-sistematik-öğrenme--bilişsel-kaldiraç-metodolojileri) | Deep Work, PKM, Feynman & haftalık ritim | 🗺️ [Yol Haritası & SSS](#%EF%B8%8F-proje-yol-haritasi-roadmap) | Fazlar, atıf (BibTeX) & katkı |
@@ -267,42 +267,6 @@ Modern polimatın karar alma, problem çözme ve sistem tasarımı için kulland
 8. **Aksiyom VIII — Stoik Zihinsel Hakimiyet:** Dış gürültüyü, sosyal onay arayışını ve geçici dikkat tuzaklarını susturun; derin odaklanmaya (Deep Work) sığının.
 9. **Aksiyom IX — Sürekli Not Alma ve İkinci Beyin:** Zihninizi depolama alanı değil, fikir üretme fabrikası olarak kullanın; bilginizi bağlamsal bir ağda arşivleyin.
 10. **Aksiyom X — Alçakgönüllü Merak:** Ne kadar çok bilirseniz bilin, bilmediklerinizin okyanusunda bir damla olduğunuzu unutmayın.
-
----
-
-## ⚙️ SİSTEMATİK YAPI: 7-KADEMELİ STANDARTLAŞTIRILMIŞ PROTOKOL (00-06)
-
-<div align="center">
-  <img src="assets/uaos_7_tier_protocol.jpg" alt="7-Kademeli Standartlaştırılmış Protokol (00-06)" width="100%" />
-  <sub><i>00'dan 06'ya Yükselen Ustalık Kulesi: Çıraklıktan bağımsız Ar-Ge ve endüstriyel egemenliğe.</i></sub>
-</div>
-
-UAOS bünyesindeki her bir bilgi düğümü, çıraklıktan bağımsız üretim ustalığına kadar uzanan 7 kademeli bir omurga ile yönetilir:
-
-> [!TIP]
-> **Bilişsel Yolculuk:** `Veri ➔ Enformasyon ➔ Kuram ➔ Pratik ➔ İleri Uzmanlık ➔ AR-GE / Sentez ➔ Bağımsız Üretim`.
-
-```mermaid
-graph LR
-    A["00: Hazırlık & Dil"] --> B["01: Teorik Temeller"]
-    B --> C["02: Alan Dersleri"]
-    C --> D["03: İleri Uzmanlık"]
-    D --> E["04: AR-GE & Sentez"]
-    E --> F["05: Lisansüstü & Kariyer"]
-    F --> G["06: Standartlar & Hakimiyet"]
-    style A fill:#00A9E0,stroke:#333,stroke-width:2px,color:#fff
-    style G fill:#D4AF37,stroke:#333,stroke-width:2px,color:#000
-```
-
-| Kademe | Dizin Standardı | Hedef Yetkinlik | Somut Çıktı / Artefakt | Bilişsel Yöntem |
-| :---: | :--- | :--- | :--- | :--- |
-| **00** | `00_Akademik_Hazirlik_ve_Dil` | Terminoloji, akademik dil ve çalışma ortamı kurulumu | Kavram sözlüğü, araç zinciri, okuma listesi | Aktif Okuma & Zettelkasten |
-| **01** | `01_Temel_Bilimler_ve_Giris` | Aksiyomatik prensipler, doğa kanunları ve kuramsal omurga | Kavram haritaları, temel ispat ve problem setleri | İlk İlkeler (First Principles) |
-| **02** | `02_Alan_Dersleri` | Disiplinin çekirdek müfredatı ve laboratuvar pratiği | Uygulamalı ödevler, simülasyonlar, saha notları | Feynman Tekniği & Pratik |
-| **03** | `03_Secmeli_ve_Ileri_Uygulama` | Niş alanlar, mikro-uzmanlık ve disiplinlerarası köprüler | İleri düzey vaka analizleri, özel modül tasarımları | Karşılaştırmalı Sentez |
-| **04** | `04_Arastirma_ve_Bitirme` | Özgün AR-GE, açık kaynak kodlama ve PoC üretimi | Araştırma monografı (`arastirma_*.md`), çalışan prototip | Derin Çalışma (Deep Work) |
-| **05** | `05_Lisansustu_ve_Akademik_Kariyer` | Sistematik literatür taraması, tez ve hakemli yayın | Makale taslağı, referans veritabanı, seminer sunumu | Hakemli Eleştiri & Metodoloji |
-| **06** | `06_Sertifikasyon_ve_Endustriyel_Standartlar` | Uluslararası akreditasyonlar, ISO/IEEE normları ve saha hakimiyeti | Endüstriyel sertifika, üretim standardı, portfolyo | Ölçümleme & Sürekli Denetim |
 
 ---
 
