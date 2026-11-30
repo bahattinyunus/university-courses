@@ -121,6 +121,12 @@ def generate_encyclopedic_readme():
 [![Monograflar](https://img.shields.io/badge/MONOGRAFLAR-{total_monographs}_Derin_Arastirma-ff69b4?style=for-the-badge&logo=googlescholar&logoColor=white)](./assets/curriculum_index.json)
 [![Lisans](https://img.shields.io/badge/L%C4%B0SANS-MIT-2ea44f?style=for-the-badge&logo=open-source-initiative&logoColor=white)](./LICENSE)
 
+<br/>
+
+| 🏛️ Tematik Fakülte | 📚 Akademik Disiplin | ⚙️ Modüler Kademe | 🔬 Araştırma Monografı |
+| :---: | :---: | :---: | :---: |
+| **`{total_containers}` Konteyner** | **`{total_depts}` Bölüm** | **`{total_tiers}` Modül (`00–06`)** | **`{total_monographs}` Master Eser** |
+
 ---
 
 > *“Eğer daha uzağı görebildiysem, bu benden önceki devlerin omuzlarında durduğum içindir.”*  
@@ -144,7 +150,7 @@ def generate_encyclopedic_readme():
 
 | Bölüm | Odak Alanı | Bölüm | Odak Alanı |
 | :--- | :--- | :--- | :--- |
-| 📜 [Manifesto](#-evrensel-akil-ve-bireysel-egemenlik-manifestosu) | Epistemik vizyon & bireysel egemenlik | 🏗️ [Sistem Mimarisi](#%EF%B8%8F-uaos-sistem-mimarisi-ve-depo-topolojisi) | Katmanlı mimari & dizin yapısı |
+| 📜 [Manifesto](#-evrensel-akil-ve-bireysel-egemenlik-manifestosu) | Epistemik vizyon & bireysel egemenlik | 🏗️ [Sistem Mimarisi](#%EF%B8%8F-uaos-sistem-mimarisi) | 4 katmanlı mimari & otomasyon hattı |
 | 🏛️ [Polimatlar Panteonu](#%EF%B8%8F-büyük-düşünürler-ve-polimatlar-panteonu-the-polymath-pantheon) | 8 alanda büyük düşünürlerden seçkiler | ⏳ [Medeniyet Kronolojisi](#-epistemik-medeniyet-ve-bilim-kronolojisi) | Antik Çağ'dan Yapay Zeka Çağı'na |
 | 🧠 [Zihinsel Modeller](#-zihinsel-modeller-ve-polimatik-düşünce-alet-çantasi) | 16 temel akıl yürütme ve karar modeli | 📜 [10 Epistemik Aksiyom](#-polimatin-10-epistemik-aksiyomu) | Polimatik düşünce ilkeleri |
 | ⚙️ [7-Kademeli Protokol](#%EF%B8%8F-sistematik-yapi-7-kademeli-standartlaştirilmiş-protokol-00-06) | `00-06` müfredat ve üretim omurgası | 🛤️ [Öğrenme Rotaları](#%EF%B8%8F-disiplinlerarasi-polimatik-öğrenme-rotalari) | 6 yüksek kaldıraçlı sentez yolu |
@@ -168,10 +174,11 @@ Eğitimi tek tip kalıpların, hantal bürokratik duvarların ve dar uzmanlaşma
 
 ---
 
-## 🏗️ UAOS SİSTEM MİMARİSİ VE DEPO TOPOLOJİSİ
+## 🏗️ UAOS SİSTEM MİMARİSİ
 
 <div align="center">
   <img src="assets/uaos_system_architecture.jpg" alt="UAOS Sistem Mimarisi ve Bilgi Kalesi" width="100%" />
+  <sub><i>UAOS 4 Katmanlı Bilgi Kalesi: Epistemik Çekirdek, Evrensel Disiplin Matrisi, Sınır Araştırma Katmanı ve Otomasyon Motoru.</i></sub>
 </div>
 
 UAOS, insan bilgisini hem insanlar hem de yapay zeka ajanları/otomasyon araçları tarafından okunabilir, doğrulanabilir ve indekslenebilir bir graf yapısında organize eder:
@@ -212,49 +219,13 @@ flowchart TB
     L3 --> L4
 ```
 
-### 📂 Depo Dizin Topolojisi
-
-```text
-university-courses/
-├── readme.md                              # Evrensel Akademik İşletim Sistemi ana rehberi (otomatik senkronize)
-├── SUMMARY.md                             # Tüm 21 konteyner ve 374 disiplinin tam hiyerarşik haritası
-├── CITATION.cff                           # Akademik atıf üstverisi (Citation File Format 1.2.0)
-├── CONTRIBUTING.md / CODE_OF_CONDUCT.md   # Katkı protokolü ve topluluk etik ilkeleri
-├── .github/workflows/validate.yml         # CI/CD otomatik bütünlük, indeks ve README doğrulama hattı
-├── assets/
-│   ├── uaos_hero_banner.png               # Polimatik gözlemevi temalı ana görsel
-│   ├── uaos_system_architecture.jpg       # 4 katmanlı bilgi kalesi mimari görseli
-│   ├── uaos_polymath_pantheon.jpg         # Polimatlar Panteonu tematik illüstrasyonu
-│   ├── uaos_civilization_timeline.jpg     # Epistemik medeniyet ve bilim kronolojisi panoraması
-│   ├── uaos_mental_models.jpg             # Zihinsel modeller ve bilişsel alet çantası görseli
-│   ├── uaos_7_tier_protocol.jpg           # 7-kademeli (00-06) protokol kulesi görseli
-│   ├── uaos_discipline_matrix.jpg         # Evrensel Disiplin Matrisi göksel kütüphane mandalası
-│   ├── uaos_monographs_lab.jpg            # İleri araştırma monografları laboratuvar görseli
-│   └── curriculum_index.json              # Makine tarafından okunabilir tam müfredat & monograf indeksi
-├── scripts/
-│   ├── manage_repo.py                     # Merkezi doğrulama, istatistik, SUMMARY/README/indeks üretim paketi
-│   ├── search_curriculum.py               # Yüksek hızlı CLI arama, kademe ağacı ve monograf okuyucu
-│   ├── generate_encyclopedic_readme.py    # Ansiklopedik README üretim motoru
-│   ├── generate_summary.py                # SUMMARY.md harita üreteci
-│   └── final_sanity_check.py              # 21 konteyner / 374 disiplin / 2618 kademe bütünlük denetleyicisi
-└── <21_tematik_konteyner>/
-    └── <disiplin_adi>/
-        ├── README.md                      # Disiplin vizyonu, yol haritası ve kaynakça
-        ├── 00_Akademik_Hazirlik_ve_Dil/
-        ├── 01_Temel_Bilimler_ve_Giris/
-        ├── 02_Alan_Dersleri/
-        ├── 03_Secmeli_ve_Ileri_Uygulama/
-        ├── 04_Arastirma_ve_Bitirme/       # İleri araştırma monografları (arastirma_*.md) & AR-GE sentezleri
-        ├── 05_Lisansustu_ve_Akademik_Kariyer/
-        └── 06_Sertifikasyon_ve_Endustriyel_Standartlar/
-```
-
 ---
 
 ## 🏛️ BÜYÜK DÜŞÜNÜRLER VE POLİMATLAR PANTEONU (THE POLYMATH PANTHEON)
 
 <div align="center">
   <img src="assets/uaos_polymath_pantheon.jpg" alt="Büyük Düşünürler ve Polimatlar Panteonu" width="100%" />
+  <sub><i>Büyük Düşünürler ve Polimatlar Panteonu: Tarihin evrensel dehalarından 9 epistemik alanda seçkin özdeyişler.</i></sub>
 </div>
 
 > *“Bütün bilimler birbirine bağlıdır; biri tam kavranmadan diğeri hakkıyla anlaşılamaz.”* — **Roger Bacon**
@@ -359,6 +330,7 @@ university-courses/
 
 <div align="center">
   <img src="assets/uaos_civilization_timeline.jpg" alt="Epistemik Medeniyet ve Bilim Kronolojisi" width="100%" />
+  <sub><i>Antik Çağ'dan Polimatik Yapay Zeka Çağı'na kesintisiz 5.000 yıllık bilim ve medeniyet nehri.</i></sub>
 </div>
 
 UAOS bilgi mimarisi, insanlığın beş bin yıllık birikimini kesintisiz bir akıl zinciri olarak görür:
@@ -412,6 +384,7 @@ graph TD
 
 <div align="center">
   <img src="assets/uaos_mental_models.jpg" alt="Zihinsel Modeller ve Polimatik Düşünce Alet Çantası" width="100%" />
+  <sub><i>Polimatik Düşünce Alet Çantası: İlk İlkeler prizması, Bayesci denge ve ikinci dereceden etki dalgaları.</i></sub>
 </div>
 
 Modern polimatın karar alma, problem çözme ve sistem tasarımı için kullandığı 16 temel akıl yürütme modeli:
@@ -456,6 +429,7 @@ Modern polimatın karar alma, problem çözme ve sistem tasarımı için kulland
 
 <div align="center">
   <img src="assets/uaos_7_tier_protocol.jpg" alt="7-Kademeli Standartlaştırılmış Protokol (00-06)" width="100%" />
+  <sub><i>00'dan 06'ya Yükselen Ustalık Kulesi: Çıraklıktan bağımsız Ar-Ge ve endüstriyel egemenliğe.</i></sub>
 </div>
 
 UAOS bünyesindeki her bir bilgi düğümü, çıraklıktan bağımsız üretim ustalığına kadar uzanan 7 kademeli bir omurga ile yönetilir:
@@ -516,6 +490,7 @@ Aşağıdaki dağılım tablosu depo dizin yapısından dinamik olarak doğrulan
 
 <div align="center">
   <img src="assets/uaos_discipline_matrix.jpg" alt="Evrensel Disiplin Matrisi — Göksel Kütüphane Mandalası" width="100%" />
+  <sub><i>Evrensel Disiplin Matrisi: 21 tematik konteyneri ve 374 disiplini tek merkezde birleştiren göksel kütüphane.</i></sub>
 </div>
 
 Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yapılandırılmış 3-sütunlu ızgarada listelenmiştir.
@@ -606,6 +581,7 @@ python scripts/manage_repo.py --build-all
 
 <div align="center">
   <img src="assets/uaos_monographs_lab.jpg" alt="UAOS İleri Araştırma Laboratuvarı" width="100%" />
+  <sub><i>UAOS Sınır Araştırma Laboratuvarı: Kuantum hesaplama, CRISPR/biyoloji ve yapay zeka monografları.</i></sub>
 </div>
 
 Her biri alanın en ileri matematiksel, algoritmik ve kuramsal sınırlarını ele alan, LaTeX denklemleri, Mermaid mimari diyagramları, kanonik kaynakçalar ve somut referans algoritmalar içeren {total_monographs} başyapıt araştırma monografı:
@@ -694,26 +670,47 @@ Bu kütüphanedeki verimi en üst düzeye çıkarmak için kanıtlanmış biliş
 
 ## ❓ SIKÇA SORULAN SORULAR (SSS)
 
-**S: Neden bu kadar geniş ve çok disiplinli bir yapı kuruldu?**  
-**C:** Çünkü gerçek dünya ve çığır açan keşifler tek bir alana sıkışmış değildir. Tıbbı yapay zekayla, hukuku bilişimle, mühendisliği felsefeyle sentezleyebilen "T-Tipi" ve "Pi-Tipi" polimat zihinler geleceğin egemen bireyleri olacaktır.
+<details open>
+<summary><b>1. Neden bu kadar geniş ve çok disiplinli bir yapı kuruldu?</b></summary>
+<br/>
+Gerçek dünya ve çığır açan keşifler tek bir alana sıkışmış değildir. Tıbbı yapay zekayla, hukuku bilişimle, mühendisliği felsefeyle sentezleyebilen <b>"T-Tipi"</b>, <b>"Π-Tipi"</b> ve <b>"M-Tipi"</b> polimat zihinler geleceğin egemen bireyleri olacaktır.
+</details>
 
-**S: İçerikler tamamen açık kaynak ve ücretsiz mi?**  
-**C:** Evet, tüm sistem **MIT Lisansı** altında korunmakta olup, bilgiye erişim evrensel bir insanlık hakkıdır.
+<details>
+<summary><b>2. İçerikler tamamen açık kaynak ve ücretsiz mi?</b></summary>
+<br/>
+Evet, tüm sistem <b>MIT Lisansı</b> altında korunmakta olup, bilgiye erişim evrensel bir insanlık hakkıdır.
+</details>
 
-**S: Bir disiplini çalışırken 7 kademeyi nasıl takip etmeliyim?**  
-**C:** `00` ile terminoloji ve dil hazırlığını tamamlayın; `01` ve `02` ile teorik ve çekirdek müfredatı hazmedin; `03` ile niş alanlarda derinleşip `04` ve `06` ile somut açık kaynak projeler ve endüstriyel sertifikasyonlarla süreci taçlandırın.
+<details>
+<summary><b>3. Bir disiplini çalışırken 7 kademeyi nasıl takip etmeliyim?</b></summary>
+<br/>
+<code>00</code> ile terminoloji ve dil hazırlığını tamamlayın; <code>01</code> ve <code>02</code> ile teorik ve çekirdek müfredatı hazmedin; <code>03</code> ile niş alanlarda derinleşip <code>04</code> ve <code>06</code> ile somut açık kaynak projeler ve endüstriyel sertifikasyonlarla süreci taçlandırın.
+</details>
 
-**S: CLI araçlarını çalıştırmak için ekstra paket kurmam gerekiyor mu?**  
-**C:** Hayır. `scripts/search_curriculum.py` ve `scripts/manage_repo.py` yalnızca Python standart kütüphanesi ile çalışacak şekilde sıfır bağımlılıkla (zero-dependency) tasarlanmıştır.
+<details>
+<summary><b>4. CLI araçlarını çalıştırmak için ekstra paket kurmam gerekiyor mu?</b></summary>
+<br/>
+Hayır. <code>scripts/search_curriculum.py</code> ve <code>scripts/manage_repo.py</code> yalnızca Python standart kütüphanesi ile çalışacak şekilde sıfır bağımlılıkla (zero-dependency) tasarlanmıştır.
+</details>
 
-**S: Yeni bir disiplin veya araştırma monografı nasıl ekleyebilirim?**  
-**C:** İlgili disiplinin `04_Arastirma_ve_Bitirme/` klasörüne `arastirma_<konu>.md` formatında monografınızı ekledikten sonra `python scripts/manage_repo.py --build-all` komutunu çalıştırarak tüm indeksleri ve bütünlük testlerini güncelleyip Pull Request gönderebilirsiniz.
+<details>
+<summary><b>5. Yeni bir disiplin veya araştırma monografı nasıl ekleyebilirim?</b></summary>
+<br/>
+İlgili disiplinin <code>04_Arastirma_ve_Bitirme/</code> klasörüne <code>arastirma_&lt;konu&gt;.md</code> formatında monografınızı ekledikten sonra <code>python scripts/manage_repo.py --build-all</code> komutunu çalıştırarak tüm indeksleri ve bütünlük testlerini güncelleyip Pull Request gönderebilirsiniz.
+</details>
 
-**S: Bu depoyu Obsidian veya Notion gibi İkinci Beyin (PKM) araçlarıyla kullanabilir miyim?**  
-**C:** Evet. Depo tamamen düz Markdown (`.md`) dosyalarından oluştuğu için doğrudan bir Obsidian kasası (Vault) olarak açılabilir, graf görünümünde (Graph View) gezilebilir ve kişisel notlarınızla çatallanarak (fork) özelleştirilebilir.
+<details>
+<summary><b>6. Bu depoyu Obsidian veya Notion gibi İkinci Beyin (PKM) araçlarıyla kullanabilir miyim?</b></summary>
+<br/>
+Evet. Depo tamamen düz Markdown (<code>.md</code>) dosyalarından oluştuğu için doğrudan bir Obsidian kasası (Vault) olarak açılabilir, graf görünümünde (Graph View) gezilebilir ve kişisel notlarınızla çatallanarak (fork) özelleştirilebilir.
+</details>
 
-**S: Akademik çalışmalarımda UAOS'a nasıl atıf verebilirim?**  
-**C:** Depo kök dizinindeki [CITATION.cff](./CITATION.cff) dosyasını veya aşağıdaki BibTeX kaydını doğrudan kullanabilirsiniz.
+<details>
+<summary><b>7. Akademik çalışmalarımda UAOS'a nasıl atıf verebilirim?</b></summary>
+<br/>
+Depo kök dizinindeki <a href="./CITATION.cff">CITATION.cff</a> dosyasını veya aşağıdaki BibTeX kaydını doğrudan kullanabilirsiniz.
+</details>
 
 ---
 
