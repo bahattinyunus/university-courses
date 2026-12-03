@@ -12,99 +12,51 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
 
-# Containers mappings with titles and 5 comprehensive quotes
-CONTAINERS = {'askeri_bilimler_ve_savunma_teknolojileri': {'quotes': ['“En büyük zafer, savaşmadan kazanılan zaferdir; strateji kuvvetten, akıl silahtan üstündür.” — **Sun Tzu**', '“Savaş, siyasetin başka araçlarla devamıdır; hazırlıklı olan milletler barışın teminatıdır.” — **Carl von Clausewitz**', '“Cesaret tehlike karşısında aklın sükunetini korumasıdır.” — **Plutarkhos**', '“Kılıç kınındayken de caydırıcı olmalıdır; stratejist savaşı başlamadan zihninde bitirir.” — **Miyamoto Musashi**', '“Hatt-ı müdafaa yoktur, sath-ı müdafaa vardır. O satıh bütün vatandır.” — **Mustafa Kemal Atatürk**'], 'title': '⚔️ Savunma Sanayii, Harp Doktrini & Askeri Strateji'}, 'edebiyat_ve_diller': {'quotes': ['“Dilimin sınırları, dünyamın sınırlarıdır; kelimeler düşüncenin yaşayan heykelleridir.” — **Ludwig Wittgenstein**', '“Bir dili bilmek bir insan olmaktır, iki dil bilmek iki insan olmaktır.” — **Johann Wolfgang von Goethe**', '“Kitaplar, zamanın dalgaları üzerinde yüzen ve nesilden nesle değer taşıyan düşünce gemileridir.” — **Francis Bacon**', '“Dil, insan zihninin sonsuz sayıda düşünceyi sınırlı sayıda sesle ifade etme mucizesidir.” — **Noam Chomsky**', '“Okumak, geçmiş yüzyılların en erdemli insanlarıyla sohbet etmektir.” — **René Descartes**'], 'title': '📚 Filoloji, Dilbilim & Dünya Edebiyatı'}, 'epistemik': {'quotes': ['“Bilgi bir ışıktır; onu samimiyetle arayan zihin karanlıkta kalmaz. Hakikatin peşinde olmak en yüce insanlık görevidir.” — **El-Bîrûnî**', '“Bütün insanlar doğal olarak bilmek isterler. Bilgelik, ilk ilkelerin ve nedenlerin bilimidir.” — **Aristoteles**', '“Kendini bilmek, tüm bilgeliğin başlangıcıdır.” — **Sokrates**', '“Hakikat akılla keşfedilir; mantık ise o hakikatin yol gösterici feneridir.” — **İbn Rüşd (Averroes)**', '“Düşünceler kavramlar olmaksızın boş, sezgiler kavramlar olmaksızın kördür.” — **Immanuel Kant**'], 'title': '👁️ Epistemik Vizyon & Bilgi Felsefesi'}, 'genel': {'quotes': ['“Bütün büyük işler, küçük ve disiplinli adımların kararlılıkla bir araya gelmesiyle gerçekleşir.” — **Vincent van Gogh**', '“Damlayan su taşı deler; gücünden değil, sürekliliğinden.” — **Ovidius**', '“Yolculuğun kendisi varış noktasından daha öğreticidir.” — **Konfüçyüs**', '“Kendi başına düşünmeyi öğrenmemiş insan, başkalarının fikirlerinin hamalı olur.” — **Arthur Schopenhauer**', '“Dünyada en güç şey, insanın kendini bilmesi ve tanımasıdır.” — **Thales**'], 'title': '📂 Genel Metodoloji, Arşiv & Ortak Alanlar'}, 'guzel_sanatlar': {'quotes': ['“Sanat, doğanın gizemlerini keşfetme ve görünmeyeni görünür kılma çabasıdır.” — **Leonardo da Vinci**', '“Sanat, ruhlarımızdaki günlük hayatın tozunu silip süpürür.” — **Pablo Picasso**', '“Güzellik, hakikatin parıltısıdır.” — **Platon**', '“Sanatçı olmak, kendi gözleriyle görmek ve kalbiyle hissetmektir.” — **Auguste Rodin**', '“Sanat, insanın doğayla kurduğu en derin ve en kutsal diyalogdur.” — **John Ruskin**'], 'title': '🖼️ Güzel Sanatlar, Estetik & Görsel Kültür'}, 'hukuk_bilimi': {'quotes': ['“Adalet mülkün temelidir; hukukun bittiği yerde tiranlık, karmaşa ve haksızlık başlar.” — **John Locke**', '“Devletin nihai amacı özgürlüktür; adalet ise o özgürlüğün koruyucu kalkanıdır.” — **Baruch Spinoza**', '“Hukuk, aklın tutkulardan arınmış sesidir.” — **Aristoteles**', '“Bir tek kişiye yapılan haksızlık, bütün topluma yöneltilmiş bir tehdittir.” — **Montesquieu**', '“Kanunların kuvveti, halkın vicdanında bulduğu yankı kadardır.” — **Cicero**'], 'title': '⚖️ Adalet, Hukuk Kuramı & Yasal Düzen'}, 'ilahiyat_ve_din': {'quotes': ['“İlim ilim bilmektir, ilim kendin bilmektir; sen kendini bilmezsin, ya nice okumaktır.” — **Yunus Emre**', '“Aklını kullanmayanların üzerine pislik yağar.” — **Yunus Suresi, 100**', '“Hakikat nereden gelirse gelsin onu kabul etmek gerekir; hakikatten daha değerli bir şey yoktur.” — **El-Kindî**', '“Dünle beraber gitti cancağızım, ne kadar söz varsa düne ait; şimdi yeni şeyler söylemek lazım.” — **Mevlana Celaleddin-i Rumi**', '“Kalp gözüyle görmeyen akıl, hakikatin derinliğini kavrayamaz.” — **İmam Gazali**'], 'title': '📚 İlahiyat, Dinler Tarihi & Karşılaştırmalı Felsefe'}, 'iletisim': {'quotes': ['“Ortam, mesajın ta kendisidir; insan iletişim kurduğu ve anlam ürettiği ölçüde var olur.” — **Marshall McLuhan**', '“İletişimdeki en büyük sorun, anlaşıldığı yanılsamasıdır.” — **George Bernard Shaw**', '“Doğru söz etkileyicidir, ama yerinde bir sükût hiçbir söze değişilmez.” — **Mark Twain**', '“Haber basıldığında gerçeğin yerini alır; medyanın mimarisi kamusal zihni inşa eder.” — **Walter Lippmann**', '“Televizyon ve dijital ekranlar bizi bilgilendirmez, eğlendirerek uyuşturur; hakiki bilgi derin tefekkür ister.” — **Neil Postman**'], 'title': '📡 İletişim, Medya Ekolojisi & Dijital Anlatı'}, 'kariyer_ve_sertifikasyonlar': {'quotes': ['“Şans, yalnızca hazırlıklı ve yetkin zihinlere güler; profesyonel ustalık kesintisiz inşa edilir.” — **Louis Pasteur**', '“Kalite bir eylem değil, bir alışkanlıktır.” — **Will Durant (Aristoteles yorumu)**', '“Yaptığınız işi mükemmel yapın; öyle ki insanlar sizi görmezden gelemesin.” — **Steve Martin**', '“Geleceği tahmin etmenin en iyi yolu onu inşa etmektir; verimli çalışan bir kariyer sistemli alışkanlıkların eseridir.” — **Peter Drucker**', '“Bilgiye yapılan yatırım her zaman en yüksek faizi öder.” — **Benjamin Franklin**'], 'title': '🚀 Kariyer, Portfolyo, Standartlar & Sertifikasyon'}, 'meta_muhendislik': {'quotes': ['“Bilim insanları var olan dünyayı inceler; mühendisler ise daha önce hiç var olmamış dünyaları yaratır.” — **Theodore von Kármán**', '“Bir makine insan emeğini hafifletmiyorsa ve zihni özgürleştirmiyorsa, sadece karmaşık bir demir yığınıdır.” — **Nikola Tesla**', '“Mühendislik, bilimi insanlığın refahı için gerçeğe dönüştürme sanatıdır.” — **Neil Armstrong**', '“Uygulamaya dökülmeyen tasarım zihinde bir hayalden ibarettir; hakiki mühendislik çalışan mekanizmadır.” — **El-Cezerî**', '“Bir araya gelmek bir başlangıçtır, beraberliği sürdürmek bir ilerlemedir, birlikte çalışmak ise gerçek başarıdır.” — **Henry Ford**'], 'title': '🛠️ Mühendislik & İleri Teknoloji Bilimleri'}, 'meta_yetkinlikler_ve_gelisim': {'quotes': ['“Düşünceleriniz ne ise hayatınız da odur; kendi zihnini yöneten, tüm dünyaya yön verir.” — **Marcus Aurelius**', '“İnsanın en büyük zaferi, kendi nefsine ve zaaflarına karşı kazandığı zaferdir.” — **Platon**', '“Rüzgarın yönünü değiştiremezsiniz, ancak yelkenlerinizi hedefinize göre ayarlayabilirsiniz.” — **Epiktetos**', "“Yaşamak için bir 'neden'i olan insan, her türlü 'nasıl'a katlanabilir.” — **Friedrich Nietzsche / Viktor Frankl**", '“Disiplin, neyi en çok istediğin ile şu anda neyi istediğin arasındaki seçimdir.” — **Abraham Lincoln**'], 'title': '🧠 Meta-Zihin, Otonom İrade & Bilişsel Disiplin'}, 'mimarlik_ve_tasarim': {'quotes': ['“Mimarlık, taşın ve ışığın sessiz şiiridir; mekân ise insan ruhunun biçim bulmuş halidir.” — **Mimar Sinan**', '“Biçim daima işlevi takip eder; bu doğanın en temel yasasıdır.” — **Louis Sullivan**', '“Bir binayı tasarlarken, geleceğin hatıralarını inşa edersiniz.” — **Juhani Pallasmaa**', '“İyi mimarlık sağlamlık, işlevsellik ve güzellik üçlüsünün kusursuz dengesidir.” — **Vitruvius**', '“Mimarlık, ışık altında bir araya getirilmiş kütlelerin ustaca, doğru ve görkemli oyunudur.” — **Le Corbusier**'], 'title': '🏛️ Mimarlık, Tasarım & Mekânsal Şehircilik'}, 'ogretmenlik': {'quotes': ['“Bana bir harf öğretenin kırk yıl kölesi olurum; zira akılları inşa edenler medeniyetin hakiki mimarlarıdır.” — **Hz. Ali**', '“Eğitim, dünyayı değiştirmek için kullanabileceğiniz en güçlü silahtır.” — **Nelson Mandela**', '“Öğretmek, iki kez öğrenmektir.” — **Joseph Joubert**', '“Eğitim hayata hazırlık değildir; eğitimin kendisi doğrudan hayatın ta kendisidir.” — **John Dewey**', '“Çocuğa gösterilen hürmet, insanlığın geleceğine duyulan saygıdır.” — **Maria Montessori**'], 'title': '🎓 Eğitim Fakültesi, Pedagoji & Didaktik'}, 'on_lisans_programlari': {'quotes': ['“Uygulamaya dökülmeyen bilgi bir yüktür; maharet ve teknik ustalık teorinin can damarıdır.” — **El-Cezerî**', '“Bir işi iyi yapmak, ona ruhunu ve emeğini katmak demektir; hak ile sabır dileyip usta olan pirdir.” — **Ahi Evran**', '“Bana anlatırsan unuturum, gösterirsen hatırlarım, yaptırırsan anlarım.” — **Konfüçyüs**', '“Kalite, kimse bakmadığı zaman bile işi doğru yapmaktır.” — **Henry Ford**', '“Ölçemediğiniz şeyi yönetemez ve geliştiremezsiniz.” — **W. Edwards Deming**'], 'title': '📋 Mesleki Yüksekokul & Uygulamalı Teknik Disiplinler'}, 'ozel_arastirma_alanlari': {'quotes': ['“Geleceği tahmin etmenin en emin yolu, onu bizzat icat etmektir.” — **Alan Kay**', '“Hayal gücü bilgiden daha önemlidir; çünkü bilgi sınırlıyken hayal gücü tüm dünyayı kucaklar.” — **Albert Einstein**', '“Sadece sınırları aşmayı göze alanlar, ne kadar ileri gidebileceklerini keşfedebilirler.” — **T. S. Eliot**', '“Yeterince gelişmiş bir teknoloji büyüden ayırt edilemez.” — **Arthur C. Clarke**', '“Gelecek çoktan geldi, sadece homojen bir biçimde dağıtılmadı.” — **William Gibson**'], 'title': '🔬 Özel Araştırma, Füzyon & Sınır Disiplinler'}, 'saglik': {'quotes': ['“Şifanın esası bedenin ve ruhun ahengini kavramaktır; tıp, insanın doğayla uyum sanatıdır.” — **İbn-i Sînâ (Avicenna)**', '“Hastalık yoktur, hasta vardır; doğanın iyileştirici gücü hekimin en büyük yardımcısıdır.” — **Hipokrat**', '“Bedeninize iyi bakın; yaşamak zorunda olduğunuz yegâne eviniz orasıdır.” — **Jim Rohn**', '“Tıbbın gayesi acıyı dindirmek ve yaşamı korumaktır; mikrop değil zemin her şeydir.” — **Louis Pasteur**', '“Bütün maddeler zehirdir; zehir ile ilacı birbirinden ayıran tek şey dozdur.” — **Paracelsus**'], 'title': '🩺 Sağlık Bilimleri, Klinik Tıp & Yaşam'}, 'sosyal_ve_beseri_bilimler': {'quotes': ['“Coğrafya kaderdir; lakin toplumların yükselişi ve çöküşü adalet, asabiyet ve üretim dengesine bağlıdır.” — **İbn-i Haldun**', '“Düşünüyorum, öyleyse varım.” — **René Descartes**', '“İncelenmemiş bir hayat, yaşanmaya değer değildir.” — **Sokrates**', '“İnsan kendi ördüğü anlam ağlarında asılı duran bir varlıktır.” — **Max Weber**', '“Bütün zenginliklerin kaynağı emektir ve o emeğin akılla yönlendirilmesidir.” — **Adam Smith**'], 'title': '⚖️ Sosyal, Beşeri, İdari & Davranışsal Bilimler'}, 'spor_bilimleri': {'quotes': ['“Bedenin terbiyesi zihnin keskinliğidir; disiplin, arzu ile başarı arasındaki köprüdür.” — **Platon**', '“Hiç kimse bedeninin ulaşabileceği potansiyeli görmeden yaşlanma hakkına sahip değildir.” — **Sokrates**', '“Zorluklar bedeni güçlendirir, tıpkı çalışma ve tefekkürün zihni güçlendirdiği gibi.” — **Seneca**', '“Sağlam kafa sağlam vücutta bulunur.” — **Mustafa Kemal Atatürk / Juvenalis**', '“Suyun şeklini al; su gibi ak veya kaya gibi çarp. Sınırları aşan irade esnek olandır.” — **Bruce Lee**'], 'title': '🏅 Spor Bilimleri, Kinetik & Fiziksel Performans'}, 'tarim_ve_ziraat_bilimleri': {'quotes': ['“Toprak berekettir; tohumu sabır, emek ve ilimle işleyen milletin hakiki efendisidir.” — **Mustafa Kemal Atatürk**', '“Toprak işlenmedikçe zenginlik vermez; doğanın yasalarına uymayan hiçbir sistem ayakta kalamaz.” — **Ksenophon**', '“Ektiğini biçmek sadece tarımın değil, evrensel adaletin de kanunudur.” — **Cicero**', '“Tarım insanlığın en temel direğidir; toprak verimli oldukça medeniyet yükselir.” — **Norman Borlaug**', '“Bitkiler doğanın kimyagerleridir; toprağın inorganik minerallerini canlı hayata dönüştürürler.” — **Justus von Liebig**'], 'title': '🌱 Tarım, Ziraat, Biyosistem & Doğa Bilimleri'}, 'temel_bilimler': {'quotes': ['“Evrenin kitabı matematik dilinde yazılmıştır; onun harfleri üçgenler, daireler ve geometrik formlardır.” — **Galileo Galilei**', '“Doğanın sırlarını çözmek istiyorsanız; enerji, frekans ve titreşim cinsinden düşünün.” — **Nikola Tesla**', '“Matematik, bilimlerin kraliçesidir; sayı teorisi ise matematiğin kraliçesidir.” — **Carl Friedrich Gauss**', '“Tabiat hiçbir şeyi boşuna yapmaz; en az vasıtayla en çok neticeyi elde eder.” — **Sir Isaac Newton**', '“Bilim adamı laboratuvarda sadece bir teknisyen değil, doğa masallarını dinleyen bir çocuktur.” — **Marie Curie**'], 'title': '🧪 Temel Fen Bilimleri (Fizik, Kimya, Matematik)'}, 'turizm_ve_gastronomi': {'quotes': ['“Dünyayı gezmek zihindeki önyargıları kaldırır; lezzet ve misafirperverlik ise insanlığın ortak lisanıdır.” — **Evliya Çelebi**', '“Yemek yemek bir zorunluluktur, ancak akıllıca ve zevkle yemek bir sanattır.” — **François de La Rochefoucauld**', '“Yolculuk, sadece yeni manzaralar görmek değil; dünyaya yeni gözlerle bakabilmektir.” — **Marcel Proust**', '“Bana ne yediğini söyle, sana kim olduğunu söyleyeyim.” — **Jean Anthelme Brillat-Savarin**', '“Yemek kültürü, bir milletin toprağıyla, tarihiyle ve ruhuyla kurduğu en samimi bağdır.” — **Anthony Bourdain**'], 'title': '🏨 Turizm, Ağırlama & Gastronomi Sanatı'}}
-
-CONTAINER_SUMMARIES = {
-    'askeri_bilimler_ve_savunma_teknolojileri': 'Harp doktrini, elektronik harp, siber savunma, istihbarat analizi ve stratejik komuta-kontrol',
-    'edebiyat_ve_diller': 'Dünya dilleri, karşılaştırmalı edebiyat, antik filoloji, çeviribilim ve dilbilimsel çözümleme',
-    'epistemik': 'Bilgi ontolojisi, felsefi sorgulama, zihin mimarisi ve ikinci beyin (PKM) temelleri',
-    'genel': 'Afet yönetimi, uluslararası akademik değişim ve profesyonel iş hayatına geçiş metodolojisi',
-    'guzel_sanatlar': 'Estetik felsefesi, görsel sanatlar, geleneksel zanaat, fotoğraf ve dijital sahne sanatları',
-    'hukuk_bilimi': 'Anayasa, özel/kamu hukuku, deniz hukuku, yapay zeka hukuku ve algoritmik sorumluluk',
-    'ilahiyat_ve_din': 'Karşılaştırmalı dinler tarihi, kelam, felsefi teoloji ve kadim hikmet geleneği',
-    'iletisim': 'Medya ekolojisi, gazetecilik, dijital anlatı, halkla ilişkiler ve görsel-işitsel yayıncılık',
-    'kariyer_ve_sertifikasyonlar': 'Bulut mimarisi (AWS/Azure/GCP), siber güvenlik, finans (CFA), proje yönetimi (PMP) ve dil akreditasyonları',
-    'meta_muhendislik': 'Bilgisayar, yapay zeka, havacılık, nükleer, biyomedikal, mekatronik ve ileri mühendislik bilimleri',
-    'meta_yetkinlikler_ve_gelisim': 'Stoisizm, Monk Mode disiplini, hızlı öğrenme, finansal okuryazarlık ve stratejik müzakere',
-    'mimarlik_ve_tasarim': 'Mekânsal tasarım, şehircilik, endüstriyel tasarım, görsel iletişim ve hesaplamalı mimarlık',
-    'ogretmenlik': 'Pedagoji, eğitim teknolojileri, didaktik, özel eğitim ve rehberlik-psikolojik danışmanlık',
-    'on_lisans_programlari': 'Uygulamalı teknik uzmanlık, klinik teknikerlik, endüstriyel üretim ve mesleki saha becerileri',
-    'ozel_arastirma_alanlari': 'Kuantum mühendisliği, BCI, longevity, Web3/zk-SNARKs, fintek AI, uzay madenciliği ve iklim teknolojileri',
-    'saglik': 'Klinik tıp, eczacılık, moleküler genetik, biyomedikal güvenlik, rehabilitasyon ve hassas tıp',
-    'sosyal_ve_beseri_bilimler': 'İktisat, psikoloji, sosyoloji, tarih, felsefe, uluslararası ilişkiler ve yönetim bilişim sistemleri',
-    'spor_bilimleri': 'Kinetik performans, antrenman bilimi, biyomekanik, rekreasyon ve spor yöneticiliği',
-    'tarim_ve_ziraat_bilimleri': 'Toprak bilimi, bitki koruma, biyolojik ıslah, zootekni ve sürdürülebilir agro-ekosistemler',
-    'temel_bilimler': 'Matematik, kuramsal fizik, kuantum kimyası, yapısal biyoloji, astronomi ve istatistik',
-    'turizm_ve_gastronomi': 'Gastronomi bilimi, kahve mühendisliği, ağırlama işletmeciliği ve uluslararası turizm stratejileri',
-}
-
-def format_dept_name(d):
-    dept_name = d.replace('_', ' ').title()
-    dept_name = (dept_name
-                 .replace('Muhendisligi', 'Mühendisliği')
-                 .replace('Insaat', 'İnşaat')
-                 .replace('Isletme', 'İşletme')
-                 .replace('Ulasim', 'Ulaşım')
-                 .replace('Bilisim', 'Bilişim')
-                 .replace('Sagligi', 'Sağlığı')
-                 .replace('Egitimi', 'Eğitimi')
-                 .replace('Ogretmenligi', 'Öğretmenliği')
-                 .replace('Programciligi', 'Programcılığı')
-                 .replace('Iktisat', 'İktisat')
-                 .replace('Iletisim', 'İletişim'))
-    return dept_name
-
-def count_research_monographs(container_path):
-    count = 0
-    for root, _, files in os.walk(container_path):
-        for f in files:
-            if f.startswith('arastirma_') and f.endswith('.md'):
-                count += 1
-    return count
+from common_metadata import (
+    ROOT_DIR,
+    CANONICAL_CONTAINERS,
+    CONTAINER_META,
+    format_dept_name,
+    discover_all_monographs,
+)
 
 def generate_encyclopedic_readme():
     total_containers = 0
     total_depts = 0
     total_tiers = 0
-    total_monographs = 0
-    container_stats = []
 
-    # Pre-calculate counts
-    for folder, meta in CONTAINERS.items():
+    # Pre-calculate container, department, and tier counts deterministically
+    for folder in CANONICAL_CONTAINERS:
         c_path = os.path.join(ROOT_DIR, folder)
         if os.path.exists(c_path):
             total_containers += 1
-            depts = [d for d in os.listdir(c_path) if os.path.isdir(os.path.join(c_path, d)) and not d.startswith('.')]
-            dept_count = len(depts)
-            tier_count = 0
+            depts = [
+                d for d in os.listdir(c_path)
+                if os.path.isdir(os.path.join(c_path, d)) and not d.startswith('.')
+            ]
+            total_depts += len(depts)
             for d in depts:
                 dp = os.path.join(c_path, d)
-                tiers = [t for t in os.listdir(dp) if os.path.isdir(os.path.join(dp, t)) and t.startswith(('00_', '01_', '02_', '03_', '04_', '05_', '06_'))]
-                tier_count += len(tiers)
-            monograph_count = count_research_monographs(c_path)
-            total_depts += dept_count
-            total_tiers += tier_count
-            total_monographs += monograph_count
-            container_stats.append({
-                'folder': folder,
-                'title': meta['title'],
-                'depts': dept_count,
-                'tiers': tier_count,
-                'monographs': monograph_count,
-                'summary': CONTAINER_SUMMARIES.get(folder, ''),
-            })
+                tiers = [
+                    t for t in os.listdir(dp)
+                    if os.path.isdir(os.path.join(dp, t))
+                    and t.startswith(('00_', '01_', '02_', '03_', '04_', '05_', '06_'))
+                ]
+                total_tiers += len(tiers)
 
-    # Build container stats table sorted by discipline count descending
-    stats_rows = []
-    for idx, cs in enumerate(sorted(container_stats, key=lambda x: (-x['depts'], x['title'])), 1):
-        share = (cs['depts'] / total_depts * 100) if total_depts else 0.0
-        stats_rows.append(
-            f"| **{idx:02d}** | [{cs['title']}](./{cs['folder']}/) | **{cs['depts']}** | {cs['tiers']} | {cs['monographs']} | %{share:.1f} | {cs['summary']} |"
+    monographs = discover_all_monographs()
+    total_monographs = len(monographs)
+
+    monograph_rows = []
+    for idx, m in enumerate(monographs, 1):
+        monograph_rows.append(
+            f"| **{idx:02d}** | [{m['title']}](./{m['rel_path']}) | {m['dept_name']} ({m['container_short']}) | {m['focus']} |"
         )
-    container_stats_table = "\n".join(stats_rows)
+    monographs_table = "\n".join(monograph_rows)
 
     header = f"""<div align="center">
 
@@ -113,7 +65,9 @@ def generate_encyclopedic_readme():
 # 🌌 UNIVERSITY COURSES (UC)
 ### *Evrensel Akademik İşletim Sistemi & Solopreneur Bilgi Mimarisi* 🌐🧬🏗️
 
-[![Versiyon](https://img.shields.io/badge/%C3%87EK%C4%B0RDEK-v4.6--RESEARCH-00A9E0?style=for-the-badge&logo=target)](./)
+🇹🇷 **Türkçe** · [🇬🇧 English Overview](./README.en.md) · [🌌 Etkileşimli Bilgi Grafiği](./docs/index.html)
+
+[![Versiyon](https://img.shields.io/badge/%C3%87EK%C4%B0RDEK-v5.0--POLYMATH-00A9E0?style=for-the-badge&logo=target)](./)
 [![Mimar](https://img.shields.io/badge/M%C4%B0MAR-Yunus_%C3%87etin-D4AF37?style=for-the-badge&logo=codeforces&logoColor=white)](https://github.com/arch-yunus)
 [![Repo](https://img.shields.io/badge/REPO-university--courses-black?style=for-the-badge&logo=github)](https://github.com/bahattinyunus/university-courses)
 [![Kapsam](https://img.shields.io/badge/KAPSAM-{total_depts}_Disiplin-18453B?style=for-the-badge&logo=rocket)](./SUMMARY.md)
@@ -151,7 +105,7 @@ def generate_encyclopedic_readme():
 | Bölüm | Odak Alanı | Bölüm | Odak Alanı |
 | :--- | :--- | :--- | :--- |
 | 📜 [Manifesto](#-evrensel-akil-ve-bireysel-egemenlik-manifestosu) | Epistemik vizyon & bireysel egemenlik | 📚 [Akademik Atıf & Katkı](#-akademik-atif-citation) | BibTeX, katkı & MIT lisansı |
-| 🏛️ [Polimatlar Panteonu](#%EF%B8%8F-büyük-düşünürler-ve-polimatlar-panteonu-the-polymath-pantheon) | 8 alanda büyük düşünürlerden seçkiler | ⏳ [Medeniyet Kronolojisi](#-epistemik-medeniyet-ve-bilim-kronolojisi) | Antik Çağ'dan Yapay Zeka Çağı'na |
+| 🏛️ [Polimatlar Panteonu](#%EF%B8%8F-büyük-düşünürler-ve-polimatlar-panteonu-the-polymath-pantheon) | 9 alanda büyük düşünürlerden seçkiler | ⏳ [Medeniyet Kronolojisi](#-epistemik-medeniyet-ve-bilim-kronolojisi) | Antik Çağ'dan Yapay Zeka Çağı'na |
 | 🧠 [Zihinsel Modeller](#-zihinsel-modeller-ve-polimatik-düşünce-alet-çantasi) | 16 temel akıl yürütme ve karar modeli | 📜 [10 Epistemik Aksiyom](#-polimatin-10-epistemik-aksiyomu) | Polimatik düşünce ilkeleri |
 | 🌟 [Polimat İlkeleri](#-tarihin-büyük-polimatlarinin-zihinsel-ilkeleri) | 6 tarihsel sentez ve düşünce modeli | 🛤️ [Öğrenme Rotaları](#%EF%B8%8F-disiplinlerarasi-polimatik-öğrenme-rotalari) | 6 yüksek kaldıraçlı sentez yolu |
 | 📖 [Evrensel Disiplin Matrisi](#-the-universal-discipline-matrix-{total_depts}-bölüm--{total_tiers}-kademe) | 3 sütunlu açık erişim arşivi | 🔬 [{total_monographs} Master Monograf](#-uaos-ileri-akademik-ve-teknolojik-araştirma-monograflari-{total_monographs}-master-eser) | İleri düzey bilimsel araştırmalar |
@@ -379,6 +333,11 @@ Modern polimatın karar alma, problem çözme ve sistem tasarımı için kulland
 
 ## 🛤️ DİSİPLİNLERARASI POLİMATİK ÖĞRENME ROTALARI
 
+<div align="center">
+  <img src="assets/uaos_learning_tracks.jpg" alt="Disiplinlerarası Polimatik Öğrenme Rotaları" width="100%" />
+  <sub><i>Disiplinlerarası Polimatik Öğrenme Rotaları: 6 yüksek kaldıraçlı sentez yolunun göksel yıldız haritası.</i></sub>
+</div>
+
 Tek bir fakülteye sıkışmadan, yüksek kaldıraçlı sentez becerisi kazanmak isteyenler için UAOS içindeki doğrudan bağlantılı 6 örnek polimatik rota:
 
 | Rota | Hedef Profil | Önerilen Disiplin Zinciri (Doğrudan Erişim) |
@@ -396,7 +355,7 @@ Tek bir fakülteye sıkışmadan, yüksek kaldıraçlı sentez becerisi kazanmak
 
 <div align="center">
   <img src="assets/uaos_discipline_matrix.jpg" alt="Evrensel Disiplin Matrisi — Göksel Kütüphane Mandalası" width="100%" />
-  <sub><i>Evrensel Disiplin Matrisi: 21 tematik konteyneri ve 374 disiplini tek merkezde birleştiren göksel kütüphane.</i></sub>
+  <sub><i>Evrensel Disiplin Matrisi: {total_containers} tematik konteyneri ve {total_depts} disiplini tek merkezde birleştiren göksel kütüphane.</i></sub>
 </div>
 
 Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yapılandırılmış 3-sütunlu ızgarada listelenmiştir.
@@ -407,7 +366,8 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
     # Build container sections
     body = ""
-    for folder, meta in CONTAINERS.items():
+    for folder in CANONICAL_CONTAINERS:
+        meta = CONTAINER_META[folder]
         title = meta['title']
         quotes = meta['quotes']
         container_path = os.path.join(ROOT_DIR, folder)
@@ -451,42 +411,18 @@ Her biri alanın en ileri matematiksel, algoritmik ve kuramsal sınırlarını e
 
 | No | Araştırma Monografı | Disiplin & Konteyner | Odak Alanı & Temel Modeller |
 | :---: | :--- | :--- | :--- |
-| **01** | [Elektronik Harp & Bilişsel Radar Karıştırıcılar](./askeri_bilimler_ve_savunma_teknolojileri/siber_savunma_ve_elektronik_harp/04_Arastirma_ve_Bitirme/arastirma_elektronik_harp_ve_bilissel_radar_karistiricilar.md) | Siber Savunma & Harp (⚔️ Savunma) | DRFM, Sayısal RF Bellek, Bilişsel Jamming, ESM/ECM |
-| **02** | [Polimatik Bilişsel Mimari ve İkinci Beyin](./epistemik/zihin_mimarisi/04_Arastirma_ve_Bitirme/arastirma_polimatik_bilissel_mimari_ve_ikinci_beyin.md) | Zihin Mimarisi (👁️ Epistemik) | PKM, Zettelkasten, Bilişsel Sentez, Solopreneur Kaldıraç |
-| **03** | [Yapay Zeka Hukuku ve Algoritmik Sorumluluk](./hukuk_bilimi/hukuk/04_Arastirma_ve_Bitirme/arastirma_yapay_zeka_hukuku_ve_algoritmik_sorumluluk.md) | Hukuk (⚖️ Hukuk Bilimi) | Otonom Ajan Sorumluluğu, AB AI Act, Kusursuz Sorumluluk |
-| **04** | [Dağıtık Sistemler ve Konsensüs Protokolleri](./meta_muhendislik/bilgisayar_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_dagitik_sistemler_ve_konsensus_protokolleri.md) | Bilgisayar Müh. (🛠️ Mühendislik) | Paxos, Raft, Byzantine Fault Tolerance (BFT), CAP Teoremi |
-| **05** | [Organ-on-a-Chip ve Biyo-Hibrit İmplantlar](./meta_muhendislik/biyomedikal_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_organ_on_a_chip_ve_biyo_hibrit_implantlar.md) | Biyomedikal Müh. (🛠️ Mühendislik) | Mikroakışkan Stokes Akışı, TEER Empedansı, Nöral Arayüzler |
-| **06** | [Hipersonik İtki ve Orbital Mekanik](./meta_muhendislik/havacilik_ve_uzay_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_hipersonik_itki_ve_orbital_mekanik.md) | Havacılık & Uzay Müh. (🛠️ Mühendislik) | Scramjet Termodinamiği, Rayleigh Akışı, Hohmann Transferi |
-| **07** | [Otonom Sürü Robotiği ve SLAM Navigasyonu](./meta_muhendislik/kontrol_ve_otomasyon_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_otonom_suru_robotigi_ve_slam_navigasyonu.md) | Kontrol & Otomasyon (🛠️ Mühendislik) | Graf Laplasyen Konsensüsü, SE(3) Faktör Grafları, LiDAR SLAM |
-| **08** | [İnsansı Robotik, Bütünsel Vücut Kontrolü & ZMP](./meta_muhendislik/mekatronik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_insansi_robotik_ve_dinamik_denge_kontrolu.md) | Mekatronik Müh. (🛠️ Mühendislik) | ZMP, Lineer Ters Sarkaç (LIPM), DCM Yakalama, WBC |
-| **09** | [Manyetik Sınırlamalı Füzyon & Tokamak Dinamiği](./meta_muhendislik/nukleer_enerji_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_manyetik_sinirlamali_fuzyon_ve_tokamak_termodinamigi.md) | Nükleer Enerji Müh. (🛠️ Mühendislik) | Grad-Shafranov Plazma Dengesi, Lawson Kriteri, HTS/REBCO |
-| **10** | [Post-Kuantum Kriptografi & Sıfır Güven (Zero Trust)](./meta_muhendislik/siber_guvenlik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_post_kuantum_kriptografi_ve_sifir_guven.md) | Siber Güvenlik Müh. (🛠️ Mühendislik) | ML-KEM/Kyber Kafes Kriptosu, eBPF Çekirdek Koruması |
-| **11** | [Modern LLM Mimarileri ve Akıl Yürütme Motorları](./meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_modern_llm_mimarileri_ve_akil_yurutme.md) | Yapay Zeka Müh. (🛠️ Mühendislik) | RoPE, FlashAttention-3, Mixture-of-Experts, Test-Time Compute |
-| **12** | [Formal Doğrulama ve Güvenilir Sistem Mimarisi](./meta_muhendislik/yazilim_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_formal_dogrulama_ve_guvenilir_sistem_mimarisi.md) | Yazılım Müh. (🛠️ Mühendislik) | TLA+, LTL/CTL Model Checking, Hoare Mantığı, seL4 Mikroçekirdek |
-| **13** | [Hesaplamalı Tasarım ve Biyomimetik Mimarlık](./mimarlik_ve_tasarim/mimarlik/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_tasarim_ve_biyomimetik_mimari.md) | Mimarlık (🏛️ Mimarlık & Tasarım) | Topolojik Optimizasyon (SIMP), Parametrik Voronoi Ağları |
-| **14** | [BCI: Nöral Kod Çözümleme ve Nöroteknoloji](./ozel_arastirma_alanlari/bci/04_Arastirma_ve_Bitirme/arastirma_bci_sinyal_isleme_ve_noroteknoloji.md) | Beyin-Bilgisayar Arayüzleri (🔬 Özel Araştırma) | EEG Spektral Analizi, CSP Filtreleme, Nöromorfik Sinyal İşleme |
-| **15** | [Hücresel Yaşlanma Biyolojisi ve Longevity](./ozel_arastirma_alanlari/bio_hacking_ve_longevity/04_Arastirma_ve_Bitirme/arastirma_hucresel_yaslanma_ve_longevity_biyolojisi.md) | Biyohack & Longevity (🔬 Özel Araştırma) | Horvath Epigenetik Saati, AMPK/mTOR Yolu, Senolitikler |
-| **16** | [Sentetik Genomik ve Metabolik Mühendislik](./ozel_arastirma_alanlari/biyoinformatik/04_Arastirma_ve_Bitirme/arastirma_sentetik_genomik_ve_metabolik_muhendislik.md) | Biyoinformatik (🔬 Özel Araştırma) | Hill Kinetiği, Repressilatör, Flux Balance Analysis (FBA) |
-| **17** | [Sıfır Bilgi İspatları (zk-SNARKs) ve zk-Rollup](./ozel_arastirma_alanlari/blokzincir_ve_web3/04_Arastirma_ve_Bitirme/arastirma_sifir_bilgi_ispatlari_zk_snark_ve_rolluplar.md) | Blokzincir & Web3 (🔬 Özel Araştırma) | PLONK, KZG Polinom Taahhütleri, zk-EVM Ölçeklemesi |
-| **18** | [Doğrudan Hava Yakalama (DAC) ve Yeşil Enerji](./ozel_arastirma_alanlari/climate_tech_ve_karbon_yakalama/04_Arastirma_ve_Bitirme/arastirma_dogrudan_hava_yakalama_ve_temiz_enerji.md) | İklim Teknolojileri (🔬 Özel Araştırma) | Termodinamik Ayırma İşi, Katı Amin Sorpsiyonu, Mineralizasyon |
-| **19** | [Algoritmik Piyasa Yapıcılığı ve HFT Mimarisi](./ozel_arastirma_alanlari/fintek_ai/04_Arastirma_ve_Bitirme/arastirma_algoritmik_piyasa_yapiciligi_ve_yuksek_frekansli_hft.md) | Fintek & AI (🔬 Özel Araştırma) | Avellaneda-Stoikov HJB Çözümü, LOB Mikroyapısı, FPGA/Bypass |
-| **20** | [Kuantum Hesaplama ve Süperiletken Kübitler](./ozel_arastirma_alanlari/kuantum_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_kuantum_hesaplama_ve_kubit_mimarileri.md) | Kuantum Mühendisliği (🔬 Özel Araştırma) | Transmon Hamiltonyeni, Yüzey Kodları (Surface Code), QEC |
-| **21** | [Asteroit Madenciliği ve ISRU Teknolojileri](./ozel_arastirma_alanlari/uzay_madenciligi_ve_lojistigi/04_Arastirma_ve_Bitirme/arastirma_asteroit_madenciligi_ve_in_situ_kaynak_kullanimi.md) | Uzay Madenciliği (🔬 Özel Araştırma) | Tsiolkovsky Roket Denklemi, Güneş Termal Ayrıştırma, Lojistik |
-| **22** | [Hassas Tıp ve CRISPR/mRNA Gen Tedavileri](./saglik/tip/04_Arastirma_ve_Bitirme/arastirma_hassas_tip_ve_mrna_gen_tedavileri.md) | Tıp (🩺 Sağlık Bilimleri) | CRISPR-Cas9 DSB Mekanizması, LNP Taşınımı, Hedefe Yönelik Tedavi |
-| **23** | [Bilinç Felsefesi ve AGI Ontolojisi](./sosyal_ve_beseri_bilimler/felsefe/04_Arastirma_ve_Bitirme/arastirma_bilinc_felsefesi_ve_agi_ontolojisi.md) | Felsefe (⚖️ Sosyal Bilimler) | Entegre Bilgi Kuramı ($\\Phi$), İkili Varlık Kuramı, Semantik vs Sentaks |
-| **24** | [Makroekonomik Kaldıraç ve Dijital Paralar (CBDC)](./sosyal_ve_beseri_bilimler/iktisat/04_Arastirma_ve_Bitirme/arastirma_makroekonomik_kaldirac_ve_merkez_bankaciligi.md) | İktisat (⚖️ Sosyal Bilimler) | IS-LM-PC Dengesi, Taylor Kuralı, İki Kademeli CBDC |
-| **25** | [Bilişsel Mimari ve Davranışsal Karar Kuramı](./sosyal_ve_beseri_bilimler/psikoloji/04_Arastirma_ve_Bitirme/arastirma_bilissel_mimari_ve_davranissal_karar_kurami.md) | Psikoloji (⚖️ Sosyal Bilimler) | Prospect Theory Değer Fonksiyonu, Aktif Çıkarım, ACT-R |
-| **26** | [Yerçekimsel Dalga Astronomisi & Karadelikler](./temel_bilimler/astronomi_ve_uzay_bilimleri/04_Arastirma_ve_Bitirme/arastirma_yercekimsel_dalga_astronomisi_ve_karadelik_termodinamigi.md) | Astronomi & Uzay (🧪 Temel Fen) | Kuadrupol Formülü, Karadelik Birleşmeleri, Hawking Entropisi |
-| **27** | [Hesaplamalı Biyoloji ve Protein Tasarımı](./temel_bilimler/biyoloji/04_Arastirma_ve_Bitirme/arastirma_protein_katlanmasi_alphafold_ve_yapisal_biyoloji.md) | Biyoloji (🧪 Temel Fen) | AlphaFold Evoformer, Değişmez Nokta Dikkati (IPA), RFdiffusion |
-| **28** | [Standart Model ve Kuantum Kütleçekimi Ufukları](./temel_bilimler/fizik/04_Arastirma_ve_Bitirme/arastirma_standart_model_ve_sicim_teorisi_ufuklari.md) | Fizik (🧪 Temel Fen) | Yang-Mills Ayar Teorisi, Higgs Mekanizması, AdS/CFT Uyuşumu |
-| **29** | [Kuantum Kimyası ve DFT Moleküler Dinamik](./temel_bilimler/kimya/04_Arastirma_ve_Bitirme/arastirma_kuantum_kimyasi_ve_dft_molekuler_dinamik.md) | Kimya (🧪 Temel Fen) | Kohn-Sham DFT, Car-Parrinello AIMD, Yapay Zeka Kuvvet Alanları |
-| **30** | [Kategori Teorisi ve Biçimsel İspat Sistemleri](./temel_bilimler/matematik/04_Arastirma_ve_Bitirme/arastirma_kategori_teorisi_ve_formal_ispat_sistemleri.md) | Matematik (🧪 Temel Fen) | Functor/Doğal Dönüşüm, Curry-Howard Eşbiçimliliği, Lean 4 |
+{monographs_table}
 
 ---
 
 <div align="center">
 
 ## 🧠 SİSTEMATİK ÖĞRENME & BİLİŞSEL KALDIRAÇ METODOLOJİLERİ
+
+<div align="center">
+  <img src="assets/uaos_cognitive_leverage.jpg" alt="Sistematik Öğrenme ve Bilişsel Kaldıraç" width="100%" />
+  <sub><i>Bilişsel Kaldıraç Mimarisi: Arşimet kaldıracı, Zettelkasten bilgi ağı ve derin odaklanma disiplini.</i></sub>
+</div>
 
 Bu kütüphanedeki verimi en üst düzeye çıkarmak için kanıtlanmış bilişsel metodolojileri uygulayın:
 
@@ -527,7 +463,8 @@ Bu kütüphanedeki verimi en üst düzeye çıkarmak için kanıtlanmış biliş
 - [x] **Faz 3:** CI/CD otomatik repo bütünlüğü ve indeks doğrulama test hattı (`.github/workflows/validate.yml`).
 - [x] **Faz 4:** Polimatik zihinsel modeller, düşünürler panteonu ve felsefi aksiyomların mimariye kazandırılması.
 - [x] **Faz 5:** İnteraktif CLI arama ve ağaç görselleştirme motoru (`scripts/search_curriculum.py`) ve {total_monographs} derin akademik araştırma monografı (`assets/curriculum_index.json`).
-- [ ] **Faz 6:** Uluslararası çok dilli akademik genişleme ve etkileşimli bilgi grafiği arayüzü.
+- [x] **Faz 6:** Etkileşimli Bilgi Grafiği ve Müfredat Gezgini ([docs/index.html](./docs/index.html)), 21/21 fakülte kapsayan {total_monographs} Master Araştırma Monografı ve otomatik konteyner portalları.
+- [ ] **Faz 7:** Uluslararası çok dilli (EN/TR) akademik genişleme — İngilizce genel bakış ([README.en.md](./README.en.md)) yayında; uluslararası seminer serileri ve bölüm çevirileri devam ediyor.
 
 ---
 
@@ -586,7 +523,7 @@ Bu akademik işletim sistemini, müfredat mimarisini veya araştırma monografla
   author       = {{Çetin, Bahattin Yunus}},
   title        = {{University Courses (UC): Evrensel Akademik İşletim Sistemi \\& Solopreneur Bilgi Mimarisi}},
   year         = {{2026}},
-  version      = {{4.6.0}},
+  version      = {{5.0.0}},
   publisher    = {{GitHub}},
   url          = {{https://github.com/bahattinyunus/university-courses}},
   license      = {{MIT}}

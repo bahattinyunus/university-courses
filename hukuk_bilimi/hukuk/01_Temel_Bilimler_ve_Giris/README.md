@@ -1,21 +1,18 @@
-# 📂 01 — Temel Bilimler ve Giriş — Hukuk
+[← Bölüm Ana Sayfası](../README.md) · [🏛️ Fakülte](../../README.md) · [🌌 UAOS Ana Sayfa](../../../readme.md)
+
+# 📂 01 — Temel Bilimler ve Seminerler · Hukuk
 
 ## 📖 Açıklama
-Hukuk bölümüne giriş niteliğindeki temel ders notları, hukukun temel kavramları, hukuk tarihi ve yöntem bilgisi.
+Bölüme giriş niteliğindeki temel ders notları, genel kavramlar ve başlangıç kaynakları.
 
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?
-1. `DERS_SABLONU.md` (üst dizindeki) dosyasını bu klasöre kopyala
-2. Dosyayı `DERS_ADI.md` olarak yeniden adlandır
-3. İçini ders notları, ödevler ve kaynaklarla doldur
-4. Pull Request aç veya doğrudan push et
 
-## 🗂️ Örnek İçerikler
-- Hukuka Giriş notları
-- Hukukun Temel Kavramları özeti
-- Roma Hukuku ders notları
-- Hukuk Felsefesi kaynakları
+1. Kök dizindeki [templates/COURSE_TEMPLATE.md](../../../templates/COURSE_TEMPLATE.md) şablonunu bu klasöre kopyalayın.
+2. Dosyayı `DERS_ADI.md` (veya ilgili seminer/proje/sertifika adı) olarak yeniden adlandırın.
+3. İçeriği ders notları, kavramsal/matematiksel modeller, ödevler ve kaynaklarla doldurun.
+4. Pull Request açın veya değişikliklerinizi doğrudan gönderin.
 
 > [!NOTE]
-> Bu klasör **Hukuk** bölümünün **01 — Temel Bilimler ve Giriş** dönemine aittir.
+> Bu klasör **Hukuk** bölümünün **01 — Temel Bilimler ve Seminerler** kademesine aittir.

@@ -1,15 +1,31 @@
-# 🪐 EPİSTEMİK VİZYON VE FELSEFE
+[← Ana Sayfa](../readme.md) · [🗂️ Müfredat İndeksi](../SUMMARY.md) · [🌌 Etkileşimli Bilgi Grafiği](../docs/index.html)
 
-Bu bölüm, **UNIVERSITY COURSES** ekosisteminin zihinsel işletim sistemidir. Bilginin sadece depolanması değil, nasıl işlenmesi ve anlamlandırılması gerektiğine dair temel prensipleri içerir.
+# 👁️ Epistemik Vizyon & Bilgi Felsefesi
 
-## 💎 Temel İlkelerimiz
+Bilgi ontolojisi, felsefi sorgulama, zihin mimarisi ve ikinci beyin (PKM) temelleri
 
-1.  **Sorgulanabilirlik:** Hiçbir bilgi mutlak değildir; her veri yeni kanıtlarla güncellenmeyi bekleyen bir hipotezdir.
-2.  **Bütünsel Yaklaşım:** Uzmanlaşma değerlidir, ancak gerçek bilgelik farklı disiplinler arasındaki ince bağları görebilmektedir.
-3.  **Otonomi:** Eğitim, bir kap doldurmak değil, bir ateşi yakmaktır. Bu kütüphane, kendi başınıza yanmanızı sağlayacak kıvılcımları sunar.
+> *“Bilgi bir ışıktır; onu samimiyetle arayan zihin karanlıkta kalmaz. Hakikatin peşinde olmak en yüce insanlık görevidir.” — **El-Bîrûnî***
 
-> [!IMPORTANT]
-> Buradaki felsefe, belirli bir dünya görüşünü dayatmak yerine, **kişisel dünya görüşünüzü inşa etmeniz için gereken ham maddeyi ve yapısal araçları** sağlar.
+| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 🔬 Master Araştırma Monografı |
+| :--- | :---: | :---: | :---: |
+| `epistemik` | **3** | **21** | **1** |
 
 ---
-"Bütün insanlar doğaları gereği bilmek isterler." — **Aristoteles**
+
+## 🔬 Öne Çıkan Araştırma Monografları (1 Eser)
+
+| No | Araştırma Monografı | Disiplin | Odak Alanı |
+| :---: | :--- | :--- | :--- |
+| **01** | [Polimatik Bilişsel Mimari, İkinci Beyin (PKM) ve Yüksek Kaldıraçlı Zihin Sistemleri](./zihin_mimarisi/04_Arastirma_ve_Bitirme/arastirma_polimatik_bilissel_mimari_ve_ikinci_beyin.md) | [Zihin Mimarisi](./zihin_mimarisi/) | PKM, Zettelkasten, Bilişsel Sentez, Solopreneur Kaldıraç |
+
+---
+
+## 📚 Disiplinler (3 Alan)
+
+|   |   |   |
+| :--- | :--- | :--- |
+| [Bilgi Ontolojisi](./bilgi_ontolojisi/) | [Felsefi Sorgulama](./felsefi_sorgulama/) | [Zihin Mimarisi](./zihin_mimarisi/) |
+
+---
+
+[← Ana Sayfaya Dön (`readme.md`)](../readme.md) · [🗂️ Müfredat İndeksi](../SUMMARY.md)

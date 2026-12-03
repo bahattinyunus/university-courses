@@ -9,7 +9,7 @@ on:
 
 jobs:
   validate:
-    name: Sanity & Indexing Check
+    name: Sanity, Unit Tests & Indexing Check
     runs-on: ubuntu-latest
 
     steps:
@@ -25,6 +25,10 @@ jobs:
         run: |
           python scripts/final_sanity_check.py
 
+      - name: Run UAOS Unit Test Suite
+        run: |
+          python -m unittest discover -s tests -v
+
       - name: Verify Indexing & README Build
         run: |
           python scripts/manage_repo.py --build-all
@@ -33,6 +37,6 @@ jobs:
         run: |
           git status --porcelain
           if [ -n "$(git status --porcelain)" ]; then
-            echo "::error::Generated indexes or README files are out of sync. Please run 'python scripts/manage_repo.py --build-all' locally."
+            echo "::error::Generated indexes, docs, or README files are out of sync. Please run 'python scripts/manage_repo.py --build-all' locally."
             exit 1
           fi

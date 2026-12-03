@@ -1,6 +1,6 @@
-# Agro Tek Ve Topraksiz Tarim
+# Agro-Tek ve Topraksız Tarım
 
-Bu klasör **Agro Tek Ve Topraksiz Tarim** alanına ait akademik notlar, araştırmalar, lisansüstü çalışmalar ve sektörel standartlar içindir.
+Bu klasör **Agro-Tek ve Topraksız Tarım** alanına ait akademik notlar, araştırmalar, lisansüstü çalışmalar ve sektörel standartlar içindir.
 
 ---
 
@@ -16,4 +16,4 @@ Akademik ve profesyonel sistem entegrasyonu kapsamında bu bölüm için öneril
 - [06 — Sertifikasyon ve Endüstriyel Standartlar](06_Sertifikasyon_ve_Endustriyel_Standartlar/)
 
 > [!TIP]
-> Yeni bir ders veya çalışma eklerken ana dizindeki `DERS_SABLONU.md` dosyasını kopyalayarak ilgili alt klasörün içine koyabilir ve kolayca kendi dökümantasyonunuzu oluşturabilirsiniz!
+> Yeni bir ders veya çalışma eklerken [templates/COURSE_TEMPLATE.md](../../templates/COURSE_TEMPLATE.md) şablonunu kopyalayarak ilgili alt klasörün içine koyabilir ve kolayca kendi dökümantasyonunuzu oluşturabilirsiniz!

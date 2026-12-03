@@ -1,21 +1,22 @@
-# 📂 04 — Araştırma ve Bitirme — Hukuk
+[← Bölüm Ana Sayfası](../README.md) · [🏛️ Fakülte](../../README.md) · [🌌 UAOS Ana Sayfa](../../../readme.md)
+
+# 📂 04 — Araştırma ve Bitirme · Hukuk
 
 ## 📖 Açıklama
-Bitirme tezleri, seminer çalışmaları, staj raporları ve akademik hukuk araştırmaları.
+Bitirme projeleri, staj raporları, seminer çalışmaları ve akademik araştırma notları.
+
+## 🔬 Bu Kademedeki Araştırma Monografları
+
+- [**Yapay Zeka Hukuku, Algoritmik Sorumluluk ve Otonom Sistemlerin Hukuki Statüsü**](./arastirma_yapay_zeka_hukuku_ve_algoritmik_sorumluluk.md) — *Otonom Ajan Sorumluluğu, AB AI Act, Kusursuz Sorumluluk*
 
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?
-1. `DERS_SABLONU.md` (üst dizindeki) dosyasını bu klasöre kopyala
-2. Dosyayı `DERS_ADI.md` olarak yeniden adlandır
-3. İçini ders notları, ödevler ve kaynaklarla doldur
-4. Pull Request aç veya doğrudan push et
 
-## 🗂️ Örnek İçerikler
-- Lisans tez taslakları
-- Staj (avukatlık bürosu / mahkeme) raporları
-- Seminer sunumları (Anayasa, İdare, Ticaret)
-- Hukuk klinikleri çalışmaları
+1. Kök dizindeki [templates/COURSE_TEMPLATE.md](../../../templates/COURSE_TEMPLATE.md) şablonunu bu klasöre kopyalayın.
+2. Dosyayı `DERS_ADI.md` (veya ilgili seminer/proje/sertifika adı) olarak yeniden adlandırın.
+3. İçeriği ders notları, kavramsal/matematiksel modeller, ödevler ve kaynaklarla doldurun.
+4. Pull Request açın veya değişikliklerinizi doğrudan gönderin.
 
 > [!NOTE]
-> Bu klasör **Hukuk** bölümünün **04 — Araştırma ve Bitirme** dönemine aittir.
+> Bu klasör **Hukuk** bölümünün **04 — Araştırma ve Bitirme** kademesine aittir.

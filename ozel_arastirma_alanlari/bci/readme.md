@@ -1,6 +1,6 @@
-# Bci
+# Beyin-Bilgisayar Arayüzleri (BCI)
 
-Bu klasör **Bci** alanına ait akademik notlar, araştırmalar, lisansüstü çalışmalar ve sektörel standartlar içindir.
+Bu klasör **Beyin-Bilgisayar Arayüzleri (BCI)** alanına ait akademik notlar, araştırmalar, lisansüstü çalışmalar ve sektörel standartlar içindir.
 
 ---
 
@@ -16,4 +16,4 @@ Akademik ve profesyonel sistem entegrasyonu kapsamında bu bölüm için standar
 - [06 — Sertifikasyon ve Endüstriyel Standartlar](06_Sertifikasyon_ve_Endustriyel_Standartlar/)
 
 > [!TIP]
-> Yeni bir ders veya çalışma eklerken `templates/COURSE_TEMPLATE.md` dosyasını referans alarak dökümantasyonunuzu oluşturabilirsiniz.
+> Yeni bir ders veya çalışma eklerken [templates/COURSE_TEMPLATE.md](../../templates/COURSE_TEMPLATE.md) dosyasını referans alarak dökümantasyonunuzu oluşturabilirsiniz.

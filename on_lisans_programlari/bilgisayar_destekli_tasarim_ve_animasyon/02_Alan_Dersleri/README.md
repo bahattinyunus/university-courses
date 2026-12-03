@@ -1,4 +1,6 @@
-# 📂 02 — Alan Dersleri — Bilgisayar Destekli Tasarim Ve Animasyon
+[← Bölüm Ana Sayfası](../README.md) · [🏛️ Fakülte](../../README.md) · [🌌 UAOS Ana Sayfa](../../../readme.md)
+
+# 📂 02 — Alan Dersleri ve Pratik · Bilgisayar Destekli Tasarım ve Animasyon
 
 ## 📖 Açıklama
 Bölümün özgül ve zorunlu alan derslerine ait notlar, ödevler ve kaynaklar.
@@ -6,10 +8,11 @@ Bölümün özgül ve zorunlu alan derslerine ait notlar, ödevler ve kaynaklar.
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?
-1. `DERS_SABLONU.md` (üst dizindeki) dosyasını bu klasöre kopyala
-2. Dosyayı `DERS_ADI.md` olarak yeniden adlandır
-3. İçini ders notları, ödevler ve kaynaklarla doldur
-4. Pull Request aç veya doğrudan push et
+
+1. Kök dizindeki [templates/COURSE_TEMPLATE.md](../../../templates/COURSE_TEMPLATE.md) şablonunu bu klasöre kopyalayın.
+2. Dosyayı `DERS_ADI.md` (veya ilgili seminer/proje/sertifika adı) olarak yeniden adlandırın.
+3. İçeriği ders notları, kavramsal/matematiksel modeller, ödevler ve kaynaklarla doldurun.
+4. Pull Request açın veya değişikliklerinizi doğrudan gönderin.
 
 > [!NOTE]
-> Bu klasör **Bilgisayar Destekli Tasarim Ve Animasyon** bölümünün **02 — Alan Dersleri** dönemine aittir.
+> Bu klasör **Bilgisayar Destekli Tasarım ve Animasyon** bölümünün **02 — Alan Dersleri ve Pratik** kademesine aittir.

@@ -1,6 +1,6 @@
-# Ozel Egitim Ogretmenligi
+# Özel Eğitim Öğretmenliği
 
-Bu klasör **Ozel Egitim Ogretmenligi** alanına ait akademik notlar, araştırmalar, lisansüstü çalışmalar ve sektörel standartlar içindir.
+Bu klasör **Özel Eğitim Öğretmenliği** alanına ait akademik notlar, araştırmalar, lisansüstü çalışmalar ve sektörel standartlar içindir.
 
 ---
 
@@ -16,4 +16,4 @@ Akademik ve profesyonel sistem entegrasyonu kapsamında bu bölüm için öneril
 - [06 — Sertifikasyon ve Endüstriyel Standartlar](06_Sertifikasyon_ve_Endustriyel_Standartlar/)
 
 > [!TIP]
-> Yeni bir ders veya çalışma eklerken ana dizindeki `DERS_SABLONU.md` dosyasını kopyalayarak ilgili alt klasörün içine koyabilir ve kolayca kendi dökümantasyonunuzu oluşturabilirsiniz!
+> Yeni bir ders veya çalışma eklerken [templates/COURSE_TEMPLATE.md](../../templates/COURSE_TEMPLATE.md) şablonunu kopyalayarak ilgili alt klasörün içine koyabilir ve kolayca kendi dökümantasyonunuzu oluşturabilirsiniz!

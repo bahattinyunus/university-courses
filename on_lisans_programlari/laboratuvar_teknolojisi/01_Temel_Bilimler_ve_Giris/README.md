@@ -1,4 +1,6 @@
-# 📂 01 — Temel Bilimler ve Giriş — Laboratuvar Teknolojisi
+[← Bölüm Ana Sayfası](../README.md) · [🏛️ Fakülte](../../README.md) · [🌌 UAOS Ana Sayfa](../../../readme.md)
+
+# 📂 01 — Temel Bilimler ve Seminerler · Laboratuvar Teknolojisi
 
 ## 📖 Açıklama
 Bölüme giriş niteliğindeki temel ders notları, genel kavramlar ve başlangıç kaynakları.
@@ -6,10 +8,11 @@ Bölüme giriş niteliğindeki temel ders notları, genel kavramlar ve başlang�
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?
-1. `DERS_SABLONU.md` (üst dizindeki) dosyasını bu klasöre kopyala
-2. Dosyayı `DERS_ADI.md` olarak yeniden adlandır
-3. İçini ders notları, ödevler ve kaynaklarla doldur
-4. Pull Request aç veya doğrudan push et
+
+1. Kök dizindeki [templates/COURSE_TEMPLATE.md](../../../templates/COURSE_TEMPLATE.md) şablonunu bu klasöre kopyalayın.
+2. Dosyayı `DERS_ADI.md` (veya ilgili seminer/proje/sertifika adı) olarak yeniden adlandırın.
+3. İçeriği ders notları, kavramsal/matematiksel modeller, ödevler ve kaynaklarla doldurun.
+4. Pull Request açın veya değişikliklerinizi doğrudan gönderin.
 
 > [!NOTE]
-> Bu klasör **Laboratuvar Teknolojisi** bölümünün **01 — Temel Bilimler ve Giriş** dönemine aittir.
+> Bu klasör **Laboratuvar Teknolojisi** bölümünün **01 — Temel Bilimler ve Seminerler** kademesine aittir.

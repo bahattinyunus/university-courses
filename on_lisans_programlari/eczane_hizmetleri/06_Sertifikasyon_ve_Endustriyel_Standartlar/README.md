@@ -1,15 +1,18 @@
-# 📂 06 — Sertifikasyon ve Endüstriyel Standartlar — Eczane Hizmetleri
+[← Bölüm Ana Sayfası](../README.md) · [🏛️ Fakülte](../../README.md) · [🌌 UAOS Ana Sayfa](../../../readme.md)
+
+# 📂 06 — Sertifikasyon ve Endüstriyel Standartlar · Eczane Hizmetleri
 
 ## 📖 Açıklama
-Mesleki yeterlilik sınavları, uluslararası sertifikalar ve endüstri standartları dökümantasyonu.
+Mesleki yeterlilik sınavları, uluslararası sertifikalar ve endüstri standartları dokümantasyonu.
 
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?
-1. `DERS_SABLONU.md` (üst dizindeki) dosyasını bu klasöre kopyala
-2. Dosyayı `DERS_ADI.md` (veya ilgili sertifika/tez adı) olarak yeniden adlandır
-3. İçini içeriklerle doldur
-4. Pull Request aç veya doğrudan push et
+
+1. Kök dizindeki [templates/COURSE_TEMPLATE.md](../../../templates/COURSE_TEMPLATE.md) şablonunu bu klasöre kopyalayın.
+2. Dosyayı `DERS_ADI.md` (veya ilgili seminer/proje/sertifika adı) olarak yeniden adlandırın.
+3. İçeriği ders notları, kavramsal/matematiksel modeller, ödevler ve kaynaklarla doldurun.
+4. Pull Request açın veya değişikliklerinizi doğrudan gönderin.
 
 > [!NOTE]
-> Bu klasör **Eczane Hizmetleri** alanının **06 — Sertifikasyon ve Endüstriyel Standartlar** katmanına aittir.
+> Bu klasör **Eczane Hizmetleri** bölümünün **06 — Sertifikasyon ve Endüstriyel Standartlar** kademesine aittir.

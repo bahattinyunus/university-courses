@@ -1,21 +1,18 @@
-# 📂 03 — Seçmeli & İleri Uygulama — Hukuk
+[← Bölüm Ana Sayfası](../README.md) · [🏛️ Fakülte](../../README.md) · [🌌 UAOS Ana Sayfa](../../../readme.md)
+
+# 📂 03 — Seçmeli ve İleri Uygulama · Hukuk
 
 ## 📖 Açıklama
-Seçmeli hukuk dersleri, ileri düzey vaka çalışmaları, moot court (mahkeme simülasyonu) ve uzmanlık alanı projeleri.
+Seçmeli dersler, derinlemesine uygulama projeleri ve uzmanlaşma çalışmaları.
 
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?
-1. `DERS_SABLONU.md` (üst dizindeki) dosyasını bu klasöre kopyala
-2. Dosyayı `DERS_ADI.md` olarak yeniden adlandır
-3. İçini ders notları, ödevler ve kaynaklarla doldur
-4. Pull Request aç veya doğrudan push et
 
-## 🗂️ Örnek İçerikler
-- KVKK / GDPR Hukuku notları
-- Uluslararası Tahkim vaka analizi
-- LegalTech ve Yapay Zekâ Hukuku araştırması
-- İş Hukuku seçmeli ders notları
+1. Kök dizindeki [templates/COURSE_TEMPLATE.md](../../../templates/COURSE_TEMPLATE.md) şablonunu bu klasöre kopyalayın.
+2. Dosyayı `DERS_ADI.md` (veya ilgili seminer/proje/sertifika adı) olarak yeniden adlandırın.
+3. İçeriği ders notları, kavramsal/matematiksel modeller, ödevler ve kaynaklarla doldurun.
+4. Pull Request açın veya değişikliklerinizi doğrudan gönderin.
 
 > [!NOTE]
-> Bu klasör **Hukuk** bölümünün **03 — Seçmeli & İleri Uygulama** dönemine aittir.
+> Bu klasör **Hukuk** bölümünün **03 — Seçmeli ve İleri Uygulama** kademesine aittir.

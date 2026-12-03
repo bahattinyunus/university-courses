@@ -1,4 +1,6 @@
-# 📂 00 — Akademik Hazırlık ve Dil — Bio Hacking Ve Longevity
+[← Bölüm Ana Sayfası](../README.md) · [🏛️ Fakülte](../../README.md) · [🌌 UAOS Ana Sayfa](../../../readme.md)
+
+# 📂 00 — Akademik Hazırlık ve Dil · Bio-Hacking ve Longevity
 
 ## 📖 Açıklama
 Hazırlık sınıfı müfredatı, yabancı dil yeterlilik çalışmaları ve akademik oryantasyon.
@@ -6,10 +8,11 @@ Hazırlık sınıfı müfredatı, yabancı dil yeterlilik çalışmaları ve aka
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?
-1. `DERS_SABLONU.md` (üst dizindeki) dosyasını bu klasöre kopyala
-2. Dosyayı `DERS_ADI.md` olarak yeniden adlandır
-3. İçini ders notları, ödevler ve kaynaklarla doldur
-4. Pull Request aç veya doğrudan push et
+
+1. Kök dizindeki [templates/COURSE_TEMPLATE.md](../../../templates/COURSE_TEMPLATE.md) şablonunu bu klasöre kopyalayın.
+2. Dosyayı `DERS_ADI.md` (veya ilgili seminer/proje/sertifika adı) olarak yeniden adlandırın.
+3. İçeriği ders notları, kavramsal/matematiksel modeller, ödevler ve kaynaklarla doldurun.
+4. Pull Request açın veya değişikliklerinizi doğrudan gönderin.
 
 > [!NOTE]
-> Bu klasör **Bio Hacking Ve Longevity** bölümünün **00 — Akademik Hazırlık ve Dil** dönemine aittir.
+> Bu klasör **Bio-Hacking ve Longevity** bölümünün **00 — Akademik Hazırlık ve Dil** kademesine aittir.

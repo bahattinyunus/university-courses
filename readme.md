@@ -5,19 +5,21 @@
 # 🌌 UNIVERSITY COURSES (UC)
 ### *Evrensel Akademik İşletim Sistemi & Solopreneur Bilgi Mimarisi* 🌐🧬🏗️
 
-[![Versiyon](https://img.shields.io/badge/%C3%87EK%C4%B0RDEK-v4.6--RESEARCH-00A9E0?style=for-the-badge&logo=target)](./)
+🇹🇷 **Türkçe** · [🇬🇧 English Overview](./README.en.md) · [🌌 Etkileşimli Bilgi Grafiği](./docs/index.html)
+
+[![Versiyon](https://img.shields.io/badge/%C3%87EK%C4%B0RDEK-v5.0--POLYMATH-00A9E0?style=for-the-badge&logo=target)](./)
 [![Mimar](https://img.shields.io/badge/M%C4%B0MAR-Yunus_%C3%87etin-D4AF37?style=for-the-badge&logo=codeforces&logoColor=white)](https://github.com/arch-yunus)
 [![Repo](https://img.shields.io/badge/REPO-university--courses-black?style=for-the-badge&logo=github)](https://github.com/bahattinyunus/university-courses)
 [![Kapsam](https://img.shields.io/badge/KAPSAM-374_Disiplin-18453B?style=for-the-badge&logo=rocket)](./SUMMARY.md)
 [![Kademeler](https://img.shields.io/badge/KADEMELER-2618_Mod%C3%BCl-6f42c1?style=for-the-badge&logo=diagram)](./SUMMARY.md)
-[![Monograflar](https://img.shields.io/badge/MONOGRAFLAR-30_Derin_Arastirma-ff69b4?style=for-the-badge&logo=googlescholar&logoColor=white)](./assets/curriculum_index.json)
+[![Monograflar](https://img.shields.io/badge/MONOGRAFLAR-50_Derin_Arastirma-ff69b4?style=for-the-badge&logo=googlescholar&logoColor=white)](./assets/curriculum_index.json)
 [![Lisans](https://img.shields.io/badge/L%C4%B0SANS-MIT-2ea44f?style=for-the-badge&logo=open-source-initiative&logoColor=white)](./LICENSE)
 
 <br/>
 
 | 🏛️ Tematik Fakülte | 📚 Akademik Disiplin | ⚙️ Modüler Kademe | 🔬 Araştırma Monografı |
 | :---: | :---: | :---: | :---: |
-| **`21` Konteyner** | **`374` Bölüm** | **`2618` Modül (`00–06`)** | **`30` Master Eser** |
+| **`21` Konteyner** | **`374` Bölüm** | **`2618` Modül (`00–06`)** | **`50` Master Eser** |
 
 ---
 
@@ -43,10 +45,10 @@
 | Bölüm | Odak Alanı | Bölüm | Odak Alanı |
 | :--- | :--- | :--- | :--- |
 | 📜 [Manifesto](#-evrensel-akil-ve-bireysel-egemenlik-manifestosu) | Epistemik vizyon & bireysel egemenlik | 📚 [Akademik Atıf & Katkı](#-akademik-atif-citation) | BibTeX, katkı & MIT lisansı |
-| 🏛️ [Polimatlar Panteonu](#%EF%B8%8F-büyük-düşünürler-ve-polimatlar-panteonu-the-polymath-pantheon) | 8 alanda büyük düşünürlerden seçkiler | ⏳ [Medeniyet Kronolojisi](#-epistemik-medeniyet-ve-bilim-kronolojisi) | Antik Çağ'dan Yapay Zeka Çağı'na |
+| 🏛️ [Polimatlar Panteonu](#%EF%B8%8F-büyük-düşünürler-ve-polimatlar-panteonu-the-polymath-pantheon) | 9 alanda büyük düşünürlerden seçkiler | ⏳ [Medeniyet Kronolojisi](#-epistemik-medeniyet-ve-bilim-kronolojisi) | Antik Çağ'dan Yapay Zeka Çağı'na |
 | 🧠 [Zihinsel Modeller](#-zihinsel-modeller-ve-polimatik-düşünce-alet-çantasi) | 16 temel akıl yürütme ve karar modeli | 📜 [10 Epistemik Aksiyom](#-polimatin-10-epistemik-aksiyomu) | Polimatik düşünce ilkeleri |
 | 🌟 [Polimat İlkeleri](#-tarihin-büyük-polimatlarinin-zihinsel-ilkeleri) | 6 tarihsel sentez ve düşünce modeli | 🛤️ [Öğrenme Rotaları](#%EF%B8%8F-disiplinlerarasi-polimatik-öğrenme-rotalari) | 6 yüksek kaldıraçlı sentez yolu |
-| 📖 [Evrensel Disiplin Matrisi](#-the-universal-discipline-matrix-374-bölüm--2618-kademe) | 3 sütunlu açık erişim arşivi | 🔬 [30 Master Monograf](#-uaos-ileri-akademik-ve-teknolojik-araştirma-monograflari-30-master-eser) | İleri düzey bilimsel araştırmalar |
+| 📖 [Evrensel Disiplin Matrisi](#-the-universal-discipline-matrix-374-bölüm--2618-kademe) | 3 sütunlu açık erişim arşivi | 🔬 [50 Master Monograf](#-uaos-ileri-akademik-ve-teknolojik-araştirma-monograflari-50-master-eser) | İleri düzey bilimsel araştırmalar |
 | ⏱️ [Çalışma Metodolojisi](#-sistematik-öğrenme--bilişsel-kaldiraç-metodolojileri) | Deep Work, PKM, Feynman & haftalık ritim | 🗺️ [Yol Haritası & SSS](#%EF%B8%8F-proje-yol-haritasi-roadmap) | Fazlar, atıf (BibTeX) & katkı |
 
 ---
@@ -271,6 +273,11 @@ Modern polimatın karar alma, problem çözme ve sistem tasarımı için kulland
 
 ## 🛤️ DİSİPLİNLERARASI POLİMATİK ÖĞRENME ROTALARI
 
+<div align="center">
+  <img src="assets/uaos_learning_tracks.jpg" alt="Disiplinlerarası Polimatik Öğrenme Rotaları" width="100%" />
+  <sub><i>Disiplinlerarası Polimatik Öğrenme Rotaları: 6 yüksek kaldıraçlı sentez yolunun göksel yıldız haritası.</i></sub>
+</div>
+
 Tek bir fakülteye sıkışmadan, yüksek kaldıraçlı sentez becerisi kazanmak isteyenler için UAOS içindeki doğrudan bağlantılı 6 örnek polimatik rota:
 
 | Rota | Hedef Profil | Önerilen Disiplin Zinciri (Doğrudan Erişim) |
@@ -309,8 +316,8 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Askeri Havacilik Ve Uzay](./askeri_bilimler_ve_savunma_teknolojileri/askeri_havacilik_ve_uzay/) | [Askeri Istihbarat Analizi](./askeri_bilimler_ve_savunma_teknolojileri/askeri_istihbarat_analizi/) | [Deniz Harp Ve Su Alti Stratejileri](./askeri_bilimler_ve_savunma_teknolojileri/deniz_harp_ve_su_alti_stratejileri/) |
-| [Komuta Kontrol Ve Strateji](./askeri_bilimler_ve_savunma_teknolojileri/komuta_kontrol_ve_strateji/) | [Savunma Yonetimi Ve Lojistik](./askeri_bilimler_ve_savunma_teknolojileri/savunma_yonetimi_ve_lojistik/) | [Siber Savunma Ve Elektronik Harp](./askeri_bilimler_ve_savunma_teknolojileri/siber_savunma_ve_elektronik_harp/) |
+| [Askeri Havacılık ve Uzay](./askeri_bilimler_ve_savunma_teknolojileri/askeri_havacilik_ve_uzay/) | [Askeri İstihbarat Analizi](./askeri_bilimler_ve_savunma_teknolojileri/askeri_istihbarat_analizi/) | [Deniz Harp ve Su Altı Stratejileri](./askeri_bilimler_ve_savunma_teknolojileri/deniz_harp_ve_su_alti_stratejileri/) |
+| [Komuta Kontrol ve Strateji](./askeri_bilimler_ve_savunma_teknolojileri/komuta_kontrol_ve_strateji/) | [Savunma Yönetimi ve Lojistik](./askeri_bilimler_ve_savunma_teknolojileri/savunma_yonetimi_ve_lojistik/) | [Siber Savunma ve Elektronik Harp](./askeri_bilimler_ve_savunma_teknolojileri/siber_savunma_ve_elektronik_harp/) |
 
 ---
 
@@ -328,12 +335,12 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Alman Dili Ve Edebiyati](./edebiyat_ve_diller/alman_dili_ve_edebiyati/) | [Arap Dili Ve Edebiyati](./edebiyat_ve_diller/arap_dili_ve_edebiyati/) | [Cin Dili Ve Edebiyati](./edebiyat_ve_diller/cin_dili_ve_edebiyati/) |
-| [Cin Klasik Calismalari](./edebiyat_ve_diller/cin_klasik_calismalari/) | [Dogu Kulturleri Ve Bolge Arastirmalari](./edebiyat_ve_diller/dogu_kulturleri_ve_bolge_arastirmalari/) | [Fars Dili Ve Edebiyati](./edebiyat_ve_diller/fars_dili_ve_edebiyati/) |
-| [Fransiz Dili Ve Edebiyati](./edebiyat_ve_diller/fransiz_dili_ve_edebiyati/) | [Hititoloji](./edebiyat_ve_diller/hititoloji/) | [Ingiliz Dili Ve Edebiyati](./edebiyat_ve_diller/ingiliz_dili_ve_edebiyati/) |
-| [Ispanyol Dili Ve Edebiyati](./edebiyat_ve_diller/ispanyol_dili_ve_edebiyati/) | [Italyan Dili Ve Edebiyati](./edebiyat_ve_diller/italyan_dili_ve_edebiyati/) | [Japon Dili Ve Edebiyati](./edebiyat_ve_diller/japon_dili_ve_edebiyati/) |
-| [Kore Dili Ve Edebiyati](./edebiyat_ve_diller/kore_dili_ve_edebiyati/) | [Mutercim Ve Tercumanlik](./edebiyat_ve_diller/mutercim_ve_tercumanlik/) | [Rus Dili Ve Edebiyati](./edebiyat_ve_diller/rus_dili_ve_edebiyati/) |
-| [Sumeroloji](./edebiyat_ve_diller/sumeroloji/) | [Turk Dili Ve Edebiyati](./edebiyat_ve_diller/turk_dili_ve_edebiyati/) |   |
+| [Alman Dili ve Edebiyatı](./edebiyat_ve_diller/alman_dili_ve_edebiyati/) | [Arap Dili ve Edebiyatı](./edebiyat_ve_diller/arap_dili_ve_edebiyati/) | [Çin Dili ve Edebiyatı](./edebiyat_ve_diller/cin_dili_ve_edebiyati/) |
+| [Çin Klasik Çalışmaları](./edebiyat_ve_diller/cin_klasik_calismalari/) | [Doğu Kültürleri ve Bölge Araştırmaları](./edebiyat_ve_diller/dogu_kulturleri_ve_bolge_arastirmalari/) | [Fars Dili ve Edebiyatı](./edebiyat_ve_diller/fars_dili_ve_edebiyati/) |
+| [Fransız Dili ve Edebiyatı](./edebiyat_ve_diller/fransiz_dili_ve_edebiyati/) | [Hititoloji](./edebiyat_ve_diller/hititoloji/) | [İngiliz Dili ve Edebiyatı](./edebiyat_ve_diller/ingiliz_dili_ve_edebiyati/) |
+| [İspanyol Dili ve Edebiyatı](./edebiyat_ve_diller/ispanyol_dili_ve_edebiyati/) | [İtalyan Dili ve Edebiyatı](./edebiyat_ve_diller/italyan_dili_ve_edebiyati/) | [Japon Dili ve Edebiyatı](./edebiyat_ve_diller/japon_dili_ve_edebiyati/) |
+| [Kore Dili ve Edebiyatı](./edebiyat_ve_diller/kore_dili_ve_edebiyati/) | [Mütercim ve Tercümanlık](./edebiyat_ve_diller/mutercim_ve_tercumanlik/) | [Rus Dili ve Edebiyatı](./edebiyat_ve_diller/rus_dili_ve_edebiyati/) |
+| [Sümeroloji](./edebiyat_ve_diller/sumeroloji/) | [Türk Dili ve Edebiyatı](./edebiyat_ve_diller/turk_dili_ve_edebiyati/) |   |
 
 ---
 
@@ -369,7 +376,7 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Afet Yonetimi Ve Acil Durum Teknolojileri](./genel/afet_yonetimi_ve_acil_durum_teknolojileri/) | [Erasmus Ve Global Degisim Programlari](./genel/erasmus_ve_global_degisim_programlari/) | [Staj Ve Profesyonel Is Hayati Giris](./genel/staj_ve_profesyonel_is_hayati_giris/) |
+| [Afet Yönetimi ve Acil Durum Teknolojileri](./genel/afet_yonetimi_ve_acil_durum_teknolojileri/) | [Erasmus ve Global Değişim Programları](./genel/erasmus_ve_global_degisim_programlari/) | [Staj ve Profesyonel İş Hayatı Giriş](./genel/staj_ve_profesyonel_is_hayati_giris/) |
 
 ---
 
@@ -387,8 +394,8 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Dijital Tiyatro](./guzel_sanatlar/dijital_tiyatro/) | [El Sanatlari](./guzel_sanatlar/el_sanatlari/) | [Fotograf](./guzel_sanatlar/fotograf/) |
-| [Geleneksel Cin Operasi Ve Muzigi](./guzel_sanatlar/geleneksel_cin_operasi_ve_muzigi/) | [Geleneksel Turk Sanatlari](./guzel_sanatlar/geleneksel_turk_sanatlari/) | [Guzel Sanatlar Arastirma](./guzel_sanatlar/guzel_sanatlar_arastirma/) |
+| [Dijital Tiyatro](./guzel_sanatlar/dijital_tiyatro/) | [El Sanatları](./guzel_sanatlar/el_sanatlari/) | [Fotoğraf](./guzel_sanatlar/fotograf/) |
+| [Geleneksel Çin Operası ve Müziği](./guzel_sanatlar/geleneksel_cin_operasi_ve_muzigi/) | [Geleneksel Türk Sanatları](./guzel_sanatlar/geleneksel_turk_sanatlari/) | [Güzel Sanatlar Araştırma](./guzel_sanatlar/guzel_sanatlar_arastirma/) |
 | [Heykel](./guzel_sanatlar/heykel/) | [Resim](./guzel_sanatlar/resim/) |   |
 
 ---
@@ -407,7 +414,7 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Deniz Hukuku Ve Stratejisi](./hukuk_bilimi/deniz_hukuku_ve_stratejisi/) | [Hukuk](./hukuk_bilimi/hukuk/) |   |
+| [Deniz Hukuku ve Stratejisi](./hukuk_bilimi/deniz_hukuku_ve_stratejisi/) | [Hukuk](./hukuk_bilimi/hukuk/) |   |
 
 ---
 
@@ -425,7 +432,7 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Ilahiyat](./ilahiyat_ve_din/ilahiyat/) |   |   |
+| [İlahiyat](./ilahiyat_ve_din/ilahiyat/) |   |   |
 
 ---
 
@@ -443,8 +450,8 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Gazetecilik](./iletisim/gazetecilik/) | [Halkla Iliskiler Ve Reklamcilik](./iletisim/halkla_iliskiler_ve_reklamcilik/) | [Radyo Televizyon Ve Sinema](./iletisim/radyo_televizyon_ve_sinema/) |
-| [Yeni Medya Ve İletişim](./iletisim/yeni_medya_ve_iletisim/) |   |   |
+| [Gazetecilik](./iletisim/gazetecilik/) | [Halkla İlişkiler ve Reklamcılık](./iletisim/halkla_iliskiler_ve_reklamcilik/) | [Radyo Televizyon ve Sinema](./iletisim/radyo_televizyon_ve_sinema/) |
+| [Yeni Medya ve İletişim](./iletisim/yeni_medya_ve_iletisim/) |   |   |
 
 ---
 
@@ -462,10 +469,10 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Aws Certified Architect](./kariyer_ve_sertifikasyonlar/aws_certified_architect/) | [Cfa Chartered Financial Analyst](./kariyer_ve_sertifikasyonlar/cfa_chartered_financial_analyst/) | [Cisco Ccna Ccnp](./kariyer_ve_sertifikasyonlar/cisco_ccna_ccnp/) |
-| [Comptia A Plus Sec Plus](./kariyer_ve_sertifikasyonlar/comptia_a_plus_sec_plus/) | [Delf Dalf Fransizca](./kariyer_ve_sertifikasyonlar/delf_dalf_fransizca/) | [Goethe Zertifikat Almanca](./kariyer_ve_sertifikasyonlar/goethe_zertifikat_almanca/) |
-| [Google Cloud Professional](./kariyer_ve_sertifikasyonlar/google_cloud_professional/) | [Itil V4 Foundation](./kariyer_ve_sertifikasyonlar/itil_v4_foundation/) | [Microsoft Azure Solutions](./kariyer_ve_sertifikasyonlar/microsoft_azure_solutions/) |
-| [Pmp Proje Yonetimi](./kariyer_ve_sertifikasyonlar/pmp_proje_yonetimi/) | [Six Sigma Green Black Belt](./kariyer_ve_sertifikasyonlar/six_sigma_green_black_belt/) | [Toefl Ielts Ingilizce](./kariyer_ve_sertifikasyonlar/toefl_ielts_ingilizce/) |
+| [AWS Certified Architect](./kariyer_ve_sertifikasyonlar/aws_certified_architect/) | [CFA (Chartered Financial Analyst)](./kariyer_ve_sertifikasyonlar/cfa_chartered_financial_analyst/) | [Cisco CCNA / CCNP](./kariyer_ve_sertifikasyonlar/cisco_ccna_ccnp/) |
+| [CompTIA A+ & Security+](./kariyer_ve_sertifikasyonlar/comptia_a_plus_sec_plus/) | [DELF / DALF Fransızca](./kariyer_ve_sertifikasyonlar/delf_dalf_fransizca/) | [Goethe-Zertifikat Almanca](./kariyer_ve_sertifikasyonlar/goethe_zertifikat_almanca/) |
+| [Google Cloud Professional](./kariyer_ve_sertifikasyonlar/google_cloud_professional/) | [ITIL v4 Foundation](./kariyer_ve_sertifikasyonlar/itil_v4_foundation/) | [Microsoft Azure Solutions](./kariyer_ve_sertifikasyonlar/microsoft_azure_solutions/) |
+| [PMP Proje Yönetimi](./kariyer_ve_sertifikasyonlar/pmp_proje_yonetimi/) | [Six Sigma (Green / Black Belt)](./kariyer_ve_sertifikasyonlar/six_sigma_green_black_belt/) | [TOEFL & IELTS İngilizce](./kariyer_ve_sertifikasyonlar/toefl_ielts_ingilizce/) |
 
 ---
 
@@ -483,27 +490,27 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Adli Bilişim Mühendisliği](./meta_muhendislik/adli_bilisim_muhendisligi/) | [Akilli Gorsel Isitsel Muhendislik](./meta_muhendislik/akilli_gorsel_isitsel_muhendislik/) | [Akilli Molekuler Muhendislik](./meta_muhendislik/akilli_molekuler_muhendislik/) |
-| [Akilli Sebeke Bilgi Ve Mühendisliği](./meta_muhendislik/akilli_sebeke_bilgi_ve_muhendisligi/) | [Ambalaj Mühendisliği](./meta_muhendislik/ambalaj_muhendisligi/) | [Basim Teknolojileri](./meta_muhendislik/basim_teknolojileri/) |
-| [Beyin Bilgisayar Arayuzu Bci Mühendisliği](./meta_muhendislik/beyin_bilgisayar_arayuzu_bci_muhendisligi/) | [Bilgisayar Mühendisliği](./meta_muhendislik/bilgisayar_muhendisligi/) | [Bilişim Sistemleri Mühendisliği](./meta_muhendislik/bilisim_sistemleri_muhendisligi/) |
+| [Adli Bilişim Mühendisliği](./meta_muhendislik/adli_bilisim_muhendisligi/) | [Akıllı Görsel İşitsel Mühendislik](./meta_muhendislik/akilli_gorsel_isitsel_muhendislik/) | [Akıllı Moleküler Mühendislik](./meta_muhendislik/akilli_molekuler_muhendislik/) |
+| [Akıllı Şebeke Bilgi ve Mühendisliği](./meta_muhendislik/akilli_sebeke_bilgi_ve_muhendisligi/) | [Ambalaj Mühendisliği](./meta_muhendislik/ambalaj_muhendisligi/) | [Basım Teknolojileri](./meta_muhendislik/basim_teknolojileri/) |
+| [Beyin-Bilgisayar Arayüzü (BCI) Mühendisliği](./meta_muhendislik/beyin_bilgisayar_arayuzu_bci_muhendisligi/) | [Bilgisayar Mühendisliği](./meta_muhendislik/bilgisayar_muhendisligi/) | [Bilişim Sistemleri Mühendisliği](./meta_muhendislik/bilisim_sistemleri_muhendisligi/) |
 | [Biyokimya Mühendisliği](./meta_muhendislik/biyokimya_muhendisligi/) | [Biyomedikal Mühendisliği](./meta_muhendislik/biyomedikal_muhendisligi/) | [Biyosistem Mühendisliği](./meta_muhendislik/biyosistem_muhendisligi/) |
-| [Cevher Hazirlama Mühendisliği](./meta_muhendislik/cevher_hazirlama_muhendisligi/) | [Cevre Mühendisliği](./meta_muhendislik/cevre_muhendisligi/) | [Deniz Ulastirma İşletme Mühendisliği](./meta_muhendislik/deniz_ulastirma_isletme_muhendisligi/) |
-| [Deri Mühendisliği](./meta_muhendislik/deri_muhendisligi/) | [Dusuk Irtifa Teknolojisi Ve Iha](./meta_muhendislik/dusuk_irtifa_teknolojisi_ve_iha/) | [Elektrik Elektronik Mühendisliği](./meta_muhendislik/elektrik_elektronik_muhendisligi/) |
-| [Elektronik Ve Haberlesme Mühendisliği](./meta_muhendislik/elektronik_ve_haberlesme_muhendisligi/) | [Endustri Mühendisliği](./meta_muhendislik/endustri_muhendisligi/) | [Endustriyel Tasarim Mühendisliği](./meta_muhendislik/endustriyel_tasarim_muhendisligi/) |
+| [Cevher Hazırlama Mühendisliği](./meta_muhendislik/cevher_hazirlama_muhendisligi/) | [Çevre Mühendisliği](./meta_muhendislik/cevre_muhendisligi/) | [Deniz Ulaştırma İşletme Mühendisliği](./meta_muhendislik/deniz_ulastirma_isletme_muhendisligi/) |
+| [Deri Mühendisliği](./meta_muhendislik/deri_muhendisligi/) | [Düşük İrtifa Teknolojisi ve İHA](./meta_muhendislik/dusuk_irtifa_teknolojisi_ve_iha/) | [Elektrik-Elektronik Mühendisliği](./meta_muhendislik/elektrik_elektronik_muhendisligi/) |
+| [Elektronik ve Haberleşme Mühendisliği](./meta_muhendislik/elektronik_ve_haberlesme_muhendisligi/) | [Endüstri Mühendisliği](./meta_muhendislik/endustri_muhendisligi/) | [Endüstriyel Tasarım Mühendisliği](./meta_muhendislik/endustriyel_tasarim_muhendisligi/) |
 | [Enerji Sistemleri Mühendisliği](./meta_muhendislik/enerji_sistemleri_muhendisligi/) | [Finans Mühendisliği](./meta_muhendislik/finans_muhendisligi/) | [Fizik Mühendisliği](./meta_muhendislik/fizik_muhendisligi/) |
-| [Gemi İnşaati Ve Gemi Makineleri Mühendisliği](./meta_muhendislik/gemi_insaati_ve_gemi_makineleri_muhendisligi/) | [Gemi Makineleri İşletme Mühendisliği](./meta_muhendislik/gemi_makineleri_isletme_muhendisligi/) | [Geomatik Mühendisliği](./meta_muhendislik/geomatik_muhendisligi/) |
-| [Gida Mühendisliği](./meta_muhendislik/gida_muhendisligi/) | [Harita Mühendisliği](./meta_muhendislik/harita_muhendisligi/) | [Havacilik Ve Uzay Mühendisliği](./meta_muhendislik/havacilik_ve_uzay_muhendisligi/) |
-| [Imalat Mühendisliği](./meta_muhendislik/imalat_muhendisligi/) | [İnşaat Mühendisliği](./meta_muhendislik/insaat_muhendisligi/) | [Ipek Mühendisliği Ve Serikultur](./meta_muhendislik/ipek_muhendisligi_ve_serikultur/) |
+| [Gemi İnşaatı ve Gemi Makineleri Mühendisliği](./meta_muhendislik/gemi_insaati_ve_gemi_makineleri_muhendisligi/) | [Gemi Makineleri İşletme Mühendisliği](./meta_muhendislik/gemi_makineleri_isletme_muhendisligi/) | [Geomatik Mühendisliği](./meta_muhendislik/geomatik_muhendisligi/) |
+| [Gıda Mühendisliği](./meta_muhendislik/gida_muhendisligi/) | [Harita Mühendisliği](./meta_muhendislik/harita_muhendisligi/) | [Havacılık ve Uzay Mühendisliği](./meta_muhendislik/havacilik_ve_uzay_muhendisligi/) |
+| [İmalat Mühendisliği](./meta_muhendislik/imalat_muhendisligi/) | [İnşaat Mühendisliği](./meta_muhendislik/insaat_muhendisligi/) | [İpek Mühendisliği ve Serikültür](./meta_muhendislik/ipek_muhendisligi_ve_serikultur/) |
 | [İşletme Mühendisliği](./meta_muhendislik/isletme_muhendisligi/) | [Jeofizik Mühendisliği](./meta_muhendislik/jeofizik_muhendisligi/) | [Jeoloji Mühendisliği](./meta_muhendislik/jeoloji_muhendisligi/) |
-| [Kagit Bilimi Ve Mühendisliği](./meta_muhendislik/kagit_bilimi_ve_muhendisligi/) | [Karbon Notr Bilimi Ve Teknolojisi](./meta_muhendislik/karbon_notr_bilimi_ve_teknolojisi/) | [Kimya Mühendisliği](./meta_muhendislik/kimya_muhendisligi/) |
-| [Kontrol Ve Otomasyon Mühendisliği](./meta_muhendislik/kontrol_ve_otomasyon_muhendisligi/) | [Maden Mühendisliği](./meta_muhendislik/maden_muhendisligi/) | [Makine Mühendisliği](./meta_muhendislik/makine_muhendisligi/) |
-| [Matematik Mühendisliği](./meta_muhendislik/matematik_muhendisligi/) | [Mekatronik Mühendisliği](./meta_muhendislik/mekatronik_muhendisligi/) | [Metalurji Ve Malzeme Mühendisliği](./meta_muhendislik/metalurji_ve_malzeme_muhendisligi/) |
-| [Mikro Nano Sistemler Ve Mems](./meta_muhendislik/mikro_nano_sistemler_ve_mems/) | [Modelleme Ve Simulasyon](./meta_muhendislik/modelleme_ve_simulasyon/) | [Nanoteknoloji Mühendisliği](./meta_muhendislik/nanoteknoloji_muhendisligi/) |
-| [Nukleer Enerji Mühendisliği](./meta_muhendislik/nukleer_enerji_muhendisligi/) | [Orman Mühendisliği](./meta_muhendislik/orman_muhendisligi/) | [Otomotiv Mühendisliği](./meta_muhendislik/otomotiv_muhendisligi/) |
-| [Rayli Sistemler Mühendisliği](./meta_muhendislik/rayli_sistemler_muhendisligi/) | [Seramik Tasarimi Ve Mühendisliği](./meta_muhendislik/seramik_tasarimi_ve_muhendisligi/) | [Siber Guvenlik Mühendisliği](./meta_muhendislik/siber_guvenlik_muhendisligi/) |
-| [Su Urunleri Mühendisliği](./meta_muhendislik/su_urunleri_muhendisligi/) | [Tarim Makineleri Ve Teknolojileri Mühendisliği](./meta_muhendislik/tarim_makineleri_ve_teknolojileri_muhendisligi/) | [Tekstil Mühendisliği](./meta_muhendislik/tekstil_muhendisligi/) |
-| [Ucak Mühendisliği](./meta_muhendislik/ucak_muhendisligi/) | [Ulaşım Mühendisliği](./meta_muhendislik/ulasim_muhendisligi/) | [Uzay Zaman Bilgi Mühendisliği](./meta_muhendislik/uzay_zaman_bilgi_muhendisligi/) |
-| [Yapay Zeka Ve Veri Mühendisliği](./meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/) | [Yazilim Mühendisliği](./meta_muhendislik/yazilim_muhendisligi/) | [Yuksek Guclu Yariiletken Bilimi Ve Mühendisliği](./meta_muhendislik/yuksek_guclu_yariiletken_bilimi_ve_muhendisligi/) |
+| [Kağıt Bilimi ve Mühendisliği](./meta_muhendislik/kagit_bilimi_ve_muhendisligi/) | [Karbon Nötr Bilimi ve Teknolojisi](./meta_muhendislik/karbon_notr_bilimi_ve_teknolojisi/) | [Kimya Mühendisliği](./meta_muhendislik/kimya_muhendisligi/) |
+| [Kontrol ve Otomasyon Mühendisliği](./meta_muhendislik/kontrol_ve_otomasyon_muhendisligi/) | [Maden Mühendisliği](./meta_muhendislik/maden_muhendisligi/) | [Makine Mühendisliği](./meta_muhendislik/makine_muhendisligi/) |
+| [Matematik Mühendisliği](./meta_muhendislik/matematik_muhendisligi/) | [Mekatronik Mühendisliği](./meta_muhendislik/mekatronik_muhendisligi/) | [Metalurji ve Malzeme Mühendisliği](./meta_muhendislik/metalurji_ve_malzeme_muhendisligi/) |
+| [Mikro-Nano Sistemler ve MEMS](./meta_muhendislik/mikro_nano_sistemler_ve_mems/) | [Modelleme ve Simülasyon](./meta_muhendislik/modelleme_ve_simulasyon/) | [Nanoteknoloji Mühendisliği](./meta_muhendislik/nanoteknoloji_muhendisligi/) |
+| [Nükleer Enerji Mühendisliği](./meta_muhendislik/nukleer_enerji_muhendisligi/) | [Orman Mühendisliği](./meta_muhendislik/orman_muhendisligi/) | [Otomotiv Mühendisliği](./meta_muhendislik/otomotiv_muhendisligi/) |
+| [Raylı Sistemler Mühendisliği](./meta_muhendislik/rayli_sistemler_muhendisligi/) | [Seramik Tasarımı ve Mühendisliği](./meta_muhendislik/seramik_tasarimi_ve_muhendisligi/) | [Siber Güvenlik Mühendisliği](./meta_muhendislik/siber_guvenlik_muhendisligi/) |
+| [Su Ürünleri Mühendisliği](./meta_muhendislik/su_urunleri_muhendisligi/) | [Tarım Makineleri ve Teknolojileri Mühendisliği](./meta_muhendislik/tarim_makineleri_ve_teknolojileri_muhendisligi/) | [Tekstil Mühendisliği](./meta_muhendislik/tekstil_muhendisligi/) |
+| [Uçak Mühendisliği](./meta_muhendislik/ucak_muhendisligi/) | [Ulaşım Mühendisliği](./meta_muhendislik/ulasim_muhendisligi/) | [Uzay Zaman Bilgi Mühendisliği](./meta_muhendislik/uzay_zaman_bilgi_muhendisligi/) |
+| [Yapay Zeka ve Veri Mühendisliği](./meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/) | [Yazılım Mühendisliği](./meta_muhendislik/yazilim_muhendisligi/) | [Yüksek Güçlü Yarıiletken Bilimi ve Mühendisliği](./meta_muhendislik/yuksek_guclu_yariiletken_bilimi_ve_muhendisligi/) |
 | [Ziraat Mühendisliği](./meta_muhendislik/ziraat_muhendisligi/) |   |   |
 
 ---
@@ -522,9 +529,9 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Finansal Okuryazarlik Ve Yatirim](./meta_yetkinlikler_ve_gelisim/finansal_okuryazarlik_ve_yatirim/) | [Hizli Ogrenme Teknikleri](./meta_yetkinlikler_ve_gelisim/hizli_ogrenme_teknikleri/) | [Liderlik Ve Ekip Yonetimi](./meta_yetkinlikler_ve_gelisim/liderlik_ve_ekip_yonetimi/) |
-| [Monk Mode Disiplin Sistemi](./meta_yetkinlikler_ve_gelisim/monk_mode_disiplin_sistemi/) | [Muzakere Ve Ikna Sanati](./meta_yetkinlikler_ve_gelisim/muzakere_ve_ikna_sanati/) | [Stoisizm Ve Mental Dayaniklilik](./meta_yetkinlikler_ve_gelisim/stoisizm_ve_mental_dayaniklilik/) |
-| [Sun Tzu Stratejik Dusunce](./meta_yetkinlikler_ve_gelisim/sun_tzu_stratejik_dusunce/) | [Zaman Yonetimi Ve U U](./meta_yetkinlikler_ve_gelisim/zaman_yonetimi_ve_u_u/) |   |
+| [Finansal Okuryazarlık ve Yatırım](./meta_yetkinlikler_ve_gelisim/finansal_okuryazarlik_ve_yatirim/) | [Hızlı Öğrenme Teknikleri](./meta_yetkinlikler_ve_gelisim/hizli_ogrenme_teknikleri/) | [Liderlik ve Ekip Yönetimi](./meta_yetkinlikler_ve_gelisim/liderlik_ve_ekip_yonetimi/) |
+| [Monk Mode Disiplin Sistemi](./meta_yetkinlikler_ve_gelisim/monk_mode_disiplin_sistemi/) | [Müzakere ve İkna Sanatı](./meta_yetkinlikler_ve_gelisim/muzakere_ve_ikna_sanati/) | [Stoisizm ve Mental Dayanıklılık](./meta_yetkinlikler_ve_gelisim/stoisizm_ve_mental_dayaniklilik/) |
+| [Sun Tzu Stratejik Düşünce](./meta_yetkinlikler_ve_gelisim/sun_tzu_stratejik_dusunce/) | [Zaman Yönetimi ve Üretkenlik Uygulamaları](./meta_yetkinlikler_ve_gelisim/zaman_yonetimi_ve_u_u/) |   |
 
 ---
 
@@ -542,11 +549,11 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Cizgi Film Ve Animasyon](./mimarlik_ve_tasarim/cizgi_film_ve_animasyon/) | [Endustriyel Tasarim](./mimarlik_ve_tasarim/endustriyel_tasarim/) | [Gorsel İletişim Tasarimi](./mimarlik_ve_tasarim/gorsel_iletisim_tasarimi/) |
-| [Grafik Tasarimi](./mimarlik_ve_tasarim/grafik_tasarimi/) | [Ic Mimarlik Ve Cevre Tasarimi](./mimarlik_ve_tasarim/ic_mimarlik_ve_cevre_tasarimi/) | [Kultur Varliklarini Koruma Ve Onarim](./mimarlik_ve_tasarim/kultur_varliklarini_koruma_ve_onarim/) |
-| [Kuyumculuk Ve Mucevher Tasarimi](./mimarlik_ve_tasarim/kuyumculuk_ve_mucevher_tasarimi/) | [Mimarlik](./mimarlik_ve_tasarim/mimarlik/) | [Mucevherat Ve Degerli Tas Bilimi](./mimarlik_ve_tasarim/mucevherat_ve_degerli_tas_bilimi/) |
-| [Muzik](./mimarlik_ve_tasarim/muzik/) | [Peyzaj Mimarligi](./mimarlik_ve_tasarim/peyzaj_mimarligi/) | [Sehir Ve Bolge Planlama](./mimarlik_ve_tasarim/sehir_ve_bolge_planlama/) |
-| [Seramik Ve Cam Tasarimi](./mimarlik_ve_tasarim/seramik_ve_cam_tasarimi/) | [Tekstil Ve Moda Tasarimi](./mimarlik_ve_tasarim/tekstil_ve_moda_tasarimi/) | [Tiyatro Oyunculuk](./mimarlik_ve_tasarim/tiyatro_oyunculuk/) |
+| [Çizgi Film ve Animasyon](./mimarlik_ve_tasarim/cizgi_film_ve_animasyon/) | [Endüstriyel Tasarım](./mimarlik_ve_tasarim/endustriyel_tasarim/) | [Görsel İletişim Tasarımı](./mimarlik_ve_tasarim/gorsel_iletisim_tasarimi/) |
+| [Grafik Tasarımı](./mimarlik_ve_tasarim/grafik_tasarimi/) | [İç Mimarlık ve Çevre Tasarımı](./mimarlik_ve_tasarim/ic_mimarlik_ve_cevre_tasarimi/) | [Kültür Varlıklarını Koruma ve Onarım](./mimarlik_ve_tasarim/kultur_varliklarini_koruma_ve_onarim/) |
+| [Kuyumculuk ve Mücevher Tasarımı](./mimarlik_ve_tasarim/kuyumculuk_ve_mucevher_tasarimi/) | [Mimarlık](./mimarlik_ve_tasarim/mimarlik/) | [Mücevherat ve Değerli Taş Bilimi](./mimarlik_ve_tasarim/mucevherat_ve_degerli_tas_bilimi/) |
+| [Müzik](./mimarlik_ve_tasarim/muzik/) | [Peyzaj Mimarlığı](./mimarlik_ve_tasarim/peyzaj_mimarligi/) | [Şehir ve Bölge Planlama](./mimarlik_ve_tasarim/sehir_ve_bolge_planlama/) |
+| [Seramik ve Cam Tasarımı](./mimarlik_ve_tasarim/seramik_ve_cam_tasarimi/) | [Tekstil ve Moda Tasarımı](./mimarlik_ve_tasarim/tekstil_ve_moda_tasarimi/) | [Tiyatro ve Oyunculuk](./mimarlik_ve_tasarim/tiyatro_oyunculuk/) |
 
 ---
 
@@ -564,12 +571,12 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Beden Eğitimi Ve Spor Öğretmenliği](./ogretmenlik/beden_egitimi_ve_spor_ogretmenligi/) | [Bilgisayar Ve Ogretim Teknolojileri Eğitimi](./ogretmenlik/bilgisayar_ve_ogretim_teknolojileri_egitimi/) | [Din Kulturu Ve Ahlak Bilgisi Öğretmenliği](./ogretmenlik/din_kulturu_ve_ahlak_bilgisi_ogretmenligi/) |
-| [Egitim Yonetimi](./ogretmenlik/egitim_yonetimi/) | [Fen Bilgisi Öğretmenliği](./ogretmenlik/fen_bilgisi_ogretmenligi/) | [Ilkogretim Matematik Öğretmenliği](./ogretmenlik/ilkogretim_matematik_ogretmenligi/) |
-| [Ingilizce Öğretmenliği](./ogretmenlik/ingilizce_ogretmenligi/) | [Muzik Öğretmenliği](./ogretmenlik/muzik_ogretmenligi/) | [Okul Oncesi Öğretmenliği](./ogretmenlik/okul_oncesi_ogretmenligi/) |
-| [Ozel Egitim Öğretmenliği](./ogretmenlik/ozel_egitim_ogretmenligi/) | [Rehberlik Ve Psikolojik Danismanlik](./ogretmenlik/rehberlik_ve_psikolojik_danismanlik/) | [Resim Is Öğretmenliği](./ogretmenlik/resim_is_ogretmenligi/) |
-| [Saglik Bilgisi Öğretmenliği](./ogretmenlik/saglik_bilgisi_ogretmenligi/) | [Sinif Öğretmenliği](./ogretmenlik/sinif_ogretmenligi/) | [Sosyal Bilgiler Öğretmenliği](./ogretmenlik/sosyal_bilgiler_ogretmenligi/) |
-| [Turkce Öğretmenliği](./ogretmenlik/turkce_ogretmenligi/) |   |   |
+| [Beden Eğitimi ve Spor Öğretmenliği](./ogretmenlik/beden_egitimi_ve_spor_ogretmenligi/) | [Bilgisayar ve Öğretim Teknolojileri Eğitimi](./ogretmenlik/bilgisayar_ve_ogretim_teknolojileri_egitimi/) | [Din Kültürü ve Ahlak Bilgisi Öğretmenliği](./ogretmenlik/din_kulturu_ve_ahlak_bilgisi_ogretmenligi/) |
+| [Eğitim Yönetimi](./ogretmenlik/egitim_yonetimi/) | [Fen Bilgisi Öğretmenliği](./ogretmenlik/fen_bilgisi_ogretmenligi/) | [İlköğretim Matematik Öğretmenliği](./ogretmenlik/ilkogretim_matematik_ogretmenligi/) |
+| [İngilizce Öğretmenliği](./ogretmenlik/ingilizce_ogretmenligi/) | [Müzik Öğretmenliği](./ogretmenlik/muzik_ogretmenligi/) | [Okul Öncesi Öğretmenliği](./ogretmenlik/okul_oncesi_ogretmenligi/) |
+| [Özel Eğitim Öğretmenliği](./ogretmenlik/ozel_egitim_ogretmenligi/) | [Rehberlik ve Psikolojik Danışmanlık](./ogretmenlik/rehberlik_ve_psikolojik_danismanlik/) | [Resim-İş Öğretmenliği](./ogretmenlik/resim_is_ogretmenligi/) |
+| [Sağlık Bilgisi Öğretmenliği](./ogretmenlik/saglik_bilgisi_ogretmenligi/) | [Sınıf Öğretmenliği](./ogretmenlik/sinif_ogretmenligi/) | [Sosyal Bilgiler Öğretmenliği](./ogretmenlik/sosyal_bilgiler_ogretmenligi/) |
+| [Türkçe Öğretmenliği](./ogretmenlik/turkce_ogretmenligi/) |   |   |
 
 ---
 
@@ -587,30 +594,30 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Adalet](./on_lisans_programlari/adalet/) | [Agiz Ve Dis Sağlığı](./on_lisans_programlari/agiz_ve_dis_sagligi/) | [Aricilik](./on_lisans_programlari/aricilik/) |
-| [Asansor Teknolojisi](./on_lisans_programlari/asansor_teknolojisi/) | [Ascilik](./on_lisans_programlari/ascilik/) | [Atik Yonetimi](./on_lisans_programlari/atik_yonetimi/) |
-| [Avcilik Ve Yaban Hayati](./on_lisans_programlari/avcilik_ve_yaban_hayati/) | [Bagcilik](./on_lisans_programlari/bagcilik/) | [Bankacilik Ve Sigortacilik](./on_lisans_programlari/bankacilik_ve_sigortacilik/) |
-| [Bankacilik Ve Sigortacilik Onlisans](./on_lisans_programlari/bankacilik_ve_sigortacilik_onlisans/) | [Bilgisayar Destekli Tasarim Ve Animasyon](./on_lisans_programlari/bilgisayar_destekli_tasarim_ve_animasyon/) | [Bilgisayar Programcılığı](./on_lisans_programlari/bilgisayar_programciligi/) |
-| [Buro Yonetimi Ve Yonetici Asistanligi](./on_lisans_programlari/buro_yonetimi_ve_yonetici_asistanligi/) | [Buyukbas Hayvan Yetistiriciligi](./on_lisans_programlari/buyukbas_hayvan_yetistiriciligi/) | [Cay Tarimi Ve Isleme](./on_lisans_programlari/cay_tarimi_ve_isleme/) |
-| [Deniz Ulastirma Ve İşletme Onlisans](./on_lisans_programlari/deniz_ulastirma_ve_isletme_onlisans/) | [Dis Ticaret Onlisans](./on_lisans_programlari/dis_ticaret_onlisans/) | [Diyaliz](./on_lisans_programlari/diyaliz/) |
-| [Eczane Hizmetleri](./on_lisans_programlari/eczane_hizmetleri/) | [Elektronik Teknolojisi](./on_lisans_programlari/elektronik_teknolojisi/) | [Elektronorofizyoloji](./on_lisans_programlari/elektronorofizyoloji/) |
-| [Evde Hasta Bakimi](./on_lisans_programlari/evde_hasta_bakimi/) | [Fidan Yetistiriciligi](./on_lisans_programlari/fidan_yetistiriciligi/) | [Gemi İnşaati Onlisans](./on_lisans_programlari/gemi_insaati_onlisans/) |
-| [Gemi Makineleri İşletme Onlisans](./on_lisans_programlari/gemi_makineleri_isletme_onlisans/) | [Grafik Tasarimi Onlisans](./on_lisans_programlari/grafik_tasarimi_onlisans/) | [Halkla Iliskiler Ve Tanitim Onlisans](./on_lisans_programlari/halkla_iliskiler_ve_tanitim_onlisans/) |
-| [Harita Ve Kadastro](./on_lisans_programlari/harita_ve_kadastro/) | [Ilk Ve Acil Yardim](./on_lisans_programlari/ilk_ve_acil_yardim/) | [İnşaat Teknolojisi Onlisans](./on_lisans_programlari/insaat_teknolojisi_onlisans/) |
-| [Is Sağlığı Ve Guvenligi](./on_lisans_programlari/is_sagligi_ve_guvenligi/) | [Is Sağlığı Ve Guvenligi Onlisans](./on_lisans_programlari/is_sagligi_ve_guvenligi_onlisans/) | [Is Ve Ugrasi Terapisi Onlisans](./on_lisans_programlari/is_ve_ugrasi_terapisi_onlisans/) |
-| [Itfaiyecilik Ve Sivil Savunma](./on_lisans_programlari/itfaiyecilik_ve_sivil_savunma/) | [Kabin Hizmetleri](./on_lisans_programlari/kabin_hizmetleri/) | [Laboratuvar Teknolojisi](./on_lisans_programlari/laboratuvar_teknolojisi/) |
-| [Lojistik Onlisans](./on_lisans_programlari/lojistik_onlisans/) | [Makine Resim Ve Konstruksiyon](./on_lisans_programlari/makine_resim_ve_konstruksiyon/) | [Mekatronik Onlisans](./on_lisans_programlari/mekatronik_onlisans/) |
-| [Muhasebe Ve Vergi Uygulamalari](./on_lisans_programlari/muhasebe_ve_vergi_uygulamalari/) | [Nukleer Tip Teknikleri](./on_lisans_programlari/nukleer_tip_teknikleri/) | [Optisyenlik](./on_lisans_programlari/optisyenlik/) |
-| [Organik Tarim](./on_lisans_programlari/organik_tarim/) | [Ortopedik Protez Ve Ortez](./on_lisans_programlari/ortopedik_protez_ve_ortez/) | [Ozel Guvenlik Ve Koruma](./on_lisans_programlari/ozel_guvenlik_ve_koruma/) |
-| [Patoloji Laboratuvar Teknikleri](./on_lisans_programlari/patoloji_laboratuvar_teknikleri/) | [Perfuzyon Teknikleri](./on_lisans_programlari/perfuzyon_teknikleri/) | [Podoloji](./on_lisans_programlari/podoloji/) |
-| [Polis Meslek Yuksekokulu Dersleri](./on_lisans_programlari/polis_meslek_yuksekokulu_dersleri/) | [Radyoterapi](./on_lisans_programlari/radyoterapi/) | [Rayli Sistemler Elektrik Elektronik Teknolojisi](./on_lisans_programlari/rayli_sistemler_elektrik_elektronik_teknolojisi/) |
-| [Rayli Sistemler İşletmeciligi](./on_lisans_programlari/rayli_sistemler_isletmeciligi/) | [Rayli Sistemler Makine Teknolojisi](./on_lisans_programlari/rayli_sistemler_makine_teknolojisi/) | [Saglik Kurumlari İşletmeciligi](./on_lisans_programlari/saglik_kurumlari_isletmeciligi/) |
-| [Seracilik](./on_lisans_programlari/seracilik/) | [Sivil Hava Ulastirma İşletmeciligi Onlisans](./on_lisans_programlari/sivil_hava_ulastirma_isletmeciligi_onlisans/) | [Sivil Havacilik Kabin Hizmetleri](./on_lisans_programlari/sivil_havacilik_kabin_hizmetleri/) |
-| [Sivil Savunma Ve Itfaiyecilik](./on_lisans_programlari/sivil_savunma_ve_itfaiyecilik/) | [Sosyal Hizmetler Onlisans](./on_lisans_programlari/sosyal_hizmetler_onlisans/) | [Su Urunleri İşletme Teknolojisi](./on_lisans_programlari/su_urunleri_isletme_teknolojisi/) |
-| [Sualti Teknolojisi](./on_lisans_programlari/sualti_teknolojisi/) | [Sut Ve Besi Hayvanciligi](./on_lisans_programlari/sut_ve_besi_hayvanciligi/) | [Tibbi Dokumantasyon Ve Sekreterlik](./on_lisans_programlari/tibbi_dokumantasyon_ve_sekreterlik/) |
-| [Tibbi Tanitim Ve Pazarlama](./on_lisans_programlari/tibbi_tanitim_ve_pazarlama/) | [Tibbi Ve Aromatik Bitkiler](./on_lisans_programlari/tibbi_ve_aromatik_bitkiler/) | [Turizm Ve Otel İşletmeciligi Onlisans](./on_lisans_programlari/turizm_ve_otel_isletmeciligi_onlisans/) |
-| [Turizm Ve Seyahat Hizmetleri](./on_lisans_programlari/turizm_ve_seyahat_hizmetleri/) | [Ucak Teknolojisi](./on_lisans_programlari/ucak_teknolojisi/) | [Un Ve Unlu Mamuller Teknolojisi](./on_lisans_programlari/un_ve_unlu_mamuller_teknolojisi/) |
-| [Yasli Bakimi](./on_lisans_programlari/yasli_bakimi/) | [Yat İşletme Ve Yonetimi](./on_lisans_programlari/yat_isletme_ve_yonetimi/) | [Yerel Yonetimler](./on_lisans_programlari/yerel_yonetimler/) |
+| [Adalet](./on_lisans_programlari/adalet/) | [Ağız ve Diş Sağlığı](./on_lisans_programlari/agiz_ve_dis_sagligi/) | [Arıcılık](./on_lisans_programlari/aricilik/) |
+| [Asansör Teknolojisi](./on_lisans_programlari/asansor_teknolojisi/) | [Aşçılık](./on_lisans_programlari/ascilik/) | [Atık Yönetimi](./on_lisans_programlari/atik_yonetimi/) |
+| [Avcılık ve Yaban Hayatı](./on_lisans_programlari/avcilik_ve_yaban_hayati/) | [Bağcılık](./on_lisans_programlari/bagcilik/) | [Bankacılık ve Sigortacılık](./on_lisans_programlari/bankacilik_ve_sigortacilik/) |
+| [Bankacılık ve Sigortacılık Ön Lisans](./on_lisans_programlari/bankacilik_ve_sigortacilik_onlisans/) | [Bilgisayar Destekli Tasarım ve Animasyon](./on_lisans_programlari/bilgisayar_destekli_tasarim_ve_animasyon/) | [Bilgisayar Programcılığı](./on_lisans_programlari/bilgisayar_programciligi/) |
+| [Büro Yönetimi ve Yönetici Asistanlığı](./on_lisans_programlari/buro_yonetimi_ve_yonetici_asistanligi/) | [Büyükbaş Hayvan Yetiştiriciliği](./on_lisans_programlari/buyukbas_hayvan_yetistiriciligi/) | [Çay Tarımı ve İşleme](./on_lisans_programlari/cay_tarimi_ve_isleme/) |
+| [Deniz Ulaştırma ve İşletme Ön Lisans](./on_lisans_programlari/deniz_ulastirma_ve_isletme_onlisans/) | [Dış Ticaret Ön Lisans](./on_lisans_programlari/dis_ticaret_onlisans/) | [Diyaliz](./on_lisans_programlari/diyaliz/) |
+| [Eczane Hizmetleri](./on_lisans_programlari/eczane_hizmetleri/) | [Elektronik Teknolojisi](./on_lisans_programlari/elektronik_teknolojisi/) | [Elektronörofizyoloji](./on_lisans_programlari/elektronorofizyoloji/) |
+| [Evde Hasta Bakımı](./on_lisans_programlari/evde_hasta_bakimi/) | [Fidan Yetiştiriciliği](./on_lisans_programlari/fidan_yetistiriciligi/) | [Gemi İnşaatı Ön Lisans](./on_lisans_programlari/gemi_insaati_onlisans/) |
+| [Gemi Makineleri İşletme Ön Lisans](./on_lisans_programlari/gemi_makineleri_isletme_onlisans/) | [Grafik Tasarımı Ön Lisans](./on_lisans_programlari/grafik_tasarimi_onlisans/) | [Halkla İlişkiler ve Tanıtım Ön Lisans](./on_lisans_programlari/halkla_iliskiler_ve_tanitim_onlisans/) |
+| [Harita ve Kadastro](./on_lisans_programlari/harita_ve_kadastro/) | [İlk ve Acil Yardım](./on_lisans_programlari/ilk_ve_acil_yardim/) | [İnşaat Teknolojisi Ön Lisans](./on_lisans_programlari/insaat_teknolojisi_onlisans/) |
+| [İş Sağlığı ve Güvenliği](./on_lisans_programlari/is_sagligi_ve_guvenligi/) | [İş Sağlığı ve Güvenliği Ön Lisans](./on_lisans_programlari/is_sagligi_ve_guvenligi_onlisans/) | [İş ve Uğraşı Terapisi Ön Lisans](./on_lisans_programlari/is_ve_ugrasi_terapisi_onlisans/) |
+| [İtfaiyecilik ve Sivil Savunma](./on_lisans_programlari/itfaiyecilik_ve_sivil_savunma/) | [Kabin Hizmetleri](./on_lisans_programlari/kabin_hizmetleri/) | [Laboratuvar Teknolojisi](./on_lisans_programlari/laboratuvar_teknolojisi/) |
+| [Lojistik Ön Lisans](./on_lisans_programlari/lojistik_onlisans/) | [Makine Resim ve Konstrüksiyon](./on_lisans_programlari/makine_resim_ve_konstruksiyon/) | [Mekatronik Ön Lisans](./on_lisans_programlari/mekatronik_onlisans/) |
+| [Muhasebe ve Vergi Uygulamaları](./on_lisans_programlari/muhasebe_ve_vergi_uygulamalari/) | [Nükleer Tıp Teknikleri](./on_lisans_programlari/nukleer_tip_teknikleri/) | [Optisyenlik](./on_lisans_programlari/optisyenlik/) |
+| [Organik Tarım](./on_lisans_programlari/organik_tarim/) | [Ortopedik Protez ve Ortez](./on_lisans_programlari/ortopedik_protez_ve_ortez/) | [Özel Güvenlik ve Koruma](./on_lisans_programlari/ozel_guvenlik_ve_koruma/) |
+| [Patoloji Laboratuvar Teknikleri](./on_lisans_programlari/patoloji_laboratuvar_teknikleri/) | [Perfüzyon Teknikleri](./on_lisans_programlari/perfuzyon_teknikleri/) | [Podoloji](./on_lisans_programlari/podoloji/) |
+| [Polis Meslek Yüksekokulu Dersleri](./on_lisans_programlari/polis_meslek_yuksekokulu_dersleri/) | [Radyoterapi](./on_lisans_programlari/radyoterapi/) | [Raylı Sistemler Elektrik Elektronik Teknolojisi](./on_lisans_programlari/rayli_sistemler_elektrik_elektronik_teknolojisi/) |
+| [Raylı Sistemler İşletmeciliği](./on_lisans_programlari/rayli_sistemler_isletmeciligi/) | [Raylı Sistemler Makine Teknolojisi](./on_lisans_programlari/rayli_sistemler_makine_teknolojisi/) | [Sağlık Kurumları İşletmeciliği](./on_lisans_programlari/saglik_kurumlari_isletmeciligi/) |
+| [Seracılık](./on_lisans_programlari/seracilik/) | [Sivil Hava Ulaştırma İşletmeciliği Ön Lisans](./on_lisans_programlari/sivil_hava_ulastirma_isletmeciligi_onlisans/) | [Sivil Havacılık Kabin Hizmetleri](./on_lisans_programlari/sivil_havacilik_kabin_hizmetleri/) |
+| [Sivil Savunma ve İtfaiyecilik](./on_lisans_programlari/sivil_savunma_ve_itfaiyecilik/) | [Sosyal Hizmetler Ön Lisans](./on_lisans_programlari/sosyal_hizmetler_onlisans/) | [Su Ürünleri İşletme Teknolojisi](./on_lisans_programlari/su_urunleri_isletme_teknolojisi/) |
+| [Sualtı Teknolojisi](./on_lisans_programlari/sualti_teknolojisi/) | [Süt ve Besi Hayvancılığı](./on_lisans_programlari/sut_ve_besi_hayvanciligi/) | [Tıbbi Dokümantasyon ve Sekreterlik](./on_lisans_programlari/tibbi_dokumantasyon_ve_sekreterlik/) |
+| [Tıbbi Tanıtım ve Pazarlama](./on_lisans_programlari/tibbi_tanitim_ve_pazarlama/) | [Tıbbi ve Aromatik Bitkiler](./on_lisans_programlari/tibbi_ve_aromatik_bitkiler/) | [Turizm ve Otel İşletmeciliği Ön Lisans](./on_lisans_programlari/turizm_ve_otel_isletmeciligi_onlisans/) |
+| [Turizm ve Seyahat Hizmetleri](./on_lisans_programlari/turizm_ve_seyahat_hizmetleri/) | [Uçak Teknolojisi](./on_lisans_programlari/ucak_teknolojisi/) | [Un ve Unlu Mamuller Teknolojisi](./on_lisans_programlari/un_ve_unlu_mamuller_teknolojisi/) |
+| [Yaşlı Bakımı](./on_lisans_programlari/yasli_bakimi/) | [Yat İşletme ve Yönetimi](./on_lisans_programlari/yat_isletme_ve_yonetimi/) | [Yerel Yönetimler](./on_lisans_programlari/yerel_yonetimler/) |
 
 ---
 
@@ -628,19 +635,19 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [3D Print Ai](./ozel_arastirma_alanlari/3d_print_ai/) | [Agro Tek Ve Topraksiz Tarim](./ozel_arastirma_alanlari/agro_tek_ve_topraksiz_tarim/) | [Akustik Mühendisliği](./ozel_arastirma_alanlari/akustik_muhendisligi/) |
-| [Algorithmic Governance](./ozel_arastirma_alanlari/algorithmic_governance/) | [Artirilmis Gerceklik Mühendisliği](./ozel_arastirma_alanlari/artirilmis_gerceklik_muhendisligi/) | [Bci](./ozel_arastirma_alanlari/bci/) |
-| [Bio Hacking Ve Longevity](./ozel_arastirma_alanlari/bio_hacking_ve_longevity/) | [Biyoinformatik](./ozel_arastirma_alanlari/biyoinformatik/) | [Biyoteknik Nanotip](./ozel_arastirma_alanlari/biyoteknik_nanotip/) |
-| [Blokzincir Ve Web3](./ozel_arastirma_alanlari/blokzincir_ve_web3/) | [Climate Tech Ve Karbon Yakalama](./ozel_arastirma_alanlari/climate_tech_ve_karbon_yakalama/) | [Contex Engineering](./ozel_arastirma_alanlari/contex_engineering/) |
-| [Cyber Physical Systems](./ozel_arastirma_alanlari/cyber_physical_systems/) | [Fintek Ai](./ozel_arastirma_alanlari/fintek_ai/) | [Guvenlik Bilimleri Ve Strateji](./ozel_arastirma_alanlari/guvenlik_bilimleri_ve_strateji/) |
-| [Hukuk Ve Ai Etigi](./ozel_arastirma_alanlari/hukuk_ve_ai_etigi/) | [Kamu Guvenligi Mühendisliği](./ozel_arastirma_alanlari/kamu_guvenligi_muhendisligi/) | [Kuantum İletişim Ve Kriptografi](./ozel_arastirma_alanlari/kuantum_iletisim_ve_kriptografi/) |
-| [Kuantum Mühendisliği](./ozel_arastirma_alanlari/kuantum_muhendisligi/) | [Longevity Science Advanced](./ozel_arastirma_alanlari/longevity_science_advanced/) | [Merkeziyetsiz Finans Defi](./ozel_arastirma_alanlari/merkeziyetsiz_finans_defi/) |
-| [Metaverse](./ozel_arastirma_alanlari/metaverse/) | [Muhendislik Ortak](./ozel_arastirma_alanlari/muhendislik_ortak/) | [Nanoteknoloji Ai](./ozel_arastirma_alanlari/nanoteknoloji_ai/) |
-| [Neuro Design](./ozel_arastirma_alanlari/neuro_design/) | [Noro Mühendisliği](./ozel_arastirma_alanlari/noro_muhendisligi/) | [Optik Mühendisliği](./ozel_arastirma_alanlari/optik_muhendisligi/) |
-| [Osint Ileri Seviye](./ozel_arastirma_alanlari/osint_ileri_seviye/) | [Osint Ve Siber Istihbarat](./ozel_arastirma_alanlari/osint_ve_siber_istihbarat/) | [Patlayici Mühendisliği](./ozel_arastirma_alanlari/patlayici_muhendisligi/) |
-| [Prompt Engineering Pro](./ozel_arastirma_alanlari/prompt_engineering_pro/) | [Prompt Mühendisliği](./ozel_arastirma_alanlari/prompt_muhendisligi/) | [Psikolojik Harp Ve Sosyal Muhendislik](./ozel_arastirma_alanlari/psikolojik_harp_ve_sosyal_muhendislik/) |
-| [Regenerative Medicine](./ozel_arastirma_alanlari/regenerative_medicine/) | [Savunma Sanayii Stratejileri](./ozel_arastirma_alanlari/savunma_sanayii_stratejileri/) | [Ton Os Ekosistemi](./ozel_arastirma_alanlari/ton_os_ekosistemi/) |
-| [Ulusal Guvenlik Arastirmalari Ileri](./ozel_arastirma_alanlari/ulusal_guvenlik_arastirmalari_ileri/) | [Uzay Madenciligi Ve Lojistigi](./ozel_arastirma_alanlari/uzay_madenciligi_ve_lojistigi/) | [Yurtdisi Cikarlarin Guvenligi Ve Korunmasi](./ozel_arastirma_alanlari/yurtdisi_cikarlarin_guvenligi_ve_korunmasi/) |
+| [3D Print & AI](./ozel_arastirma_alanlari/3d_print_ai/) | [Agro-Tek ve Topraksız Tarım](./ozel_arastirma_alanlari/agro_tek_ve_topraksiz_tarim/) | [Akustik Mühendisliği](./ozel_arastirma_alanlari/akustik_muhendisligi/) |
+| [Algorithmic Governance](./ozel_arastirma_alanlari/algorithmic_governance/) | [Artırılmış Gerçeklik Mühendisliği](./ozel_arastirma_alanlari/artirilmis_gerceklik_muhendisligi/) | [Beyin-Bilgisayar Arayüzleri (BCI)](./ozel_arastirma_alanlari/bci/) |
+| [Bio-Hacking ve Longevity](./ozel_arastirma_alanlari/bio_hacking_ve_longevity/) | [Biyoinformatik](./ozel_arastirma_alanlari/biyoinformatik/) | [Biyoteknik Nanotıp](./ozel_arastirma_alanlari/biyoteknik_nanotip/) |
+| [Blokzincir ve Web3](./ozel_arastirma_alanlari/blokzincir_ve_web3/) | [Climate Tech ve Karbon Yakalama](./ozel_arastirma_alanlari/climate_tech_ve_karbon_yakalama/) | [Context Engineering](./ozel_arastirma_alanlari/contex_engineering/) |
+| [Cyber-Physical Systems](./ozel_arastirma_alanlari/cyber_physical_systems/) | [Fintek AI](./ozel_arastirma_alanlari/fintek_ai/) | [Güvenlik Bilimleri ve Strateji](./ozel_arastirma_alanlari/guvenlik_bilimleri_ve_strateji/) |
+| [Hukuk ve AI Etiği](./ozel_arastirma_alanlari/hukuk_ve_ai_etigi/) | [Kamu Güvenliği Mühendisliği](./ozel_arastirma_alanlari/kamu_guvenligi_muhendisligi/) | [Kuantum İletişim ve Kriptografi](./ozel_arastirma_alanlari/kuantum_iletisim_ve_kriptografi/) |
+| [Kuantum Mühendisliği](./ozel_arastirma_alanlari/kuantum_muhendisligi/) | [Longevity Science Advanced](./ozel_arastirma_alanlari/longevity_science_advanced/) | [Merkeziyetsiz Finans (DeFi)](./ozel_arastirma_alanlari/merkeziyetsiz_finans_defi/) |
+| [Metaverse](./ozel_arastirma_alanlari/metaverse/) | [Mühendislik Ortak](./ozel_arastirma_alanlari/muhendislik_ortak/) | [Nanoteknoloji AI](./ozel_arastirma_alanlari/nanoteknoloji_ai/) |
+| [Neuro-Design](./ozel_arastirma_alanlari/neuro_design/) | [Nöro Mühendisliği](./ozel_arastirma_alanlari/noro_muhendisligi/) | [Optik Mühendisliği](./ozel_arastirma_alanlari/optik_muhendisligi/) |
+| [OSINT İleri Seviye](./ozel_arastirma_alanlari/osint_ileri_seviye/) | [OSINT ve Siber İstihbarat](./ozel_arastirma_alanlari/osint_ve_siber_istihbarat/) | [Patlayıcı Mühendisliği](./ozel_arastirma_alanlari/patlayici_muhendisligi/) |
+| [Prompt Engineering Pro](./ozel_arastirma_alanlari/prompt_engineering_pro/) | [Prompt Mühendisliği](./ozel_arastirma_alanlari/prompt_muhendisligi/) | [Psikolojik Harp ve Sosyal Mühendislik](./ozel_arastirma_alanlari/psikolojik_harp_ve_sosyal_muhendislik/) |
+| [Regenerative Medicine](./ozel_arastirma_alanlari/regenerative_medicine/) | [Savunma Sanayii Stratejileri](./ozel_arastirma_alanlari/savunma_sanayii_stratejileri/) | [TON OS Ekosistemi](./ozel_arastirma_alanlari/ton_os_ekosistemi/) |
+| [Ulusal Güvenlik Araştırmaları İleri](./ozel_arastirma_alanlari/ulusal_guvenlik_arastirmalari_ileri/) | [Uzay Madenciliği ve Lojistiği](./ozel_arastirma_alanlari/uzay_madenciligi_ve_lojistigi/) | [Yurtdışı Çıkarların Güvenliği ve Korunması](./ozel_arastirma_alanlari/yurtdisi_cikarlarin_guvenligi_ve_korunmasi/) |
 
 ---
 
@@ -658,16 +665,16 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Acil Yardim Ve Afet Yonetimi](./saglik/acil_yardim_ve_afet_yonetimi/) | [Akupunktur Ve Moxibustion](./saglik/akupunktur_ve_moxibustion/) | [Ameliyathane Hizmetleri](./saglik/ameliyathane_hizmetleri/) |
-| [Anestezi Ve Reanimasyon](./saglik/anestezi_ve_reanimasyon/) | [Beslenme Ve Diyetetik](./saglik/beslenme_ve_diyetetik/) | [Cocuk Gelisimi](./saglik/cocuk_gelisimi/) |
-| [Dil Ve Konusma Terapisi](./saglik/dil_ve_konusma_terapisi/) | [Dis Hekimligi](./saglik/dis_hekimligi/) | [Ebelik](./saglik/ebelik/) |
-| [Eczacilik](./saglik/eczacilik/) | [Ergoterapi](./saglik/ergoterapi/) | [Fizyoterapi Ve Rehabilitasyon](./saglik/fizyoterapi_ve_rehabilitasyon/) |
-| [Geleneksel Cin Tibbi](./saglik/geleneksel_cin_tibbi/) | [Geleneksel Cin Veteriner Hekimligi](./saglik/geleneksel_cin_veteriner_hekimligi/) | [Gerontoloji](./saglik/gerontoloji/) |
-| [Hemsirelik](./saglik/hemsirelik/) | [Is Ve Ugrasi Terapisi](./saglik/is_ve_ugrasi_terapisi/) | [Medikal Cihaz Ve Ekipman Mühendisliği](./saglik/medikal_cihaz_ve_ekipman_muhendisligi/) |
-| [Molekuler Biyoloji Ve Genetik](./saglik/molekuler_biyoloji_ve_genetik/) | [Nukleer Eczacilik](./saglik/nukleer_eczacilik/) | [Odyoloji](./saglik/odyoloji/) |
-| [Ozurluluk Calismalari](./saglik/ozurluluk_calismalari/) | [Perfuzyon](./saglik/perfuzyon/) | [Saglik Bilimi Ve Teknolojisi](./saglik/saglik_bilimi_ve_teknolojisi/) |
-| [Saglik Ve Tibbi Guvenlik](./saglik/saglik_ve_tibbi_guvenlik/) | [Saglik Yonetimi](./saglik/saglik_yonetimi/) | [Tibbi Goruntuleme Teknikleri](./saglik/tibbi_goruntuleme_teknikleri/) |
-| [Tibbi Laboratuvar Teknikleri](./saglik/tibbi_laboratuvar_teknikleri/) | [Tip](./saglik/tip/) | [Veterinerlik](./saglik/veterinerlik/) |
+| [Acil Yardım ve Afet Yönetimi](./saglik/acil_yardim_ve_afet_yonetimi/) | [Akupunktur ve Moxibustion](./saglik/akupunktur_ve_moxibustion/) | [Ameliyathane Hizmetleri](./saglik/ameliyathane_hizmetleri/) |
+| [Anestezi ve Reanimasyon](./saglik/anestezi_ve_reanimasyon/) | [Beslenme ve Diyetetik](./saglik/beslenme_ve_diyetetik/) | [Çocuk Gelişimi](./saglik/cocuk_gelisimi/) |
+| [Dil ve Konuşma Terapisi](./saglik/dil_ve_konusma_terapisi/) | [Diş Hekimliği](./saglik/dis_hekimligi/) | [Ebelik](./saglik/ebelik/) |
+| [Eczacılık](./saglik/eczacilik/) | [Ergoterapi](./saglik/ergoterapi/) | [Fizyoterapi ve Rehabilitasyon](./saglik/fizyoterapi_ve_rehabilitasyon/) |
+| [Geleneksel Çin Tıbbi](./saglik/geleneksel_cin_tibbi/) | [Geleneksel Çin Veteriner Hekimliği](./saglik/geleneksel_cin_veteriner_hekimligi/) | [Gerontoloji](./saglik/gerontoloji/) |
+| [Hemşirelik](./saglik/hemsirelik/) | [İş ve Uğraşı Terapisi](./saglik/is_ve_ugrasi_terapisi/) | [Medikal Cihaz ve Ekipman Mühendisliği](./saglik/medikal_cihaz_ve_ekipman_muhendisligi/) |
+| [Moleküler Biyoloji ve Genetik](./saglik/molekuler_biyoloji_ve_genetik/) | [Nükleer Eczacılık](./saglik/nukleer_eczacilik/) | [Odyoloji](./saglik/odyoloji/) |
+| [Özürlülük Çalışmaları](./saglik/ozurluluk_calismalari/) | [Perfüzyon](./saglik/perfuzyon/) | [Sağlık Bilimi ve Teknolojisi](./saglik/saglik_bilimi_ve_teknolojisi/) |
+| [Sağlık ve Tıbbi Güvenlik](./saglik/saglik_ve_tibbi_guvenlik/) | [Sağlık Yönetimi](./saglik/saglik_yonetimi/) | [Tıbbi Görüntüleme Teknikleri](./saglik/tibbi_goruntuleme_teknikleri/) |
+| [Tıbbi Laboratuvar Teknikleri](./saglik/tibbi_laboratuvar_teknikleri/) | [Tıp](./saglik/tip/) | [Veterinerlik](./saglik/veterinerlik/) |
 
 ---
 
@@ -685,19 +692,19 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Aktuarya Bilimleri](./sosyal_ve_beseri_bilimler/aktuarya_bilimleri/) | [Antropoloji](./sosyal_ve_beseri_bilimler/antropoloji/) | [Arkeoloji](./sosyal_ve_beseri_bilimler/arkeoloji/) |
-| [Bolgesel Ve Ulke Arastirmalari](./sosyal_ve_beseri_bilimler/bolgesel_ve_ulke_arastirmalari/) | [Calisma Ekonomisi Ve Endustri Iliskileri](./sosyal_ve_beseri_bilimler/calisma_ekonomisi_ve_endustri_iliskileri/) | [Cografya](./sosyal_ve_beseri_bilimler/cografya/) |
-| [Dilbilim](./sosyal_ve_beseri_bilimler/dilbilim/) | [Dis Ticaret](./sosyal_ve_beseri_bilimler/dis_ticaret/) | [Ekonometri](./sosyal_ve_beseri_bilimler/ekonometri/) |
-| [Ekonomi](./sosyal_ve_beseri_bilimler/ekonomi/) | [Enerji Yonetimi](./sosyal_ve_beseri_bilimler/enerji_yonetimi/) | [Felsefe](./sosyal_ve_beseri_bilimler/felsefe/) |
-| [Girisimcilik](./sosyal_ve_beseri_bilimler/girisimcilik/) | [Halk Bilimi](./sosyal_ve_beseri_bilimler/halk_bilimi/) | [Halkbilimi](./sosyal_ve_beseri_bilimler/halkbilimi/) |
-| [Havacilik Yonetimi](./sosyal_ve_beseri_bilimler/havacilik_yonetimi/) | [İktisat](./sosyal_ve_beseri_bilimler/iktisat/) | [Insan Kaynaklari Yonetimi](./sosyal_ve_beseri_bilimler/insan_kaynaklari_yonetimi/) |
-| [İşletme](./sosyal_ve_beseri_bilimler/isletme/) | [Kutuphanecilik Ve Bilgi Yonetimi](./sosyal_ve_beseri_bilimler/kutuphanecilik_ve_bilgi_yonetimi/) | [Lojistik Yonetimi](./sosyal_ve_beseri_bilimler/lojistik_yonetimi/) |
-| [Maliye](./sosyal_ve_beseri_bilimler/maliye/) | [Muhasebe Ve Finans Yonetimi](./sosyal_ve_beseri_bilimler/muhasebe_ve_finans_yonetimi/) | [Muze Yonetimi](./sosyal_ve_beseri_bilimler/muze_yonetimi/) |
-| [Muzeoloji Ve Arsivcilik](./sosyal_ve_beseri_bilimler/muzeoloji_ve_arsivcilik/) | [Psikoloji](./sosyal_ve_beseri_bilimler/psikoloji/) | [Sanat Tarihi](./sosyal_ve_beseri_bilimler/sanat_tarihi/) |
-| [Sanat Yonetimi](./sosyal_ve_beseri_bilimler/sanat_yonetimi/) | [Sigortacilik Ve Risk Yonetimi](./sosyal_ve_beseri_bilimler/sigortacilik_ve_risk_yonetimi/) | [Siyaset Bilimi Ve Kamu Yonetimi](./sosyal_ve_beseri_bilimler/siyaset_bilimi_ve_kamu_yonetimi/) |
+| [Aktüerya Bilimleri](./sosyal_ve_beseri_bilimler/aktuarya_bilimleri/) | [Antropoloji](./sosyal_ve_beseri_bilimler/antropoloji/) | [Arkeoloji](./sosyal_ve_beseri_bilimler/arkeoloji/) |
+| [Bölgesel ve Ülke Araştırmaları](./sosyal_ve_beseri_bilimler/bolgesel_ve_ulke_arastirmalari/) | [Çalışma Ekonomisi ve Endüstri İlişkileri](./sosyal_ve_beseri_bilimler/calisma_ekonomisi_ve_endustri_iliskileri/) | [Coğrafya](./sosyal_ve_beseri_bilimler/cografya/) |
+| [Dilbilim](./sosyal_ve_beseri_bilimler/dilbilim/) | [Dış Ticaret](./sosyal_ve_beseri_bilimler/dis_ticaret/) | [Ekonometri](./sosyal_ve_beseri_bilimler/ekonometri/) |
+| [Ekonomi](./sosyal_ve_beseri_bilimler/ekonomi/) | [Enerji Yönetimi](./sosyal_ve_beseri_bilimler/enerji_yonetimi/) | [Felsefe](./sosyal_ve_beseri_bilimler/felsefe/) |
+| [Girişimcilik](./sosyal_ve_beseri_bilimler/girisimcilik/) | [Halk Bilimi](./sosyal_ve_beseri_bilimler/halk_bilimi/) | [Halkbilimi](./sosyal_ve_beseri_bilimler/halkbilimi/) |
+| [Havacılık Yönetimi](./sosyal_ve_beseri_bilimler/havacilik_yonetimi/) | [İktisat](./sosyal_ve_beseri_bilimler/iktisat/) | [İnsan Kaynakları Yönetimi](./sosyal_ve_beseri_bilimler/insan_kaynaklari_yonetimi/) |
+| [İşletme](./sosyal_ve_beseri_bilimler/isletme/) | [Kütüphanecilik ve Bilgi Yönetimi](./sosyal_ve_beseri_bilimler/kutuphanecilik_ve_bilgi_yonetimi/) | [Lojistik Yönetimi](./sosyal_ve_beseri_bilimler/lojistik_yonetimi/) |
+| [Maliye](./sosyal_ve_beseri_bilimler/maliye/) | [Muhasebe ve Finans Yönetimi](./sosyal_ve_beseri_bilimler/muhasebe_ve_finans_yonetimi/) | [Müze Yönetimi](./sosyal_ve_beseri_bilimler/muze_yonetimi/) |
+| [Müzeoloji ve Arşivcilik](./sosyal_ve_beseri_bilimler/muzeoloji_ve_arsivcilik/) | [Psikoloji](./sosyal_ve_beseri_bilimler/psikoloji/) | [Sanat Tarihi](./sosyal_ve_beseri_bilimler/sanat_tarihi/) |
+| [Sanat Yönetimi](./sosyal_ve_beseri_bilimler/sanat_yonetimi/) | [Sigortacılık ve Risk Yönetimi](./sosyal_ve_beseri_bilimler/sigortacilik_ve_risk_yonetimi/) | [Siyaset Bilimi ve Kamu Yönetimi](./sosyal_ve_beseri_bilimler/siyaset_bilimi_ve_kamu_yonetimi/) |
 | [Sosyal Hizmet](./sosyal_ve_beseri_bilimler/sosyal_hizmet/) | [Sosyoloji](./sosyal_ve_beseri_bilimler/sosyoloji/) | [Stratejik Hammadde Ekonomisi](./sosyal_ve_beseri_bilimler/stratejik_hammadde_ekonomisi/) |
-| [Su Sektoru Ekonomisi Ve Yonetimi](./sosyal_ve_beseri_bilimler/su_sektoru_ekonomisi_ve_yonetimi/) | [Tarih](./sosyal_ve_beseri_bilimler/tarih/) | [Uluslararasi Iliskiler](./sosyal_ve_beseri_bilimler/uluslararasi_iliskiler/) |
-| [Uluslararasi Ticaret Ve Lojistik](./sosyal_ve_beseri_bilimler/uluslararasi_ticaret_ve_lojistik/) | [Yenilik Yonetimi](./sosyal_ve_beseri_bilimler/yenilik_yonetimi/) | [Yonetim Bilişim Sistemleri](./sosyal_ve_beseri_bilimler/yonetim_bilisim_sistemleri/) |
+| [Su Sektörü Ekonomisi ve Yönetimi](./sosyal_ve_beseri_bilimler/su_sektoru_ekonomisi_ve_yonetimi/) | [Tarih](./sosyal_ve_beseri_bilimler/tarih/) | [Uluslararası İlişkiler](./sosyal_ve_beseri_bilimler/uluslararasi_iliskiler/) |
+| [Uluslararası Ticaret ve Lojistik](./sosyal_ve_beseri_bilimler/uluslararasi_ticaret_ve_lojistik/) | [Yenilik Yönetimi](./sosyal_ve_beseri_bilimler/yenilik_yonetimi/) | [Yönetim Bilişim Sistemleri](./sosyal_ve_beseri_bilimler/yonetim_bilisim_sistemleri/) |
 
 ---
 
@@ -715,9 +722,9 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Antrenorluk Eğitimi](./spor_bilimleri/antrenorluk_egitimi/) | [Beden Eğitimi Ve Spor Bilimleri](./spor_bilimleri/beden_egitimi_ve_spor_bilimleri/) | [Buz Ve Kar Dansi Performansi](./spor_bilimleri/buz_ve_kar_dansi_performansi/) |
-| [Futbol Bilimi](./spor_bilimleri/futbol_bilimi/) | [Geleneksel Cin Savas Sanatlari Wushu](./spor_bilimleri/geleneksel_cin_savas_sanatlari_wushu/) | [Havacilik Sporlari](./spor_bilimleri/havacilik_sporlari/) |
-| [Rekreasyon](./spor_bilimleri/rekreasyon/) | [Spor Yoneticiligi](./spor_bilimleri/spor_yoneticiligi/) |   |
+| [Antrenörlük Eğitimi](./spor_bilimleri/antrenorluk_egitimi/) | [Beden Eğitimi ve Spor Bilimleri](./spor_bilimleri/beden_egitimi_ve_spor_bilimleri/) | [Buz ve Kar Dansı Performansı](./spor_bilimleri/buz_ve_kar_dansi_performansi/) |
+| [Futbol Bilimi](./spor_bilimleri/futbol_bilimi/) | [Geleneksel Çin Savaş Sanatları (Wushu)](./spor_bilimleri/geleneksel_cin_savas_sanatlari_wushu/) | [Havacılık Sporları](./spor_bilimleri/havacilik_sporlari/) |
+| [Rekreasyon](./spor_bilimleri/rekreasyon/) | [Spor Yöneticiliği](./spor_bilimleri/spor_yoneticiligi/) |   |
 
 ---
 
@@ -735,9 +742,9 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Bahce Bitkileri](./tarim_ve_ziraat_bilimleri/bahce_bitkileri/) | [Bitki Koruma](./tarim_ve_ziraat_bilimleri/bitki_koruma/) | [Biyolojik Islah Teknolojisi](./tarim_ve_ziraat_bilimleri/biyolojik_islah_teknolojisi/) |
-| [Cay Bilimi Ve Teknolojisi](./tarim_ve_ziraat_bilimleri/cay_bilimi_ve_teknolojisi/) | [Tarla Bitkileri](./tarim_ve_ziraat_bilimleri/tarla_bitkileri/) | [Toprak Bilimi Ve Bitki Besleme](./tarim_ve_ziraat_bilimleri/toprak_bilimi_ve_bitki_besleme/) |
-| [Tutun Bilimi](./tarim_ve_ziraat_bilimleri/tutun_bilimi/) | [Zootekni](./tarim_ve_ziraat_bilimleri/zootekni/) |   |
+| [Bahçe Bitkileri](./tarim_ve_ziraat_bilimleri/bahce_bitkileri/) | [Bitki Koruma](./tarim_ve_ziraat_bilimleri/bitki_koruma/) | [Biyolojik Islah Teknolojisi](./tarim_ve_ziraat_bilimleri/biyolojik_islah_teknolojisi/) |
+| [Çay Bilimi ve Teknolojisi](./tarim_ve_ziraat_bilimleri/cay_bilimi_ve_teknolojisi/) | [Tarla Bitkileri](./tarim_ve_ziraat_bilimleri/tarla_bitkileri/) | [Toprak Bilimi ve Bitki Besleme](./tarim_ve_ziraat_bilimleri/toprak_bilimi_ve_bitki_besleme/) |
+| [Tütün Bilimi](./tarim_ve_ziraat_bilimleri/tutun_bilimi/) | [Zootekni](./tarim_ve_ziraat_bilimleri/zootekni/) |   |
 
 ---
 
@@ -755,10 +762,10 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Astronomi Ve Uzay Bilimleri](./temel_bilimler/astronomi_ve_uzay_bilimleri/) | [Biyoistatistik](./temel_bilimler/biyoistatistik/) | [Biyoloji](./temel_bilimler/biyoloji/) |
-| [Deniz Bilimleri Ve Teknolojisi](./temel_bilimler/deniz_bilimleri_ve_teknolojisi/) | [Ekolojik Restorasyon](./temel_bilimler/ekolojik_restorasyon/) | [Fizik](./temel_bilimler/fizik/) |
-| [Istatistik](./temel_bilimler/istatistik/) | [Jeoloji](./temel_bilimler/jeoloji/) | [Kimya](./temel_bilimler/kimya/) |
-| [Matematik](./temel_bilimler/matematik/) | [Sulak Alan Bilimi Ve Yonetimi](./temel_bilimler/sulak_alan_bilimi_ve_yonetimi/) | [Yer Bilimleri](./temel_bilimler/yer_bilimleri/) |
+| [Astronomi ve Uzay Bilimleri](./temel_bilimler/astronomi_ve_uzay_bilimleri/) | [Biyoistatistik](./temel_bilimler/biyoistatistik/) | [Biyoloji](./temel_bilimler/biyoloji/) |
+| [Deniz Bilimleri ve Teknolojisi](./temel_bilimler/deniz_bilimleri_ve_teknolojisi/) | [Ekolojik Restorasyon](./temel_bilimler/ekolojik_restorasyon/) | [Fizik](./temel_bilimler/fizik/) |
+| [İstatistik](./temel_bilimler/istatistik/) | [Jeoloji](./temel_bilimler/jeoloji/) | [Kimya](./temel_bilimler/kimya/) |
+| [Matematik](./temel_bilimler/matematik/) | [Sulak Alan Bilimi ve Yönetimi](./temel_bilimler/sulak_alan_bilimi_ve_yonetimi/) | [Yer Bilimleri](./temel_bilimler/yer_bilimleri/) |
 
 ---
 
@@ -776,59 +783,84 @@ Tüm akademik ve profesyonel disiplinler açık, doğrudan erişilebilir ve yap�
 
 |   |   |   |
 | :--- | :--- | :--- |
-| [Gastronomi Ve Mutfak Sanatlari](./turizm_ve_gastronomi/gastronomi_ve_mutfak_sanatlari/) | [Kahve Bilimi Ve Mühendisliği](./turizm_ve_gastronomi/kahve_bilimi_ve_muhendisligi/) | [Konaklama İşletmeciligi](./turizm_ve_gastronomi/konaklama_isletmeciligi/) |
-| [Turizm İşletmeciligi](./turizm_ve_gastronomi/turizm_isletmeciligi/) | [Turizm Rehberligi](./turizm_ve_gastronomi/turizm_rehberligi/) | [Uluslararasi Kruvaziyer Yonetimi](./turizm_ve_gastronomi/uluslararasi_kruvaziyer_yonetimi/) |
-| [Yiyecek Icecek İşletmeciligi](./turizm_ve_gastronomi/yiyecek_icecek_isletmeciligi/) |   |   |
+| [Gastronomi ve Mutfak Sanatları](./turizm_ve_gastronomi/gastronomi_ve_mutfak_sanatlari/) | [Kahve Bilimi ve Mühendisliği](./turizm_ve_gastronomi/kahve_bilimi_ve_muhendisligi/) | [Konaklama İşletmeciliği](./turizm_ve_gastronomi/konaklama_isletmeciligi/) |
+| [Turizm İşletmeciliği](./turizm_ve_gastronomi/turizm_isletmeciligi/) | [Turizm Rehberliği](./turizm_ve_gastronomi/turizm_rehberligi/) | [Uluslararası Kruvaziyer Yönetimi](./turizm_ve_gastronomi/uluslararasi_kruvaziyer_yonetimi/) |
+| [Yiyecek İçecek İşletmeciliği](./turizm_ve_gastronomi/yiyecek_icecek_isletmeciligi/) |   |   |
 
 ---
 
-## 🔬 UAOS İLERİ AKADEMİK VE TEKNOLOJİK ARAŞTIRMA MONOGRAFLARI (30 MASTER ESER)
+## 🔬 UAOS İLERİ AKADEMİK VE TEKNOLOJİK ARAŞTIRMA MONOGRAFLARI (50 MASTER ESER)
 
 <div align="center">
   <img src="assets/uaos_monographs_lab.jpg" alt="UAOS İleri Araştırma Laboratuvarı" width="100%" />
   <sub><i>UAOS Sınır Araştırma Laboratuvarı: Kuantum hesaplama, CRISPR/biyoloji ve yapay zeka monografları.</i></sub>
 </div>
 
-Her biri alanın en ileri matematiksel, algoritmik ve kuramsal sınırlarını ele alan, LaTeX denklemleri, Mermaid mimari diyagramları, kanonik kaynakçalar ve somut referans algoritmalar içeren 30 başyapıt araştırma monografı:
+Her biri alanın en ileri matematiksel, algoritmik ve kuramsal sınırlarını ele alan, LaTeX denklemleri, Mermaid mimari diyagramları, kanonik kaynakçalar ve somut referans algoritmalar içeren 50 başyapıt araştırma monografı:
 
 | No | Araştırma Monografı | Disiplin & Konteyner | Odak Alanı & Temel Modeller |
 | :---: | :--- | :--- | :--- |
-| **01** | [Elektronik Harp & Bilişsel Radar Karıştırıcılar](./askeri_bilimler_ve_savunma_teknolojileri/siber_savunma_ve_elektronik_harp/04_Arastirma_ve_Bitirme/arastirma_elektronik_harp_ve_bilissel_radar_karistiricilar.md) | Siber Savunma & Harp (⚔️ Savunma) | DRFM, Sayısal RF Bellek, Bilişsel Jamming, ESM/ECM |
-| **02** | [Polimatik Bilişsel Mimari ve İkinci Beyin](./epistemik/zihin_mimarisi/04_Arastirma_ve_Bitirme/arastirma_polimatik_bilissel_mimari_ve_ikinci_beyin.md) | Zihin Mimarisi (👁️ Epistemik) | PKM, Zettelkasten, Bilişsel Sentez, Solopreneur Kaldıraç |
-| **03** | [Yapay Zeka Hukuku ve Algoritmik Sorumluluk](./hukuk_bilimi/hukuk/04_Arastirma_ve_Bitirme/arastirma_yapay_zeka_hukuku_ve_algoritmik_sorumluluk.md) | Hukuk (⚖️ Hukuk Bilimi) | Otonom Ajan Sorumluluğu, AB AI Act, Kusursuz Sorumluluk |
-| **04** | [Dağıtık Sistemler ve Konsensüs Protokolleri](./meta_muhendislik/bilgisayar_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_dagitik_sistemler_ve_konsensus_protokolleri.md) | Bilgisayar Müh. (🛠️ Mühendislik) | Paxos, Raft, Byzantine Fault Tolerance (BFT), CAP Teoremi |
-| **05** | [Organ-on-a-Chip ve Biyo-Hibrit İmplantlar](./meta_muhendislik/biyomedikal_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_organ_on_a_chip_ve_biyo_hibrit_implantlar.md) | Biyomedikal Müh. (🛠️ Mühendislik) | Mikroakışkan Stokes Akışı, TEER Empedansı, Nöral Arayüzler |
-| **06** | [Hipersonik İtki ve Orbital Mekanik](./meta_muhendislik/havacilik_ve_uzay_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_hipersonik_itki_ve_orbital_mekanik.md) | Havacılık & Uzay Müh. (🛠️ Mühendislik) | Scramjet Termodinamiği, Rayleigh Akışı, Hohmann Transferi |
-| **07** | [Otonom Sürü Robotiği ve SLAM Navigasyonu](./meta_muhendislik/kontrol_ve_otomasyon_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_otonom_suru_robotigi_ve_slam_navigasyonu.md) | Kontrol & Otomasyon (🛠️ Mühendislik) | Graf Laplasyen Konsensüsü, SE(3) Faktör Grafları, LiDAR SLAM |
-| **08** | [İnsansı Robotik, Bütünsel Vücut Kontrolü & ZMP](./meta_muhendislik/mekatronik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_insansi_robotik_ve_dinamik_denge_kontrolu.md) | Mekatronik Müh. (🛠️ Mühendislik) | ZMP, Lineer Ters Sarkaç (LIPM), DCM Yakalama, WBC |
-| **09** | [Manyetik Sınırlamalı Füzyon & Tokamak Dinamiği](./meta_muhendislik/nukleer_enerji_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_manyetik_sinirlamali_fuzyon_ve_tokamak_termodinamigi.md) | Nükleer Enerji Müh. (🛠️ Mühendislik) | Grad-Shafranov Plazma Dengesi, Lawson Kriteri, HTS/REBCO |
-| **10** | [Post-Kuantum Kriptografi & Sıfır Güven (Zero Trust)](./meta_muhendislik/siber_guvenlik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_post_kuantum_kriptografi_ve_sifir_guven.md) | Siber Güvenlik Müh. (🛠️ Mühendislik) | ML-KEM/Kyber Kafes Kriptosu, eBPF Çekirdek Koruması |
-| **11** | [Modern LLM Mimarileri ve Akıl Yürütme Motorları](./meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_modern_llm_mimarileri_ve_akil_yurutme.md) | Yapay Zeka Müh. (🛠️ Mühendislik) | RoPE, FlashAttention-3, Mixture-of-Experts, Test-Time Compute |
-| **12** | [Formal Doğrulama ve Güvenilir Sistem Mimarisi](./meta_muhendislik/yazilim_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_formal_dogrulama_ve_guvenilir_sistem_mimarisi.md) | Yazılım Müh. (🛠️ Mühendislik) | TLA+, LTL/CTL Model Checking, Hoare Mantığı, seL4 Mikroçekirdek |
-| **13** | [Hesaplamalı Tasarım ve Biyomimetik Mimarlık](./mimarlik_ve_tasarim/mimarlik/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_tasarim_ve_biyomimetik_mimari.md) | Mimarlık (🏛️ Mimarlık & Tasarım) | Topolojik Optimizasyon (SIMP), Parametrik Voronoi Ağları |
-| **14** | [BCI: Nöral Kod Çözümleme ve Nöroteknoloji](./ozel_arastirma_alanlari/bci/04_Arastirma_ve_Bitirme/arastirma_bci_sinyal_isleme_ve_noroteknoloji.md) | Beyin-Bilgisayar Arayüzleri (🔬 Özel Araştırma) | EEG Spektral Analizi, CSP Filtreleme, Nöromorfik Sinyal İşleme |
-| **15** | [Hücresel Yaşlanma Biyolojisi ve Longevity](./ozel_arastirma_alanlari/bio_hacking_ve_longevity/04_Arastirma_ve_Bitirme/arastirma_hucresel_yaslanma_ve_longevity_biyolojisi.md) | Biyohack & Longevity (🔬 Özel Araştırma) | Horvath Epigenetik Saati, AMPK/mTOR Yolu, Senolitikler |
-| **16** | [Sentetik Genomik ve Metabolik Mühendislik](./ozel_arastirma_alanlari/biyoinformatik/04_Arastirma_ve_Bitirme/arastirma_sentetik_genomik_ve_metabolik_muhendislik.md) | Biyoinformatik (🔬 Özel Araştırma) | Hill Kinetiği, Repressilatör, Flux Balance Analysis (FBA) |
-| **17** | [Sıfır Bilgi İspatları (zk-SNARKs) ve zk-Rollup](./ozel_arastirma_alanlari/blokzincir_ve_web3/04_Arastirma_ve_Bitirme/arastirma_sifir_bilgi_ispatlari_zk_snark_ve_rolluplar.md) | Blokzincir & Web3 (🔬 Özel Araştırma) | PLONK, KZG Polinom Taahhütleri, zk-EVM Ölçeklemesi |
-| **18** | [Doğrudan Hava Yakalama (DAC) ve Yeşil Enerji](./ozel_arastirma_alanlari/climate_tech_ve_karbon_yakalama/04_Arastirma_ve_Bitirme/arastirma_dogrudan_hava_yakalama_ve_temiz_enerji.md) | İklim Teknolojileri (🔬 Özel Araştırma) | Termodinamik Ayırma İşi, Katı Amin Sorpsiyonu, Mineralizasyon |
-| **19** | [Algoritmik Piyasa Yapıcılığı ve HFT Mimarisi](./ozel_arastirma_alanlari/fintek_ai/04_Arastirma_ve_Bitirme/arastirma_algoritmik_piyasa_yapiciligi_ve_yuksek_frekansli_hft.md) | Fintek & AI (🔬 Özel Araştırma) | Avellaneda-Stoikov HJB Çözümü, LOB Mikroyapısı, FPGA/Bypass |
-| **20** | [Kuantum Hesaplama ve Süperiletken Kübitler](./ozel_arastirma_alanlari/kuantum_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_kuantum_hesaplama_ve_kubit_mimarileri.md) | Kuantum Mühendisliği (🔬 Özel Araştırma) | Transmon Hamiltonyeni, Yüzey Kodları (Surface Code), QEC |
-| **21** | [Asteroit Madenciliği ve ISRU Teknolojileri](./ozel_arastirma_alanlari/uzay_madenciligi_ve_lojistigi/04_Arastirma_ve_Bitirme/arastirma_asteroit_madenciligi_ve_in_situ_kaynak_kullanimi.md) | Uzay Madenciliği (🔬 Özel Araştırma) | Tsiolkovsky Roket Denklemi, Güneş Termal Ayrıştırma, Lojistik |
-| **22** | [Hassas Tıp ve CRISPR/mRNA Gen Tedavileri](./saglik/tip/04_Arastirma_ve_Bitirme/arastirma_hassas_tip_ve_mrna_gen_tedavileri.md) | Tıp (🩺 Sağlık Bilimleri) | CRISPR-Cas9 DSB Mekanizması, LNP Taşınımı, Hedefe Yönelik Tedavi |
-| **23** | [Bilinç Felsefesi ve AGI Ontolojisi](./sosyal_ve_beseri_bilimler/felsefe/04_Arastirma_ve_Bitirme/arastirma_bilinc_felsefesi_ve_agi_ontolojisi.md) | Felsefe (⚖️ Sosyal Bilimler) | Entegre Bilgi Kuramı ($\Phi$), İkili Varlık Kuramı, Semantik vs Sentaks |
-| **24** | [Makroekonomik Kaldıraç ve Dijital Paralar (CBDC)](./sosyal_ve_beseri_bilimler/iktisat/04_Arastirma_ve_Bitirme/arastirma_makroekonomik_kaldirac_ve_merkez_bankaciligi.md) | İktisat (⚖️ Sosyal Bilimler) | IS-LM-PC Dengesi, Taylor Kuralı, İki Kademeli CBDC |
-| **25** | [Bilişsel Mimari ve Davranışsal Karar Kuramı](./sosyal_ve_beseri_bilimler/psikoloji/04_Arastirma_ve_Bitirme/arastirma_bilissel_mimari_ve_davranissal_karar_kurami.md) | Psikoloji (⚖️ Sosyal Bilimler) | Prospect Theory Değer Fonksiyonu, Aktif Çıkarım, ACT-R |
-| **26** | [Yerçekimsel Dalga Astronomisi & Karadelikler](./temel_bilimler/astronomi_ve_uzay_bilimleri/04_Arastirma_ve_Bitirme/arastirma_yercekimsel_dalga_astronomisi_ve_karadelik_termodinamigi.md) | Astronomi & Uzay (🧪 Temel Fen) | Kuadrupol Formülü, Karadelik Birleşmeleri, Hawking Entropisi |
-| **27** | [Hesaplamalı Biyoloji ve Protein Tasarımı](./temel_bilimler/biyoloji/04_Arastirma_ve_Bitirme/arastirma_protein_katlanmasi_alphafold_ve_yapisal_biyoloji.md) | Biyoloji (🧪 Temel Fen) | AlphaFold Evoformer, Değişmez Nokta Dikkati (IPA), RFdiffusion |
-| **28** | [Standart Model ve Kuantum Kütleçekimi Ufukları](./temel_bilimler/fizik/04_Arastirma_ve_Bitirme/arastirma_standart_model_ve_sicim_teorisi_ufuklari.md) | Fizik (🧪 Temel Fen) | Yang-Mills Ayar Teorisi, Higgs Mekanizması, AdS/CFT Uyuşumu |
-| **29** | [Kuantum Kimyası ve DFT Moleküler Dinamik](./temel_bilimler/kimya/04_Arastirma_ve_Bitirme/arastirma_kuantum_kimyasi_ve_dft_molekuler_dinamik.md) | Kimya (🧪 Temel Fen) | Kohn-Sham DFT, Car-Parrinello AIMD, Yapay Zeka Kuvvet Alanları |
-| **30** | [Kategori Teorisi ve Biçimsel İspat Sistemleri](./temel_bilimler/matematik/04_Arastirma_ve_Bitirme/arastirma_kategori_teorisi_ve_formal_ispat_sistemleri.md) | Matematik (🧪 Temel Fen) | Functor/Doğal Dönüşüm, Curry-Howard Eşbiçimliliği, Lean 4 |
+| **01** | [Elektronik Harp (EW), Bilişsel Radar Karıştırıcılar ve Sayısal RF Bellek (DRFM) Mimarisi](./askeri_bilimler_ve_savunma_teknolojileri/siber_savunma_ve_elektronik_harp/04_Arastirma_ve_Bitirme/arastirma_elektronik_harp_ve_bilissel_radar_karistiricilar.md) | Siber Savunma ve Elektronik Harp (⚔️ Savunma) | DRFM, Sayısal RF Bellek, Bilişsel Jamming, ESM/ECM |
+| **02** | [Çivi Yazısı Epigrafisi, 3B Kil Tablet Taraması ve Derin Öğrenme ile Deşifrasyon](./edebiyat_ve_diller/sumeroloji/04_Arastirma_ve_Bitirme/arastirma_civi_yazisi_epigrafisi_ve_derin_ogrenme_ile_desifrasyon.md) | Sümeroloji (📚 Filoloji & Dil) | Çivi Yazısı Epigrafisi, Nöral İşaret Tanıma, Bayesçi Dizi Hizalama, Çizge Tabanlı Kırık Tamamlama |
+| **03** | [Hesaplamalı Türkoloji, Artzamanlı Derlem Dilbilimi ve Stilometrik Yazarlık Analizi](./edebiyat_ve_diller/turk_dili_ve_edebiyati/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_turkoloji_ve_stilometrik_analiz.md) | Türk Dili ve Edebiyatı (📚 Filoloji & Dil) | Hesaplamalı Türkoloji, Burrows Delta Stilometrisi, Jensen-Shannon Iraksaması, Morfolojik Ağırlıklı N-Gram Modelleri |
+| **04** | [Polimatik Bilişsel Mimari, İkinci Beyin (PKM) ve Yüksek Kaldıraçlı Zihin Sistemleri](./epistemik/zihin_mimarisi/04_Arastirma_ve_Bitirme/arastirma_polimatik_bilissel_mimari_ve_ikinci_beyin.md) | Zihin Mimarisi (👁️ Epistemik) | PKM, Zettelkasten, Bilişsel Sentez, Solopreneur Kaldıraç |
+| **05** | [Erken Uyarı Sistemleri ve Stokastik Afet Lojistiği Optimizasyonu](./genel/afet_yonetimi_ve_acil_durum_teknolojileri/04_Arastirma_ve_Bitirme/arastirma_erken_uyari_sistemleri_ve_afet_lojistigi_optimizasyonu.md) | Afet Yönetimi ve Acil Durum Teknolojileri (📂 Genel) | Deprem Erken Uyarı (EEW), İki Aşamalı Stokastik Programlama, İnsani Yardım Rotalama (VRP), CVaR Adalet Kısıtları |
+| **06** | [Üretken Sahne Sanatları, Gerçek Zamanlı Mekansal Etkileşim ve Dijital Tiyatro Mimarisi](./guzel_sanatlar/dijital_tiyatro/04_Arastirma_ve_Bitirme/arastirma_uretken_sahne_sanatlari_ve_mekansal_etkilesim_mimarisi.md) | Dijital Tiyatro (🖼️ Güzel Sanatlar) | Üretken Sahne Sanatları, Kinematik Durum Uzayı, Mekansal Ses (Ambisonics), Düşük Gecikmeli OSC/DMX Kontrolü |
+| **07** | [Hesaplamalı Fotoğrafçılık, Işık Alanı Görüntüleme ve Nöral Işınım Alanları](./guzel_sanatlar/fotograf/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_fotografcilik_ve_isik_alani_goruntuleme.md) | Fotoğraf (🖼️ Güzel Sanatlar) | Plenoptik Fonksiyon, Işık Alanı Sentezi, Nöral Işınım Alanları (NeRF), 3D Gaussian Splatting, Diferansiyellenebilir İşleme |
+| **08** | [Yapay Zeka Hukuku, Algoritmik Sorumluluk ve Otonom Sistemlerin Hukuki Statüsü](./hukuk_bilimi/hukuk/04_Arastirma_ve_Bitirme/arastirma_yapay_zeka_hukuku_ve_algoritmik_sorumluluk.md) | Hukuk (⚖️ Hukuk Bilimi) | Otonom Ajan Sorumluluğu, AB AI Act, Kusursuz Sorumluluk |
+| **09** | [İslam Felsefesi, Kelam Epistemolojisi ve Biçimsel Modal Mantık Modelleri](./ilahiyat_ve_din/ilahiyat/04_Arastirma_ve_Bitirme/arastirma_islam_felsefesi_kelam_epistemolojisi_ve_mantik_modelleri.md) | İlahiyat (📚 İlahiyat & Din) | Kelam Epistemolojisi, Zamansal-Kiplik Mantık, Bayesçi İstidlal, Müteahhirin Mantık Biçimselleştirmesi |
+| **10** | [Algoritmik Kamusal Alan, Bilgi Kaskadları ve Dezenformasyon Dinamikleri](./iletisim/yeni_medya_ve_iletisim/04_Arastirma_ve_Bitirme/arastirma_algoritmik_kamusal_alan_bilgi_kaskadlari_ve_dezenformasyon.md) | Yeni Medya ve İletişim (📡 İletişim) | Bilgi Kaskadları, Hawkes Nokta Süreçleri, SIR Salgın Ağları, Algoritmik Kutuplaşma |
+| **11** | [Çok Bölgeli Bulut Mimarisi, Dağıtık Konsensüs ve Kaos Mühendisliği](./kariyer_ve_sertifikasyonlar/aws_certified_architect/04_Arastirma_ve_Bitirme/arastirma_cok_bolgeli_bulut_mimarisi_ve_kaos_muhendisligi.md) | AWS Certified Architect (🚀 Kariyer & Sertifika) | Aktif-Aktif Çok Bölgeli Mimari, RPO/RTO Markov Modelleri, Quorum Tutarlılığı, Hücresel İzolasyon (Cell-Based), Kaos Mühendisliği |
+| **12** | [Kantitatif Portföy Optimizasyonu, Faktör Modelleri ve Risk Ayrıştırması](./kariyer_ve_sertifikasyonlar/cfa_chartered_financial_analyst/04_Arastirma_ve_Bitirme/arastirma_kantitatif_portfoy_optimizasyonu_ve_faktor_modelleri.md) | CFA (Chartered Financial Analyst) (🚀 Kariyer & Sertifika) | Black-Litterman Modeli, Fama-French Çoklu Faktör, Ledoit-Wolf Kovaryans Daraltma, Risk Eşitliği, RMT |
+| **13** | [Dağıtık Sistemler, Konsensüs Protokolleri (Paxos, Raft, BFT) ve CAP Teoremi Mimarisi](./meta_muhendislik/bilgisayar_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_dagitik_sistemler_ve_konsensus_protokolleri.md) | Bilgisayar Mühendisliği (🛠️ Mühendislik) | Paxos, Raft, Byzantine Fault Tolerance (BFT), CAP Teoremi |
+| **14** | [Organ-on-a-Chip Teknolojileri, Mikroakışkan Doku Mühendisliği ve Biyo-Uyumlu Nöral İmplantlar](./meta_muhendislik/biyomedikal_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_organ_on_a_chip_ve_biyo_hibrit_implantlar.md) | Biyomedikal Mühendisliği (🛠️ Mühendislik) | Mikroakışkan Stokes Akışı, TEER Empedansı, Nöral Arayüzler |
+| **15** | [Hipersonik İtki Sistemleri, Scramjet Termodinamiği ve Yörünge Mekaniği](./meta_muhendislik/havacilik_ve_uzay_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_hipersonik_itki_ve_orbital_mekanik.md) | Havacılık ve Uzay Mühendisliği (🛠️ Mühendislik) | Scramjet Termodinamiği, Rayleigh Akışı, Hohmann Transferi |
+| **16** | [Otonom Sürü Robotiği, Dağıtık Konsensüs ve Gerçek Zamanlı SLAM Navigasyonu](./meta_muhendislik/kontrol_ve_otomasyon_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_otonom_suru_robotigi_ve_slam_navigasyonu.md) | Kontrol ve Otomasyon Mühendisliği (🛠️ Mühendislik) | Graf Laplasyen Konsensüsü, SE(3) Faktör Grafları, LiDAR SLAM |
+| **17** | [İnsansı Robotik, Bütünsel Vücut Kontrolü (WBC) ve Sıfır Moment Noktası (ZMP) Dinamiği](./meta_muhendislik/mekatronik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_insansi_robotik_ve_dinamik_denge_kontrolu.md) | Mekatronik Mühendisliği (🛠️ Mühendislik) | ZMP, Lineer Ters Sarkaç (LIPM), DCM Yakalama, WBC |
+| **18** | [Manyetik Sınırlamalı Nükleer Füzyon, Tokamak & Stellarator Plazma Dinamiği ve Lawson Kriteri](./meta_muhendislik/nukleer_enerji_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_manyetik_sinirlamali_fuzyon_ve_tokamak_termodinamigi.md) | Nükleer Enerji Mühendisliği (🛠️ Mühendislik) | Grad-Shafranov Plazma Dengesi, Lawson Kriteri, HTS/REBCO |
+| **19** | [Post-Kuantum Kriptografi (PQC), Sıfır Güven Mimarisi (Zero Trust) ve Çekirdek Güvenliği (eBPF)](./meta_muhendislik/siber_guvenlik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_post_kuantum_kriptografi_ve_sifir_guven.md) | Siber Güvenlik Mühendisliği (🛠️ Mühendislik) | ML-KEM/Kyber Kafes Kriptosu, eBPF Çekirdek Koruması |
+| **20** | [Modern Büyük Dil Modelleri (LLM), Akıl Yürütme Mimarileri ve Otonom Ajan Sistemleri](./meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_modern_llm_mimarileri_ve_akil_yurutme.md) | Yapay Zeka ve Veri Mühendisliği (🛠️ Mühendislik) | RoPE, FlashAttention-3, Mixture-of-Experts, Test-Time Compute |
+| **21** | [Formal Doğrulama (Formal Verification), TLA+, Model Checking ve Görev-Kritik Dağıtık Yazılım Güvenilirliği](./meta_muhendislik/yazilim_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_formal_dogrulama_ve_guvenilir_sistem_mimarisi.md) | Yazılım Mühendisliği (🛠️ Mühendislik) | TLA+, LTL/CTL Model Checking, Hoare Mantığı, seL4 Mikroçekirdek |
+| **22** | [Aralıklı Tekrar Algoritmaları, FSRS ve İnsan Belleği Dinamiği](./meta_yetkinlikler_ve_gelisim/hizli_ogrenme_teknikleri/04_Arastirma_ve_Bitirme/arastirma_aralikli_tekrar_algoritmalari_fsrs_ve_bellek_dinamigi.md) | Hızlı Öğrenme Teknikleri (🧠 Meta-Zihin) | FSRS-5, DSR Bellek Modeli, Güç Yasası Unutma Eğrisi, Stokastik Optimal Kontrol, Bilişsel Çizelgeleme |
+| **23** | [Stoik Bilişsel Mimari, Otonom Düzenleme ve Stres Altında Karar Alma](./meta_yetkinlikler_ve_gelisim/stoisizm_ve_mental_dayaniklilik/04_Arastirma_ve_Bitirme/arastirma_stoik_bilissel_mimari_ve_stres_altinda_karar_alma.md) | Stoisizm ve Mental Dayanıklılık (🧠 Meta-Zihin) | Kontrol Dikotomisi (Prohairesis), Sınırlı Rasyonellik MDP, CVaR Risk Yönetimi, Kalp Hızı Değişkenliği (HRV) Biyo-Geribildirimi |
+| **24** | [Hesaplamalı Tasarım (Computational Design), Topolojik Optimizasyon ve Biyomimetik Mimarlık](./mimarlik_ve_tasarim/mimarlik/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_tasarim_ve_biyomimetik_mimari.md) | Mimarlık (🏛️ Mimarlık & Tasarım) | Topolojik Optimizasyon (SIMP), Parametrik Voronoi Ağları |
+| **25** | [Uyarlanabilir Öğrenme Sistemleri, Bilgi İzleme ve Bilişsel Tanı Modelleri](./ogretmenlik/bilgisayar_ve_ogretim_teknolojileri_egitimi/04_Arastirma_ve_Bitirme/arastirma_uyarlanabilir_ogrenme_sistemleri_ve_bilgi_izleme_modelleri.md) | Bilgisayar ve Öğretim Teknolojileri Eğitimi (🎓 Eğitim Fakültesi) | Bayesyen Bilgi İzleme (BKT), Derin Bilgi İzleme (DKT), Madde Tepki Kuramı (IRT), Bilgisayarlı Uyarlamalı Test (CAT) |
+| **26** | [Nöroçeşitlilik, Yardımcı Teknolojiler ve Evrensel Öğrenme Tasarımı (UDL)](./ogretmenlik/ozel_egitim_ogretmenligi/04_Arastirma_ve_Bitirme/arastirma_norocesitlilik_yardimci_teknolojiler_ve_evrensel_ogrenme_tasarimi.md) | Özel Eğitim Öğretmenliği (🎓 Eğitim Fakültesi) | Evrensel Öğrenme Tasarımı (UDL), Çok Modlu AAC Çözümleme, Uyarlamalı Fitts Yasası, Bilişsel Yük Optimizasyonu |
+| **27** | [Yüksek Verimli Sistem Programlama, Bellek Güvenliği ve Donanım Uyumlu Mimariler](./on_lisans_programlari/bilgisayar_programciligi/04_Arastirma_ve_Bitirme/arastirma_yuksek_verimli_sistem_programlama_ve_bellek_guvenligi.md) | Bilgisayar Programcılığı (📋 Ön Lisans) | Afin Sahiplik (Ownership), Ömür Analizi, Kilitsiz (Lock-Free) Yapılar, Önbellek Hizalaması, io_uring |
+| **28** | [Endüstriyel PLC Gerçek Zamanlı Kontrol, Deterministik Ağlar ve Kestirimci Bakım](./on_lisans_programlari/mekatronik_onlisans/04_Arastirma_ve_Bitirme/arastirma_endustriyel_plc_gercek_zamanli_kontrol_ve_kestirimci_bakim.md) | Mekatronik Ön Lisans (📋 Ön Lisans) | Ayrık Zamanlı PID, Tarama Çevrimi Jitter Analizi, EtherCAT/PROFINET IRT, FFT Titreşim Analizi, Weibull RUL |
+| **29** | [Beyin-Bilgisayar Arayüzleri (BCI): Nöral Kod Çözümleme, Elektrofizyoloji ve Nöromorfik Sinyal İşleme](./ozel_arastirma_alanlari/bci/04_Arastirma_ve_Bitirme/arastirma_bci_sinyal_isleme_ve_noroteknoloji.md) | Beyin-Bilgisayar Arayüzleri (BCI) (🔬 Özel Araştırma) | EEG Spektral Analizi, CSP Filtreleme, Nöromorfik Sinyal İşleme |
+| **30** | [Hücresel Yaşlanma Biyolojisi, Epigenetik Saatler ve Longevity (Uzun Ömür) Tıbbı](./ozel_arastirma_alanlari/bio_hacking_ve_longevity/04_Arastirma_ve_Bitirme/arastirma_hucresel_yaslanma_ve_longevity_biyolojisi.md) | Bio-Hacking ve Longevity (🔬 Özel Araştırma) | Horvath Epigenetik Saati, AMPK/mTOR Yolu, Senolitikler |
+| **31** | [Sentetik Genomik, Minimal Hücre Tasarımı ve Genetik Devre Mühendisliği](./ozel_arastirma_alanlari/biyoinformatik/04_Arastirma_ve_Bitirme/arastirma_sentetik_genomik_ve_metabolik_muhendislik.md) | Biyoinformatik (🔬 Özel Araştırma) | Hill Kinetiği, Repressilatör, Flux Balance Analysis (FBA) |
+| **32** | [Sıfır Bilgi İspatları (zk-SNARKs & zk-STARKs), PLONK Mimarisi ve zk-Rollup Ölçeklemesi](./ozel_arastirma_alanlari/blokzincir_ve_web3/04_Arastirma_ve_Bitirme/arastirma_sifir_bilgi_ispatlari_zk_snark_ve_rolluplar.md) | Blokzincir ve Web3 (🔬 Özel Araştırma) | PLONK, KZG Polinom Taahhütleri, zk-EVM Ölçeklemesi |
+| **33** | [Doğrudan Hava Yakalama (DAC), Jeolojik Mineralizasyon ve Yeşil Hidrojen Termodinamiği](./ozel_arastirma_alanlari/climate_tech_ve_karbon_yakalama/04_Arastirma_ve_Bitirme/arastirma_dogrudan_hava_yakalama_ve_temiz_enerji.md) | Climate Tech ve Karbon Yakalama (🔬 Özel Araştırma) | Termodinamik Ayırma İşi, Katı Amin Sorpsiyonu, Mineralizasyon |
+| **34** | [Algoritmik Piyasa Yapıcılığı (Market Making), Limit Emir Defteri Dinamiği ve Yüksek Frekanslı İşlemler (HFT)](./ozel_arastirma_alanlari/fintek_ai/04_Arastirma_ve_Bitirme/arastirma_algoritmik_piyasa_yapiciligi_ve_yuksek_frekansli_hft.md) | Fintek AI (🔬 Özel Araştırma) | Avellaneda-Stoikov HJB Çözümü, LOB Mikroyapısı, FPGA/Bypass |
+| **35** | [Kuantum Hesaplama, Süperiletken Kübit Mimarileri ve Kuantum Hata Düzeltme (QEC)](./ozel_arastirma_alanlari/kuantum_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_kuantum_hesaplama_ve_kubit_mimarileri.md) | Kuantum Mühendisliği (🔬 Özel Araştırma) | Transmon Hamiltonyeni, Yüzey Kodları (Surface Code), QEC |
+| **36** | [Asteroit Madenciliği, Yerinde Kaynak Kullanımı (ISRU) ve Yörüngesel Yakıt Depoları](./ozel_arastirma_alanlari/uzay_madenciligi_ve_lojistigi/04_Arastirma_ve_Bitirme/arastirma_asteroit_madenciligi_ve_in_situ_kaynak_kullanimi.md) | Uzay Madenciliği ve Lojistiği (🔬 Özel Araştırma) | Tsiolkovsky Roket Denklemi, Güneş Termal Ayrıştırma, Lojistik |
+| **37** | [Hassas Tıp (Precision Medicine), CRISPR-Cas9 Gen Düzenleme ve mRNA Terapötikleri](./saglik/tip/04_Arastirma_ve_Bitirme/arastirma_hassas_tip_ve_mrna_gen_tedavileri.md) | Tıp (🩺 Sağlık Bilimleri) | CRISPR-Cas9 DSB Mekanizması, LNP Taşınımı, Hedefe Yönelik Tedavi |
+| **38** | [Bilinç Felsefesi, Entegre Bilgi Teorisi (IIT) ve Yapay Genel Zeka (AGI) Ontolojisi](./sosyal_ve_beseri_bilimler/felsefe/04_Arastirma_ve_Bitirme/arastirma_bilinc_felsefesi_ve_agi_ontolojisi.md) | Felsefe (⚖️ Sosyal Bilimler) | Entegre Bilgi Kuramı ($\Phi$), İkili Varlık Kuramı, Semantik vs Sentaks |
+| **39** | [Makroekonomik Kaldıraç, Likidite Tuzakları ve Dijital Merkez Bankası Paraları (CBDC)](./sosyal_ve_beseri_bilimler/iktisat/04_Arastirma_ve_Bitirme/arastirma_makroekonomik_kaldirac_ve_merkez_bankaciligi.md) | İktisat (⚖️ Sosyal Bilimler) | IS-LM-PC Dengesi, Taylor Kuralı, İki Kademeli CBDC |
+| **40** | [Bilişsel Mimari (ACT-R & SOAR), Bayesyen Beyin Hipotezi ve Beklenti Teorisi (Prospect Theory)](./sosyal_ve_beseri_bilimler/psikoloji/04_Arastirma_ve_Bitirme/arastirma_bilissel_mimari_ve_davranissal_karar_kurami.md) | Psikoloji (⚖️ Sosyal Bilimler) | Prospect Theory Değer Fonksiyonu, Aktif Çıkarım, ACT-R |
+| **41** | [Biyomekanik Performans Modelleme, Yük Takibi ve Antrenman Periyodizasyonu](./spor_bilimleri/antrenorluk_egitimi/04_Arastirma_ve_Bitirme/arastirma_biyomekanik_performans_modelleme_ve_periyodizasyon.md) | Antrenörlük Eğitimi (🏅 Spor Bilimleri) | Banister Impulse-Response Modeli, Akut:Kronik İş Yükü Oranı (ACWR), Ters Dinamik Biyomekanik, Doğrusal Olmayan Periyodizasyon |
+| **42** | [Futbol Analitiği: Beklenen Gol (xG), Mekânsal Kontrol ve Dinamik Pozisyon Değerleme](./spor_bilimleri/futbol_bilimi/04_Arastirma_ve_Bitirme/arastirma_futbol_analitigi_beklenen_gol_xg_ve_mekansal_kontrol.md) | Futbol Bilimi (🏅 Spor Bilimleri) | Beklenen Gol (xG), Pitch Control (Mekânsal Kontrol), Expected Possession Value (EPV), Takip Verisi Modellemesi |
+| **43** | [Genomik Seleksiyon ve CRISPR-Cas Tabanlı İklime Dayanıklı Bitki Islahı](./tarim_ve_ziraat_bilimleri/biyolojik_islah_teknolojisi/04_Arastirma_ve_Bitirme/arastirma_genomik_seleksiyon_ve_crispr_ile_iklime_dayanikli_islah.md) | Biyolojik Islah Teknolojisi (🌱 Tarım & Ziraat) | Genomik Seleksiyon (GBLUP), Bayesyen Bütün Genom Tahmini, CRISPR-Cas9/Cas12a Hedef Dışı Termodinamik Skorlama, Hızlandırılmış Islah |
+| **44** | [Toprak Mikrobiyomu, Karbon Tutulumu ve Hassas Tarım Optimizasyonu](./tarim_ve_ziraat_bilimleri/toprak_bilimi_ve_bitki_besleme/04_Arastirma_ve_Bitirme/arastirma_toprak_mikrobiyomu_karbon_tutulumu_ve_hassas_tarim.md) | Toprak Bilimi ve Bitki Besleme (🌱 Tarım & Ziraat) | Toprak Organik Karbonu (RothC/CENTURY), Rizosfer Mikrobiyom Ağları, Değişken Oranlı Gübreleme (VRA), Hiperspektral NDVI Optimizasyonu |
+| **45** | [Yerçekimsel Dalga Astronomisi, LIGO İnterferometrisi ve Karadelik Termodinamiği](./temel_bilimler/astronomi_ve_uzay_bilimleri/04_Arastirma_ve_Bitirme/arastirma_yercekimsel_dalga_astronomisi_ve_karadelik_termodinamigi.md) | Astronomi ve Uzay Bilimleri (🧪 Temel Fen) | Kuadrupol Formülü, Karadelik Birleşmeleri, Hawking Entropisi |
+| **46** | [Hesaplamalı Yapısal Biyoloji, De Novo Protein Tasarımı ve Geometrik Derin Öğrenme](./temel_bilimler/biyoloji/04_Arastirma_ve_Bitirme/arastirma_protein_katlanmasi_alphafold_ve_yapisal_biyoloji.md) | Biyoloji (🧪 Temel Fen) | AlphaFold Evoformer, Değişmez Nokta Dikkati (IPA), RFdiffusion |
+| **47** | [Parçacık Fiziği Standart Modeli, Ayar Alanları ve Kuantum Kütleçekimi Ufukları](./temel_bilimler/fizik/04_Arastirma_ve_Bitirme/arastirma_standart_model_ve_sicim_teorisi_ufuklari.md) | Fizik (🧪 Temel Fen) | Yang-Mills Ayar Teorisi, Higgs Mekanizması, AdS/CFT Uyuşumu |
+| **48** | [Kuantum Kimyası, Yoğunluk Fonksiyoneli Teorisi (DFT) ve Ab Initio Moleküler Dinamik](./temel_bilimler/kimya/04_Arastirma_ve_Bitirme/arastirma_kuantum_kimyasi_ve_dft_molekuler_dinamik.md) | Kimya (🧪 Temel Fen) | Kohn-Sham DFT, Car-Parrinello AIMD, Yapay Zeka Kuvvet Alanları |
+| **49** | [Kategori Teorisi, Homotopi Tip Teorisi (HoTT) ve Lean 4 ile Biçimsel İspat Mimarisi](./temel_bilimler/matematik/04_Arastirma_ve_Bitirme/arastirma_kategori_teorisi_ve_formal_ispat_sistemleri.md) | Matematik (🧪 Temel Fen) | Functor/Doğal Dönüşüm, Curry-Howard Eşbiçimliliği, Lean 4 |
+| **50** | [Moleküler Gastronomi: Maillard Kinetiği, Isı İletimi ve Hassas Fermantasyon](./turizm_ve_gastronomi/gastronomi_ve_mutfak_sanatlari/04_Arastirma_ve_Bitirme/arastirma_molekuler_gastronomi_maillard_kinetigi_ve_fermantasyon.md) | Gastronomi ve Mutfak Sanatları (🏨 Turizm & Gastronomi) | Maillard Reaksiyon Kinetiği, Fourier Isı Difüzyonu, Monod Fermantasyon Dinamiği, Enzimatik Lezzet Tasarımı |
 
 ---
 
 <div align="center">
 
 ## 🧠 SİSTEMATİK ÖĞRENME & BİLİŞSEL KALDIRAÇ METODOLOJİLERİ
+
+<div align="center">
+  <img src="assets/uaos_cognitive_leverage.jpg" alt="Sistematik Öğrenme ve Bilişsel Kaldıraç" width="100%" />
+  <sub><i>Bilişsel Kaldıraç Mimarisi: Arşimet kaldıracı, Zettelkasten bilgi ağı ve derin odaklanma disiplini.</i></sub>
+</div>
 
 Bu kütüphanedeki verimi en üst düzeye çıkarmak için kanıtlanmış bilişsel metodolojileri uygulayın:
 
@@ -868,8 +900,9 @@ Bu kütüphanedeki verimi en üst düzeye çıkarmak için kanıtlanmış biliş
 - [x] **Faz 2:** Universal Discipline Matrix (374 Akademik Alan / 2618 Kademe) entegrasyonu.
 - [x] **Faz 3:** CI/CD otomatik repo bütünlüğü ve indeks doğrulama test hattı (`.github/workflows/validate.yml`).
 - [x] **Faz 4:** Polimatik zihinsel modeller, düşünürler panteonu ve felsefi aksiyomların mimariye kazandırılması.
-- [x] **Faz 5:** İnteraktif CLI arama ve ağaç görselleştirme motoru (`scripts/search_curriculum.py`) ve 30 derin akademik araştırma monografı (`assets/curriculum_index.json`).
-- [ ] **Faz 6:** Uluslararası çok dilli akademik genişleme ve etkileşimli bilgi grafiği arayüzü.
+- [x] **Faz 5:** İnteraktif CLI arama ve ağaç görselleştirme motoru (`scripts/search_curriculum.py`) ve 50 derin akademik araştırma monografı (`assets/curriculum_index.json`).
+- [x] **Faz 6:** Etkileşimli Bilgi Grafiği ve Müfredat Gezgini ([docs/index.html](./docs/index.html)), 21/21 fakülte kapsayan 50 Master Araştırma Monografı ve otomatik konteyner portalları.
+- [ ] **Faz 7:** Uluslararası çok dilli (EN/TR) akademik genişleme — İngilizce genel bakış ([README.en.md](./README.en.md)) yayında; uluslararası seminer serileri ve bölüm çevirileri devam ediyor.
 
 ---
 
@@ -928,7 +961,7 @@ Bu akademik işletim sistemini, müfredat mimarisini veya araştırma monografla
   author       = {Çetin, Bahattin Yunus},
   title        = {University Courses (UC): Evrensel Akademik İşletim Sistemi \& Solopreneur Bilgi Mimarisi},
   year         = {2026},
-  version      = {4.6.0},
+  version      = {5.0.0},
   publisher    = {GitHub},
   url          = {https://github.com/bahattinyunus/university-courses},
   license      = {MIT}

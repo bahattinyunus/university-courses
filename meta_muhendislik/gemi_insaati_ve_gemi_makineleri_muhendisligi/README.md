@@ -1,6 +1,6 @@
-# Gemi İnşaati Ve Gemi Makineleri Mühendisliği
+# Gemi İnşaatı ve Gemi Makineleri Mühendisliği
 
-Bu klasör **Gemi Insaati Ve Gemi Makineleri Muhendisligi** alanına ait akademik notlar, araştırmalar, lisansüstü çalışmalar ve sektörel standartlar içindir.
+Bu klasör **Gemi İnşaatı ve Gemi Makineleri Mühendisliği** alanına ait akademik notlar, araştırmalar, lisansüstü çalışmalar ve sektörel standartlar içindir.
 
 ---
 
@@ -16,7 +16,7 @@ Akademik ve profesyonel sistem entegrasyonu kapsamında bu bölüm için öneril
 - [06 — Sertifikasyon ve Endüstriyel Standartlar](06_Sertifikasyon_ve_Endustriyel_Standartlar/)
 
 > [!TIP]
-> Yeni bir ders veya çalışma eklerken ana dizindeki `DERS_SABLONU.md` dosyasını kopyalayarak ilgili alt klasörün içine koyabilir ve kolayca kendi dökümantasyonunuzu oluşturabilirsiniz!
+> Yeni bir ders veya çalışma eklerken [templates/COURSE_TEMPLATE.md](../../templates/COURSE_TEMPLATE.md) şablonunu kopyalayarak ilgili alt klasörün içine koyabilir ve kolayca kendi dökümantasyonunuzu oluşturabilirsiniz!
 
 
 --- 

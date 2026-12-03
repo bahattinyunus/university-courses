@@ -1,4 +1,6 @@
-# 📂 01 — Temel Bilimler ve Giriş — Goethe Zertifikat Almanca
+[← Bölüm Ana Sayfası](../README.md) · [🏛️ Fakülte](../../README.md) · [🌌 UAOS Ana Sayfa](../../../readme.md)
+
+# 📂 01 — Temel Bilimler ve Seminerler · Goethe-Zertifikat Almanca
 
 ## 📖 Açıklama
 Bölüme giriş niteliğindeki temel ders notları, genel kavramlar ve başlangıç kaynakları.
@@ -6,10 +8,11 @@ Bölüme giriş niteliğindeki temel ders notları, genel kavramlar ve başlang�
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?
-1. `DERS_SABLONU.md` (üst dizindeki) dosyasını bu klasöre kopyala
-2. Dosyayı `DERS_ADI.md` (veya ilgili sertifika/tez adı) olarak yeniden adlandır
-3. İçini içeriklerle doldur
-4. Pull Request aç veya doğrudan push et
+
+1. Kök dizindeki [templates/COURSE_TEMPLATE.md](../../../templates/COURSE_TEMPLATE.md) şablonunu bu klasöre kopyalayın.
+2. Dosyayı `DERS_ADI.md` (veya ilgili seminer/proje/sertifika adı) olarak yeniden adlandırın.
+3. İçeriği ders notları, kavramsal/matematiksel modeller, ödevler ve kaynaklarla doldurun.
+4. Pull Request açın veya değişikliklerinizi doğrudan gönderin.
 
 > [!NOTE]
-> Bu klasör **Goethe Zertifikat Almanca** alanının **01 — Temel Bilimler ve Giriş** katmanına aittir.
+> Bu klasör **Goethe-Zertifikat Almanca** bölümünün **01 — Temel Bilimler ve Seminerler** kademesine aittir.

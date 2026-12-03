@@ -1,4 +1,6 @@
-# 📂 03 — Seçmeli & İleri Uygulama — Blokzincir Ve Web3
+[← Bölüm Ana Sayfası](../README.md) · [🏛️ Fakülte](../../README.md) · [🌌 UAOS Ana Sayfa](../../../readme.md)
+
+# 📂 03 — Seçmeli ve İleri Uygulama · Blokzincir ve Web3
 
 ## 📖 Açıklama
 Seçmeli dersler, derinlemesine uygulama projeleri ve uzmanlaşma çalışmaları.
@@ -6,10 +8,11 @@ Seçmeli dersler, derinlemesine uygulama projeleri ve uzmanlaşma çalışmalar�
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?
-1. `DERS_SABLONU.md` (üst dizindeki) dosyasını bu klasöre kopyala
-2. Dosyayı `DERS_ADI.md` olarak yeniden adlandır
-3. İçini ders notları, ödevler ve kaynaklarla doldur
-4. Pull Request aç veya doğrudan push et
+
+1. Kök dizindeki [templates/COURSE_TEMPLATE.md](../../../templates/COURSE_TEMPLATE.md) şablonunu bu klasöre kopyalayın.
+2. Dosyayı `DERS_ADI.md` (veya ilgili seminer/proje/sertifika adı) olarak yeniden adlandırın.
+3. İçeriği ders notları, kavramsal/matematiksel modeller, ödevler ve kaynaklarla doldurun.
+4. Pull Request açın veya değişikliklerinizi doğrudan gönderin.
 
 > [!NOTE]
-> Bu klasör **Blokzincir Ve Web3** bölümünün **03 — Seçmeli & İleri Uygulama** dönemine aittir.
+> Bu klasör **Blokzincir ve Web3** bölümünün **03 — Seçmeli ve İleri Uygulama** kademesine aittir.
