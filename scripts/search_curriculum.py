@@ -5,6 +5,7 @@ Bu araç tüm fakülte konteynerlerini, akademik disiplinleri, kademeleri ve ile
 """
 
 import os
+import re
 import sys
 import json
 import argparse
@@ -30,6 +31,28 @@ from common_metadata import (
 )
 
 INDEX_PATH = os.path.join(ROOT_DIR, 'assets', 'curriculum_index.json')
+
+
+def _extract_doc_title(filepath: str, fallback: str) -> str:
+    """Extract the first H1 '# ' heading from a markdown file, stripping leading '#' and emojis."""
+    try:
+        with open(filepath, 'r', encoding='utf-8', errors='replace') as fh:
+            for line in fh:
+                stripped = line.strip()
+                if stripped.startswith('# '):
+                    raw = stripped[2:].lstrip('#').strip()
+                    cleaned = re.sub(
+                        r'^[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f\u200d\s]+',
+                        '',
+                        raw,
+                    ).strip()
+                    if cleaned:
+                        return cleaned
+                    break
+    except OSError:
+        pass
+    return fallback
+
 
 def build_index() -> list:
     """Tüm repository ağacını tarar ve yapılandırılmış JSON indeksi oluşturur."""
@@ -71,15 +94,17 @@ def build_index() -> list:
                     tier_files = []
                     for tf in sorted(os.listdir(tp)):
                         if tf.endswith('.md') and tf.lower() != 'readme.md':
+                            full_fpath = os.path.join(tp, tf)
+                            if not os.path.isfile(full_fpath):
+                                continue
                             f_path = f"{rel_path}/{t_dir}/{tf}"
-                            tier_files.append({"filename": tf, "path": f_path})
                             if tf.startswith('arastirma_'):
-                                full_fpath = os.path.join(tp, tf)
                                 meta = extract_monograph_metadata(full_fpath)
                                 title = meta.get("title") or tf.replace('arastirma_', '').replace('.md', '').replace('_', ' ').title()
                                 focus = meta.get("focus", "")
                                 file_bytes = meta.get("bytes", os.path.getsize(full_fpath) if os.path.isfile(full_fpath) else 0)
 
+                                tier_files.append({"filename": tf, "path": f_path, "title": title})
                                 research_papers.append({
                                     "title": title,
                                     "filename": tf,
@@ -92,6 +117,11 @@ def build_index() -> list:
                                 tokens.update(tf.replace('.md', '').split('_'))
                                 if focus:
                                     tokens.update(normalize_text(focus).split())
+                            else:
+                                doc_title = _extract_doc_title(full_fpath, tf)
+                                tier_files.append({"filename": tf, "path": f_path, "title": doc_title})
+                                tokens.update(normalize_text(doc_title).split())
+                                tokens.update(tf.replace('.md', '').split('_'))
 
                     tiers.append({
                         "code": tier_code,
@@ -347,6 +377,15 @@ def print_statistics():
     total_depts = len(index)
     total_tiers = sum(item.get("tier_count", 0) for item in index)
     total_papers = len(all_papers)
+    total_modules = sum(
+        1
+        for item in index
+        for tier in item.get("tiers", [])
+        for f in tier.get("files", [])
+        if f.get("filename", "").endswith(".md")
+        and f.get("filename", "").lower() != "readme.md"
+        and not f.get("filename", "").startswith("arastirma_")
+    )
     
     container_stats = {}
     for item in index:
@@ -369,6 +408,7 @@ def print_statistics():
     print(f"  🎓 Toplam Akademik Disiplin       : {total_depts} Alan")
     print(f"  📦 Toplam Yapılandırılmış Kademe   : {total_tiers} Modüler Kademe (00-06)")
     print(f"  🔬 İleri Araştırma Monografları    : {total_papers} Derin Bilimsel Monograf")
+    print(f"  📘 Ders ve Uygulama Modülleri      : {total_modules} Ders ve Uygulama Modülü")
     print("=" * 78)
     print(f" {'#':<3} {'KONTEYNER / FAKÜLTE':<45} {'ALAN':<8} {'MONOGRAF':<9}")
     print("-" * 78)

@@ -404,7 +404,8 @@
         "files": [
           {
             "filename": "arastirma_elektronik_harp_ve_bilissel_radar_karistiricilar.md",
-            "path": "askeri_bilimler_ve_savunma_teknolojileri/siber_savunma_ve_elektronik_harp/04_Arastirma_ve_Bitirme/arastirma_elektronik_harp_ve_bilissel_radar_karistiricilar.md"
+            "path": "askeri_bilimler_ve_savunma_teknolojileri/siber_savunma_ve_elektronik_harp/04_Arastirma_ve_Bitirme/arastirma_elektronik_harp_ve_bilissel_radar_karistiricilar.md",
+            "title": "Elektronik Harp (EW), Bilişsel Radar Karıştırıcılar ve Sayısal RF Bellek (DRFM) Mimarisi"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -1549,7 +1550,8 @@
         "files": [
           {
             "filename": "arastirma_civi_yazisi_epigrafisi_ve_derin_ogrenme_ile_desifrasyon.md",
-            "path": "edebiyat_ve_diller/sumeroloji/04_Arastirma_ve_Bitirme/arastirma_civi_yazisi_epigrafisi_ve_derin_ogrenme_ile_desifrasyon.md"
+            "path": "edebiyat_ve_diller/sumeroloji/04_Arastirma_ve_Bitirme/arastirma_civi_yazisi_epigrafisi_ve_derin_ogrenme_ile_desifrasyon.md",
+            "title": "Çivi Yazısı Epigrafisi, 3B Kil Tablet Taraması ve Derin Öğrenme ile Deşifrasyon"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -1654,7 +1656,8 @@
         "files": [
           {
             "filename": "arastirma_hesaplamali_turkoloji_ve_stilometrik_analiz.md",
-            "path": "edebiyat_ve_diller/turk_dili_ve_edebiyati/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_turkoloji_ve_stilometrik_analiz.md"
+            "path": "edebiyat_ve_diller/turk_dili_ve_edebiyati/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_turkoloji_ve_stilometrik_analiz.md",
+            "title": "Hesaplamalı Türkoloji, Artzamanlı Derlem Dilbilimi ve Stilometrik Yazarlık Analizi"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -1863,28 +1866,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "epistemik/zihin_mimarisi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Zihin Mimarisi Terminolojisi, Bilişsel Ergonomi ve Akademik Hazırlık"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "epistemik/zihin_mimarisi/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "epistemik/zihin_mimarisi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Zihin Mimarisi Temel Aksiyomları: Bilişsel Yük, Çift Sistem ve Bayesci İnanç Güncellemesi"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "epistemik/zihin_mimarisi/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "epistemik/zihin_mimarisi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Çekirdek Kuram ve Uygulama: Zettelkasten Topolojisi, Feynman Sentezi ve FSRS Bellek Mühendisliği"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "epistemik/zihin_mimarisi/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "epistemik/zihin_mimarisi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Uzmanlık ve Proje Tasarımı: Yapay Zeka Destekli İkinci Beyin ve Graph-RAG PKM Mimarisi"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "epistemik/zihin_mimarisi/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -1894,7 +1921,8 @@
         "files": [
           {
             "filename": "arastirma_polimatik_bilissel_mimari_ve_ikinci_beyin.md",
-            "path": "epistemik/zihin_mimarisi/04_Arastirma_ve_Bitirme/arastirma_polimatik_bilissel_mimari_ve_ikinci_beyin.md"
+            "path": "epistemik/zihin_mimarisi/04_Arastirma_ve_Bitirme/arastirma_polimatik_bilissel_mimari_ve_ikinci_beyin.md",
+            "title": "Polimatik Bilişsel Mimari, İkinci Beyin (PKM) ve Yüksek Kaldıraçlı Zihin Sistemleri"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -1903,37 +1931,106 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "epistemik/zihin_mimarisi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Literatür, Seminal Makaleler ve Araştırma Metodolojisi"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "epistemik/zihin_mimarisi/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "epistemik/zihin_mimarisi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Endüstriyel Standartlar, Kurumsal Bilgi Yönetimi ve Sertifikasyon Rehberi"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "epistemik/zihin_mimarisi/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
     ],
     "tokens": [
       "(pkm)",
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
+      "akademik",
+      "aksiyomlar",
+      "aksiyomlari:",
       "arastirma",
+      "bayesci",
+      "bellek",
       "beyin",
+      "bilgi",
       "bilissel",
+      "cekirdek",
+      "cift",
+      "ders",
+      "destekli",
+      "endustriyel",
       "epistemik",
+      "ergonomi",
+      "feynman",
+      "fsrs",
+      "giris",
+      "graph-rag",
+      "guncellemesi",
+      "hazirlik",
       "ikinci",
+      "ileri",
+      "inanc",
       "kaldirac",
       "kaldiracli",
+      "kuram",
+      "kurumsal",
+      "lisansustu",
+      "literatur",
+      "literatur,",
+      "makaleler",
+      "metodolojisi",
       "mimari",
       "mimari,",
       "mimarisi",
+      "muhendisligi",
+      "pkm",
       "pkm,",
       "polimatik",
+      "proje",
+      "rehberi",
+      "seminal",
       "sentez,",
+      "sentezi",
+      "sertifikasyon",
+      "sistem",
       "sistemleri",
       "solopreneur",
+      "standartlar",
+      "standartlar,",
+      "tasarimi",
+      "tasarimi:",
+      "temel",
+      "terminoloji",
+      "terminolojisi,",
+      "topolojisi,",
+      "uygulama",
+      "uygulama:",
+      "uzmanlik",
       "ve",
+      "yapay",
+      "yonetimi",
+      "yuk,",
       "yuksek",
+      "zeka",
+      "zettelkasten",
       "zettelkasten,",
       "zihin",
       "👁️ epistemik vizyon & bilgi felsefesi"
@@ -1993,7 +2090,8 @@
         "files": [
           {
             "filename": "arastirma_erken_uyari_sistemleri_ve_afet_lojistigi_optimizasyonu.md",
-            "path": "genel/afet_yonetimi_ve_acil_durum_teknolojileri/04_Arastirma_ve_Bitirme/arastirma_erken_uyari_sistemleri_ve_afet_lojistigi_optimizasyonu.md"
+            "path": "genel/afet_yonetimi_ve_acil_durum_teknolojileri/04_Arastirma_ve_Bitirme/arastirma_erken_uyari_sistemleri_ve_afet_lojistigi_optimizasyonu.md",
+            "title": "Erken Uyarı Sistemleri ve Stokastik Afet Lojistiği Optimizasyonu"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -2241,7 +2339,8 @@
         "files": [
           {
             "filename": "arastirma_uretken_sahne_sanatlari_ve_mekansal_etkilesim_mimarisi.md",
-            "path": "guzel_sanatlar/dijital_tiyatro/04_Arastirma_ve_Bitirme/arastirma_uretken_sahne_sanatlari_ve_mekansal_etkilesim_mimarisi.md"
+            "path": "guzel_sanatlar/dijital_tiyatro/04_Arastirma_ve_Bitirme/arastirma_uretken_sahne_sanatlari_ve_mekansal_etkilesim_mimarisi.md",
+            "title": "Üretken Sahne Sanatları, Gerçek Zamanlı Mekansal Etkileşim ve Dijital Tiyatro Mimarisi"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -2411,7 +2510,8 @@
         "files": [
           {
             "filename": "arastirma_hesaplamali_fotografcilik_ve_isik_alani_goruntuleme.md",
-            "path": "guzel_sanatlar/fotograf/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_fotografcilik_ve_isik_alani_goruntuleme.md"
+            "path": "guzel_sanatlar/fotograf/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_fotografcilik_ve_isik_alani_goruntuleme.md",
+            "title": "Hesaplamalı Fotoğrafçılık, Işık Alanı Görüntüleme ve Nöral Işınım Alanları"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -2894,28 +2994,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "hukuk_bilimi/hukuk/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Hukuk Terminolojisi, Roma Hukuku İlkeleri ve Akademik Hazırlık"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "hukuk_bilimi/hukuk/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "hukuk_bilimi/hukuk/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Hukukun Temel Aksiyomları: Normlar Hiyerarşisi, Hukuk Kuramı ve Mantık"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "hukuk_bilimi/hukuk/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "hukuk_bilimi/hukuk/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Çekirdek Hukuk Dalları: Anayasa, Medeni, Ceza ve İdare Hukuku"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "hukuk_bilimi/hukuk/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "hukuk_bilimi/hukuk/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Hukuk Uzmanlığı: Teknoloji-Yapay Zekâ Hukuku, Tahkim ve Proje Tasarımı"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "hukuk_bilimi/hukuk/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -2925,7 +3049,8 @@
         "files": [
           {
             "filename": "arastirma_yapay_zeka_hukuku_ve_algoritmik_sorumluluk.md",
-            "path": "hukuk_bilimi/hukuk/04_Arastirma_ve_Bitirme/arastirma_yapay_zeka_hukuku_ve_algoritmik_sorumluluk.md"
+            "path": "hukuk_bilimi/hukuk/04_Arastirma_ve_Bitirme/arastirma_yapay_zeka_hukuku_ve_algoritmik_sorumluluk.md",
+            "title": "Yapay Zeka Hukuku, Algoritmik Sorumluluk ve Otonom Sistemlerin Hukuki Statüsü"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -2934,36 +3059,98 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "hukuk_bilimi/hukuk/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Hukuk Literatürü, Karşılaştırmalı Hukuk ve Araştırma Metodolojisi"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "hukuk_bilimi/hukuk/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "hukuk_bilimi/hukuk/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Hukukta Mesleki Lisanslama, Uluslararası Standartlar ve Sertifikasyon Rehberi"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "hukuk_bilimi/hukuk/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
     ],
     "tokens": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
       "ab",
       "act,",
       "ai",
       "ajan",
+      "akademik",
+      "aksiyomlar",
+      "aksiyomlari:",
       "algoritmik",
+      "anayasa,",
       "arastirma",
+      "cekirdek",
+      "ceza",
+      "dallari:",
+      "ders",
+      "endustriyel",
+      "giris",
+      "hazirlik",
+      "hiyerarsisi,",
       "hukuk",
       "hukuk_bilimi",
       "hukuki",
+      "hukukta",
       "hukuku",
       "hukuku,",
+      "hukukun",
+      "idare",
+      "ileri",
+      "ilkeleri",
+      "karsilastirmali",
+      "kuram",
+      "kurami",
       "kusursuz",
+      "lisanslama,",
+      "lisansustu",
+      "literatur",
+      "literaturu,",
+      "mantik",
+      "medeni,",
+      "mesleki",
+      "metodolojisi",
+      "normlar",
       "otonom",
+      "proje",
+      "rehberi",
+      "roma",
+      "sertifikasyon",
       "sistemlerin",
       "sorumlulugu,",
       "sorumluluk",
+      "standartlar",
       "statusu",
+      "tahkim",
+      "tasarimi",
+      "teknoloji-yapay",
+      "temel",
+      "terminoloji",
+      "terminolojisi,",
+      "uluslararasi",
+      "uygulama",
+      "uzmanligi:",
+      "uzmanlik",
       "ve",
       "yapay",
       "zeka",
@@ -3024,7 +3211,8 @@
         "files": [
           {
             "filename": "arastirma_islam_felsefesi_kelam_epistemolojisi_ve_mantik_modelleri.md",
-            "path": "ilahiyat_ve_din/ilahiyat/04_Arastirma_ve_Bitirme/arastirma_islam_felsefesi_kelam_epistemolojisi_ve_mantik_modelleri.md"
+            "path": "ilahiyat_ve_din/ilahiyat/04_Arastirma_ve_Bitirme/arastirma_islam_felsefesi_kelam_epistemolojisi_ve_mantik_modelleri.md",
+            "title": "İslam Felsefesi, Kelam Epistemolojisi ve Biçimsel Modal Mantık Modelleri"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -3330,7 +3518,8 @@
         "files": [
           {
             "filename": "arastirma_algoritmik_kamusal_alan_bilgi_kaskadlari_ve_dezenformasyon.md",
-            "path": "iletisim/yeni_medya_ve_iletisim/04_Arastirma_ve_Bitirme/arastirma_algoritmik_kamusal_alan_bilgi_kaskadlari_ve_dezenformasyon.md"
+            "path": "iletisim/yeni_medya_ve_iletisim/04_Arastirma_ve_Bitirme/arastirma_algoritmik_kamusal_alan_bilgi_kaskadlari_ve_dezenformasyon.md",
+            "title": "Algoritmik Kamusal Alan, Bilgi Kaskadları ve Dezenformasyon Dinamikleri"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -3430,7 +3619,8 @@
         "files": [
           {
             "filename": "arastirma_cok_bolgeli_bulut_mimarisi_ve_kaos_muhendisligi.md",
-            "path": "kariyer_ve_sertifikasyonlar/aws_certified_architect/04_Arastirma_ve_Bitirme/arastirma_cok_bolgeli_bulut_mimarisi_ve_kaos_muhendisligi.md"
+            "path": "kariyer_ve_sertifikasyonlar/aws_certified_architect/04_Arastirma_ve_Bitirme/arastirma_cok_bolgeli_bulut_mimarisi_ve_kaos_muhendisligi.md",
+            "title": "Çok Bölgeli Bulut Mimarisi, Dağıtık Konsensüs ve Kaos Mühendisliği"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -3534,7 +3724,8 @@
         "files": [
           {
             "filename": "arastirma_kantitatif_portfoy_optimizasyonu_ve_faktor_modelleri.md",
-            "path": "kariyer_ve_sertifikasyonlar/cfa_chartered_financial_analyst/04_Arastirma_ve_Bitirme/arastirma_kantitatif_portfoy_optimizasyonu_ve_faktor_modelleri.md"
+            "path": "kariyer_ve_sertifikasyonlar/cfa_chartered_financial_analyst/04_Arastirma_ve_Bitirme/arastirma_kantitatif_portfoy_optimizasyonu_ve_faktor_modelleri.md",
+            "title": "Kantitatif Portföy Optimizasyonu, Faktör Modelleri ve Risk Ayrıştırması"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -4800,28 +4991,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "meta_muhendislik/bilgisayar_muhendisligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Bilgisayar Mühendisliği Terminolojisi ve Akademik Hazırlık Modülü"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "meta_muhendislik/bilgisayar_muhendisligi/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "meta_muhendislik/bilgisayar_muhendisligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Bilgisayar Mühendisliğinin Temel Aksiyomları ve İlk İlkeler Girişi"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "meta_muhendislik/bilgisayar_muhendisligi/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "meta_muhendislik/bilgisayar_muhendisligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Bilgisayar Mühendisliği Çekirdek Kuram ve Sistem Uygulaması"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "meta_muhendislik/bilgisayar_muhendisligi/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "meta_muhendislik/bilgisayar_muhendisligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Uzmanlaşma Alanları ve Sistem Proje Tasarımı"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "meta_muhendislik/bilgisayar_muhendisligi/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -4831,7 +5046,8 @@
         "files": [
           {
             "filename": "arastirma_dagitik_sistemler_ve_konsensus_protokolleri.md",
-            "path": "meta_muhendislik/bilgisayar_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_dagitik_sistemler_ve_konsensus_protokolleri.md"
+            "path": "meta_muhendislik/bilgisayar_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_dagitik_sistemler_ve_konsensus_protokolleri.md",
+            "title": "Dağıtık Sistemler, Konsensüs Protokolleri (Paxos, Raft, BFT) ve CAP Teoremi Mimarisi"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -4840,14 +5056,26 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "meta_muhendislik/bilgisayar_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Literatür, Sistem Araştırmaları ve Metodoloji"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "meta_muhendislik/bilgisayar_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "meta_muhendislik/bilgisayar_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Endüstriyel Standartlar, Sertifikasyonlar ve Üretim Mühendisliği"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "meta_muhendislik/bilgisayar_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
@@ -4855,24 +5083,68 @@
     "tokens": [
       "(bft),",
       "(paxos,",
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
+      "akademik",
+      "aksiyomlar",
+      "aksiyomlari",
+      "alanlari",
       "arastirma",
+      "arastirmalari",
       "bft)",
       "bilgisayar",
       "byzantine",
       "cap",
+      "cekirdek",
       "dagitik",
+      "ders",
+      "endustriyel",
       "fault",
+      "giris",
+      "girisi",
+      "hazirlik",
+      "ileri",
+      "ilk",
+      "ilkeler",
       "konsensus",
+      "kuram",
+      "lisansustu",
+      "literatur",
+      "literatur,",
       "meta_muhendislik",
+      "metodoloji",
+      "metodolojisi",
       "mimarisi",
+      "modulu",
       "muhendisligi",
+      "muhendisliginin",
       "paxos,",
+      "proje",
       "protokolleri",
       "raft,",
+      "rehberi",
+      "sertifikasyon",
+      "sertifikasyonlar",
+      "sistem",
       "sistemler",
       "sistemler,",
+      "standartlar",
+      "standartlar,",
+      "tasarimi",
+      "temel",
       "teoremi",
+      "terminoloji",
+      "terminolojisi",
       "tolerance",
+      "uretim",
+      "uygulama",
+      "uygulamasi",
+      "uzmanlasma",
+      "uzmanlik",
       "ve",
       "🛠️ muhendislik & ileri teknoloji bilimleri"
     ]
@@ -5068,7 +5340,8 @@
         "files": [
           {
             "filename": "arastirma_organ_on_a_chip_ve_biyo_hibrit_implantlar.md",
-            "path": "meta_muhendislik/biyomedikal_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_organ_on_a_chip_ve_biyo_hibrit_implantlar.md"
+            "path": "meta_muhendislik/biyomedikal_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_organ_on_a_chip_ve_biyo_hibrit_implantlar.md",
+            "title": "Organ-on-a-Chip Teknolojileri, Mikroakışkan Doku Mühendisliği ve Biyo-Uyumlu Nöral İmplantlar"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -6411,7 +6684,8 @@
         "files": [
           {
             "filename": "arastirma_hipersonik_itki_ve_orbital_mekanik.md",
-            "path": "meta_muhendislik/havacilik_ve_uzay_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_hipersonik_itki_ve_orbital_mekanik.md"
+            "path": "meta_muhendislik/havacilik_ve_uzay_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_hipersonik_itki_ve_orbital_mekanik.md",
+            "title": "Hipersonik İtki Sistemleri, Scramjet Termodinamiği ve Yörünge Mekaniği"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -7129,7 +7403,8 @@
         "files": [
           {
             "filename": "arastirma_otonom_suru_robotigi_ve_slam_navigasyonu.md",
-            "path": "meta_muhendislik/kontrol_ve_otomasyon_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_otonom_suru_robotigi_ve_slam_navigasyonu.md"
+            "path": "meta_muhendislik/kontrol_ve_otomasyon_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_otonom_suru_robotigi_ve_slam_navigasyonu.md",
+            "title": "Otonom Sürü Robotiği, Dağıtık Konsensüs ve Gerçek Zamanlı SLAM Navigasyonu"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -7435,7 +7710,8 @@
         "files": [
           {
             "filename": "arastirma_insansi_robotik_ve_dinamik_denge_kontrolu.md",
-            "path": "meta_muhendislik/mekatronik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_insansi_robotik_ve_dinamik_denge_kontrolu.md"
+            "path": "meta_muhendislik/mekatronik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_insansi_robotik_ve_dinamik_denge_kontrolu.md",
+            "title": "İnsansı Robotik, Bütünsel Vücut Kontrolü (WBC) ve Sıfır Moment Noktası (ZMP) Dinamiği"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -7820,7 +8096,8 @@
         "files": [
           {
             "filename": "arastirma_manyetik_sinirlamali_fuzyon_ve_tokamak_termodinamigi.md",
-            "path": "meta_muhendislik/nukleer_enerji_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_manyetik_sinirlamali_fuzyon_ve_tokamak_termodinamigi.md"
+            "path": "meta_muhendislik/nukleer_enerji_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_manyetik_sinirlamali_fuzyon_ve_tokamak_termodinamigi.md",
+            "title": "Manyetik Sınırlamalı Nükleer Füzyon, Tokamak & Stellarator Plazma Dinamiği ve Lawson Kriteri"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -8165,28 +8442,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "meta_muhendislik/siber_guvenlik_muhendisligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Siber Güvenlik Mühendisliği Terminolojisi ve Akademik Hazırlık"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "meta_muhendislik/siber_guvenlik_muhendisligi/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "meta_muhendislik/siber_guvenlik_muhendisligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Siber Güvenliğin Temel Aksiyomları, Sayılar Kuramı ve Kriptografi İlkeleri"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "meta_muhendislik/siber_guvenlik_muhendisligi/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "meta_muhendislik/siber_guvenlik_muhendisligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Ağ Güvenliği, Sistem Savunması ve Uygulamalı Kriptografi"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "meta_muhendislik/siber_guvenlik_muhendisligi/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "meta_muhendislik/siber_guvenlik_muhendisligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Siber Güvenlik Uzmanlığı, Sıfır Güven ve Savunma Mimarisi Tasarımı"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "meta_muhendislik/siber_guvenlik_muhendisligi/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -8196,7 +8497,8 @@
         "files": [
           {
             "filename": "arastirma_post_kuantum_kriptografi_ve_sifir_guven.md",
-            "path": "meta_muhendislik/siber_guvenlik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_post_kuantum_kriptografi_ve_sifir_guven.md"
+            "path": "meta_muhendislik/siber_guvenlik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_post_kuantum_kriptografi_ve_sifir_guven.md",
+            "title": "Post-Kuantum Kriptografi (PQC), Sıfır Güven Mimarisi (Zero Trust) ve Çekirdek Güvenliği (eBPF)"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -8205,14 +8507,26 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "meta_muhendislik/siber_guvenlik_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Siber Güvenlik Literatürü ve Bilimsel Araştırma Metodolojisi"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "meta_muhendislik/siber_guvenlik_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "meta_muhendislik/siber_guvenlik_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Siber Güvenlikte Endüstriyel Standartlar ve Küresel Sertifikasyon Rehberi"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "meta_muhendislik/siber_guvenlik_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
@@ -8221,26 +8535,69 @@
       "(ebpf)",
       "(pqc),",
       "(zero",
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
+      "ag",
+      "akademik",
+      "aksiyomlar",
+      "aksiyomlari,",
       "arastirma",
+      "bilimsel",
       "cekirdek",
+      "ders",
       "ebpf",
+      "endustriyel",
+      "giris",
       "guven",
       "guvenligi",
+      "guvenligi,",
+      "guvenligin",
       "guvenlik",
+      "guvenlikte",
+      "hazirlik",
+      "ileri",
+      "ilkeleri",
       "kafes",
       "korumasi",
       "kriptografi",
       "kriptosu,",
       "kuantum",
+      "kuram",
+      "kurami",
+      "kuresel",
+      "lisansustu",
+      "literatur",
+      "literaturu",
       "meta_muhendislik",
+      "metodolojisi",
       "mimarisi",
       "ml-kem/kyber",
       "muhendisligi",
       "post",
       "post-kuantum",
+      "proje",
+      "rehberi",
+      "savunma",
+      "savunmasi",
+      "sayilar",
+      "sertifikasyon",
       "siber",
       "sifir",
+      "sistem",
+      "standartlar",
+      "tasarimi",
+      "temel",
+      "terminoloji",
+      "terminolojisi",
       "trust)",
+      "uygulama",
+      "uygulamali",
+      "uzmanligi,",
+      "uzmanlik",
       "ve",
       "🛠️ muhendislik & ileri teknoloji bilimleri"
     ]
@@ -8682,28 +9039,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Yapay Zeka ve Veri Mühendisliği Terminolojisi ve Akademik Hazırlık"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Yapay Zeka ve Veri Mühendisliğinin Matematiksel Aksiyomları ve İlk İlkeleri"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Çekirdek Makine Öğrenmesi, Derin Öğrenme ve Veri Mühendisliği"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Uzmanlık Alanları, MLOps ve Uçtan Uca Proje Tasarımı"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -8713,7 +9094,8 @@
         "files": [
           {
             "filename": "arastirma_modern_llm_mimarileri_ve_akil_yurutme.md",
-            "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_modern_llm_mimarileri_ve_akil_yurutme.md"
+            "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_modern_llm_mimarileri_ve_akil_yurutme.md",
+            "title": "Modern Büyük Dil Modelleri (LLM), Akıl Yürütme Mimarileri ve Otonom Ajan Sistemleri"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -8722,38 +9104,94 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Yapay Zeka Literatürü ve Bilimsel Araştırma Metodolojisi"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Yapay Zeka ve Veri Mühendisliğinde Endüstriyel Standartlar ve Sertifikasyon Rehberi"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "meta_muhendislik/yapay_zeka_ve_veri_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
     ],
     "tokens": [
       "(llm),",
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
       "ajan",
+      "akademik",
       "akil",
+      "aksiyomlar",
+      "aksiyomlari",
+      "alanlari,",
       "arastirma",
+      "bilimsel",
       "buyuk",
+      "cekirdek",
       "compute",
+      "derin",
+      "ders",
       "dil",
+      "endustriyel",
       "flashattention-3,",
+      "giris",
+      "hazirlik",
+      "ileri",
+      "ilk",
+      "ilkeleri",
+      "kuram",
+      "lisansustu",
+      "literatur",
+      "literaturu",
       "llm",
+      "makine",
+      "matematiksel",
       "meta_muhendislik",
+      "metodolojisi",
       "mimarileri",
       "mixture-of-experts,",
+      "mlops",
       "modelleri",
       "modern",
       "muhendisligi",
+      "muhendisliginde",
+      "muhendisliginin",
+      "ogrenme",
+      "ogrenmesi,",
       "otonom",
+      "proje",
+      "rehberi",
       "rope,",
+      "sertifikasyon",
       "sistemleri",
+      "standartlar",
+      "tasarimi",
+      "temel",
+      "terminoloji",
+      "terminolojisi",
       "test-time",
+      "uca",
+      "uctan",
+      "uygulama",
+      "uzmanlik",
       "ve",
       "veri",
       "yapay",
@@ -8785,28 +9223,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "meta_muhendislik/yazilim_muhendisligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Yazılım Mühendisliği Terminolojisi ve Akademik Hazırlık Modülü"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "meta_muhendislik/yazilim_muhendisligi/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "meta_muhendislik/yazilim_muhendisligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Yazılım Mühendisliğinin Temel Aksiyomları ve İlk İlkeler Girişi"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "meta_muhendislik/yazilim_muhendisligi/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "meta_muhendislik/yazilim_muhendisligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Yazılım Mühendisliği Çekirdek Kuram ve Mimari Uygulama"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "meta_muhendislik/yazilim_muhendisligi/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "meta_muhendislik/yazilim_muhendisligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Uzmanlaşma Alanları ve Mimari Proje Tasarımı"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "meta_muhendislik/yazilim_muhendisligi/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -8816,7 +9278,8 @@
         "files": [
           {
             "filename": "arastirma_formal_dogrulama_ve_guvenilir_sistem_mimarisi.md",
-            "path": "meta_muhendislik/yazilim_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_formal_dogrulama_ve_guvenilir_sistem_mimarisi.md"
+            "path": "meta_muhendislik/yazilim_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_formal_dogrulama_ve_guvenilir_sistem_mimarisi.md",
+            "title": "Formal Doğrulama (Formal Verification), TLA+, Model Checking ve Görev-Kritik Dağıtık Yazılım Güvenilirliği"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -8825,40 +9288,96 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "meta_muhendislik/yazilim_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Literatür, Ampirik Araştırma ve Biçimsel Metodoloji"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "meta_muhendislik/yazilim_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "meta_muhendislik/yazilim_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Endüstriyel Standartlar, Kalite Güvencesi ve Sertifikasyon Rehberi"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "meta_muhendislik/yazilim_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
     ],
     "tokens": [
       "(formal",
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
+      "akademik",
+      "aksiyomlar",
+      "aksiyomlari",
+      "alanlari",
+      "ampirik",
       "arastirma",
+      "bicimsel",
+      "cekirdek",
       "checking",
       "checking,",
       "dagitik",
+      "ders",
       "dogrulama",
+      "endustriyel",
       "formal",
+      "giris",
+      "girisi",
       "gorev-kritik",
+      "guvencesi",
       "guvenilir",
       "guvenilirligi",
+      "hazirlik",
       "hoare",
+      "ileri",
+      "ilk",
+      "ilkeler",
+      "kalite",
+      "kuram",
+      "lisansustu",
+      "literatur",
+      "literatur,",
       "ltl/ctl",
       "mantigi,",
       "meta_muhendislik",
+      "metodoloji",
+      "metodolojisi",
       "mikrocekirdek",
+      "mimari",
       "mimarisi",
       "model",
+      "modulu",
       "muhendisligi",
+      "muhendisliginin",
+      "proje",
+      "rehberi",
       "sel4",
+      "sertifikasyon",
       "sistem",
+      "standartlar",
+      "standartlar,",
+      "tasarimi",
+      "temel",
+      "terminoloji",
+      "terminolojisi",
       "tla+,",
+      "uygulama",
+      "uzmanlasma",
+      "uzmanlik",
       "ve",
       "verification),",
       "yazilim",
@@ -9129,7 +9648,8 @@
         "files": [
           {
             "filename": "arastirma_aralikli_tekrar_algoritmalari_fsrs_ve_bellek_dinamigi.md",
-            "path": "meta_yetkinlikler_ve_gelisim/hizli_ogrenme_teknikleri/04_Arastirma_ve_Bitirme/arastirma_aralikli_tekrar_algoritmalari_fsrs_ve_bellek_dinamigi.md"
+            "path": "meta_yetkinlikler_ve_gelisim/hizli_ogrenme_teknikleri/04_Arastirma_ve_Bitirme/arastirma_aralikli_tekrar_algoritmalari_fsrs_ve_bellek_dinamigi.md",
+            "title": "Aralıklı Tekrar Algoritmaları, FSRS ve İnsan Belleği Dinamiği"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -9445,7 +9965,8 @@
         "files": [
           {
             "filename": "arastirma_stoik_bilissel_mimari_ve_stres_altinda_karar_alma.md",
-            "path": "meta_yetkinlikler_ve_gelisim/stoisizm_ve_mental_dayaniklilik/04_Arastirma_ve_Bitirme/arastirma_stoik_bilissel_mimari_ve_stres_altinda_karar_alma.md"
+            "path": "meta_yetkinlikler_ve_gelisim/stoisizm_ve_mental_dayaniklilik/04_Arastirma_ve_Bitirme/arastirma_stoik_bilissel_mimari_ve_stres_altinda_karar_alma.md",
+            "title": "Stoik Bilişsel Mimari, Otonom Düzenleme ve Stres Altında Karar Alma"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -10183,7 +10704,8 @@
         "files": [
           {
             "filename": "arastirma_hesaplamali_tasarim_ve_biyomimetik_mimari.md",
-            "path": "mimarlik_ve_tasarim/mimarlik/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_tasarim_ve_biyomimetik_mimari.md"
+            "path": "mimarlik_ve_tasarim/mimarlik/04_Arastirma_ve_Bitirme/arastirma_hesaplamali_tasarim_ve_biyomimetik_mimari.md",
+            "title": "Hesaplamalı Tasarım (Computational Design), Topolojik Optimizasyon ve Biyomimetik Mimarlık"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -10834,7 +11356,8 @@
         "files": [
           {
             "filename": "arastirma_uyarlanabilir_ogrenme_sistemleri_ve_bilgi_izleme_modelleri.md",
-            "path": "ogretmenlik/bilgisayar_ve_ogretim_teknolojileri_egitimi/04_Arastirma_ve_Bitirme/arastirma_uyarlanabilir_ogrenme_sistemleri_ve_bilgi_izleme_modelleri.md"
+            "path": "ogretmenlik/bilgisayar_ve_ogretim_teknolojileri_egitimi/04_Arastirma_ve_Bitirme/arastirma_uyarlanabilir_ogrenme_sistemleri_ve_bilgi_izleme_modelleri.md",
+            "title": "Uyarlanabilir Öğrenme Sistemleri, Bilgi İzleme ve Bilişsel Tanı Modelleri"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -11424,7 +11947,8 @@
         "files": [
           {
             "filename": "arastirma_norocesitlilik_yardimci_teknolojiler_ve_evrensel_ogrenme_tasarimi.md",
-            "path": "ogretmenlik/ozel_egitim_ogretmenligi/04_Arastirma_ve_Bitirme/arastirma_norocesitlilik_yardimci_teknolojiler_ve_evrensel_ogrenme_tasarimi.md"
+            "path": "ogretmenlik/ozel_egitim_ogretmenligi/04_Arastirma_ve_Bitirme/arastirma_norocesitlilik_yardimci_teknolojiler_ve_evrensel_ogrenme_tasarimi.md",
+            "title": "Nöroçeşitlilik, Yardımcı Teknolojiler ve Evrensel Öğrenme Tasarımı (UDL)"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -12698,7 +13222,8 @@
         "files": [
           {
             "filename": "arastirma_yuksek_verimli_sistem_programlama_ve_bellek_guvenligi.md",
-            "path": "on_lisans_programlari/bilgisayar_programciligi/04_Arastirma_ve_Bitirme/arastirma_yuksek_verimli_sistem_programlama_ve_bellek_guvenligi.md"
+            "path": "on_lisans_programlari/bilgisayar_programciligi/04_Arastirma_ve_Bitirme/arastirma_yuksek_verimli_sistem_programlama_ve_bellek_guvenligi.md",
+            "title": "Yüksek Verimli Sistem Programlama, Bellek Güvenliği ve Donanım Uyumlu Mimariler"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -14623,7 +15148,8 @@
         "files": [
           {
             "filename": "arastirma_endustriyel_plc_gercek_zamanli_kontrol_ve_kestirimci_bakim.md",
-            "path": "on_lisans_programlari/mekatronik_onlisans/04_Arastirma_ve_Bitirme/arastirma_endustriyel_plc_gercek_zamanli_kontrol_ve_kestirimci_bakim.md"
+            "path": "on_lisans_programlari/mekatronik_onlisans/04_Arastirma_ve_Bitirme/arastirma_endustriyel_plc_gercek_zamanli_kontrol_ve_kestirimci_bakim.md",
+            "title": "Endüstriyel PLC Gerçek Zamanlı Kontrol, Deterministik Ağlar ve Kestirimci Bakım"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -17369,7 +17895,8 @@
         "files": [
           {
             "filename": "arastirma_bci_sinyal_isleme_ve_noroteknoloji.md",
-            "path": "ozel_arastirma_alanlari/bci/04_Arastirma_ve_Bitirme/arastirma_bci_sinyal_isleme_ve_noroteknoloji.md"
+            "path": "ozel_arastirma_alanlari/bci/04_Arastirma_ve_Bitirme/arastirma_bci_sinyal_isleme_ve_noroteknoloji.md",
+            "title": "Beyin-Bilgisayar Arayüzleri (BCI): Nöral Kod Çözümleme, Elektrofizyoloji ve Nöromorfik Sinyal İşleme"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -17469,7 +17996,8 @@
         "files": [
           {
             "filename": "arastirma_hucresel_yaslanma_ve_longevity_biyolojisi.md",
-            "path": "ozel_arastirma_alanlari/bio_hacking_ve_longevity/04_Arastirma_ve_Bitirme/arastirma_hucresel_yaslanma_ve_longevity_biyolojisi.md"
+            "path": "ozel_arastirma_alanlari/bio_hacking_ve_longevity/04_Arastirma_ve_Bitirme/arastirma_hucresel_yaslanma_ve_longevity_biyolojisi.md",
+            "title": "Hücresel Yaşlanma Biyolojisi, Epigenetik Saatler ve Longevity (Uzun Ömür) Tıbbı"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -17569,7 +18097,8 @@
         "files": [
           {
             "filename": "arastirma_sentetik_genomik_ve_metabolik_muhendislik.md",
-            "path": "ozel_arastirma_alanlari/biyoinformatik/04_Arastirma_ve_Bitirme/arastirma_sentetik_genomik_ve_metabolik_muhendislik.md"
+            "path": "ozel_arastirma_alanlari/biyoinformatik/04_Arastirma_ve_Bitirme/arastirma_sentetik_genomik_ve_metabolik_muhendislik.md",
+            "title": "Sentetik Genomik, Minimal Hücre Tasarımı ve Genetik Devre Mühendisliği"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -17738,7 +18267,8 @@
         "files": [
           {
             "filename": "arastirma_sifir_bilgi_ispatlari_zk_snark_ve_rolluplar.md",
-            "path": "ozel_arastirma_alanlari/blokzincir_ve_web3/04_Arastirma_ve_Bitirme/arastirma_sifir_bilgi_ispatlari_zk_snark_ve_rolluplar.md"
+            "path": "ozel_arastirma_alanlari/blokzincir_ve_web3/04_Arastirma_ve_Bitirme/arastirma_sifir_bilgi_ispatlari_zk_snark_ve_rolluplar.md",
+            "title": "Sıfır Bilgi İspatları (zk-SNARKs & zk-STARKs), PLONK Mimarisi ve zk-Rollup Ölçeklemesi"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -17840,7 +18370,8 @@
         "files": [
           {
             "filename": "arastirma_dogrudan_hava_yakalama_ve_temiz_enerji.md",
-            "path": "ozel_arastirma_alanlari/climate_tech_ve_karbon_yakalama/04_Arastirma_ve_Bitirme/arastirma_dogrudan_hava_yakalama_ve_temiz_enerji.md"
+            "path": "ozel_arastirma_alanlari/climate_tech_ve_karbon_yakalama/04_Arastirma_ve_Bitirme/arastirma_dogrudan_hava_yakalama_ve_temiz_enerji.md",
+            "title": "Doğrudan Hava Yakalama (DAC), Jeolojik Mineralizasyon ve Yeşil Hidrojen Termodinamiği"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -18081,7 +18612,8 @@
         "files": [
           {
             "filename": "arastirma_algoritmik_piyasa_yapiciligi_ve_yuksek_frekansli_hft.md",
-            "path": "ozel_arastirma_alanlari/fintek_ai/04_Arastirma_ve_Bitirme/arastirma_algoritmik_piyasa_yapiciligi_ve_yuksek_frekansli_hft.md"
+            "path": "ozel_arastirma_alanlari/fintek_ai/04_Arastirma_ve_Bitirme/arastirma_algoritmik_piyasa_yapiciligi_ve_yuksek_frekansli_hft.md",
+            "title": "Algoritmik Piyasa Yapıcılığı (Market Making), Limit Emir Defteri Dinamiği ve Yüksek Frekanslı İşlemler (HFT)"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -18433,28 +18965,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Kuantum Mühendisliği Terminolojisi, Dirac Notasyonu ve Akademik Hazırlık"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Kuantum Mekaniğinin Postulatları, Bloch Küresi ve Üniter Evrim"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Çekirdek Kuram ve Uygulama: Kuantum Kapıları, Bell Durumları ve Temel Algoritmalar"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Uzmanlık ve Proje Tasarımı: Yüzey Kodları (QEC), Varyasyonel Algoritmalar ve Kriyojenik Kontrol"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -18464,7 +19020,8 @@
         "files": [
           {
             "filename": "arastirma_kuantum_hesaplama_ve_kubit_mimarileri.md",
-            "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_kuantum_hesaplama_ve_kubit_mimarileri.md"
+            "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_kuantum_hesaplama_ve_kubit_mimarileri.md",
+            "title": "Kuantum Hesaplama, Süperiletken Kübit Mimarileri ve Kuantum Hata Düzeltme (QEC)"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -18473,37 +19030,101 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Literatür, Seminal Makaleler ve Kuantum Araştırma Metodolojisi"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Endüstriyel Standartlar, Post-Kuantum Kriptografi ve Kuantum Sertifikasyon Rehberi"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "ozel_arastirma_alanlari/kuantum_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
     ],
     "tokens": [
       "(qec)",
+      "(qec),",
       "(surface",
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
+      "akademik",
+      "aksiyomlar",
+      "algoritmalar",
       "arastirma",
+      "bell",
+      "bloch",
+      "cekirdek",
       "code),",
+      "ders",
+      "dirac",
+      "durumlari",
       "duzeltme",
+      "endustriyel",
+      "evrim",
+      "giris",
       "hamiltonyeni,",
       "hata",
+      "hazirlik",
       "hesaplama",
       "hesaplama,",
+      "ileri",
+      "kapilari,",
       "kodlari",
+      "kontrol",
+      "kriptografi",
+      "kriyojenik",
       "kuantum",
       "kubit",
+      "kuram",
+      "kuresi",
+      "lisansustu",
+      "literatur",
+      "literatur,",
+      "makaleler",
+      "mekaniginin",
+      "metodolojisi",
       "mimarileri",
       "muhendisligi",
+      "notasyonu",
       "ozel_arastirma_alanlari",
+      "post-kuantum",
+      "postulatlari,",
+      "proje",
       "qec",
+      "rehberi",
+      "seminal",
+      "sertifikasyon",
+      "standartlar",
+      "standartlar,",
       "superiletken",
+      "tasarimi",
+      "tasarimi:",
+      "temel",
+      "terminoloji",
+      "terminolojisi,",
       "transmon",
+      "uniter",
+      "uygulama",
+      "uygulama:",
+      "uzmanlik",
+      "varyasyonel",
       "ve",
       "yuzey",
       "🔬 ozel arastirma, fuzyon & sinir disiplinler"
@@ -19801,7 +20422,8 @@
         "files": [
           {
             "filename": "arastirma_asteroit_madenciligi_ve_in_situ_kaynak_kullanimi.md",
-            "path": "ozel_arastirma_alanlari/uzay_madenciligi_ve_lojistigi/04_Arastirma_ve_Bitirme/arastirma_asteroit_madenciligi_ve_in_situ_kaynak_kullanimi.md"
+            "path": "ozel_arastirma_alanlari/uzay_madenciligi_ve_lojistigi/04_Arastirma_ve_Bitirme/arastirma_asteroit_madenciligi_ve_in_situ_kaynak_kullanimi.md",
+            "title": "Asteroit Madenciliği, Yerinde Kaynak Kullanımı (ISRU) ve Yörüngesel Yakıt Depoları"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -21863,28 +22485,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "saglik/tip/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Tıbbi Terminoloji, Anatomik Latince ve Akademik Hazırlık"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "saglik/tip/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "saglik/tip/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Tıbbın Temel Aksiyomları: Fizyoloji, Biyokimya ve Homeostaz"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "saglik/tip/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "saglik/tip/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Klinik Çekirdek: Patoloji, Farmakoloji ve İç Hastalıkları Entegrasyonu"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "saglik/tip/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "saglik/tip/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Tıbbi Uzmanlık: Hassas Onkoloji, Klinik Yapay Zekâ ve Proje Tasarımı"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "saglik/tip/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -21894,7 +22540,8 @@
         "files": [
           {
             "filename": "arastirma_hassas_tip_ve_mrna_gen_tedavileri.md",
-            "path": "saglik/tip/04_Arastirma_ve_Bitirme/arastirma_hassas_tip_ve_mrna_gen_tedavileri.md"
+            "path": "saglik/tip/04_Arastirma_ve_Bitirme/arastirma_hassas_tip_ve_mrna_gen_tedavileri.md",
+            "title": "Hassas Tıp (Precision Medicine), CRISPR-Cas9 Gen Düzenleme ve mRNA Terapötikleri"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -21903,39 +22550,104 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "saglik/tip/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Tıp Literatürü, Biyoistatistik ve Klinik Araştırma Metodolojisi"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "saglik/tip/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "saglik/tip/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Tıpta Lisanslama, Uluslararası Sınavlar ve Endüstriyel Standartlar"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "saglik/tip/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
     ],
     "tokens": [
       "(precision",
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
+      "akademik",
+      "aksiyomlar",
+      "aksiyomlari:",
+      "anatomik",
       "arastirma",
+      "biyoistatistik",
+      "biyokimya",
+      "cekirdek",
+      "cekirdek:",
       "crispr-cas9",
+      "ders",
       "dsb",
       "duzenleme",
+      "endustriyel",
+      "entegrasyonu",
+      "farmakoloji",
+      "fizyoloji,",
       "gen",
+      "giris",
       "hassas",
+      "hastaliklari",
+      "hazirlik",
       "hedefe",
+      "homeostaz",
+      "ic",
+      "ileri",
+      "klinik",
+      "kuram",
+      "latince",
+      "lisanslama,",
+      "lisansustu",
+      "literatur",
+      "literaturu,",
       "lnp",
       "medicine),",
       "mekanizmasi,",
+      "metodolojisi",
       "mrna",
+      "onkoloji,",
+      "patoloji,",
+      "proje",
+      "rehberi",
       "saglik",
+      "sertifikasyon",
+      "sinavlar",
+      "standartlar",
+      "tasarimi",
       "tasinimi,",
       "tedavi",
       "tedavileri",
+      "temel",
       "terapotikleri",
+      "terminoloji",
+      "terminoloji,",
+      "tibbi",
+      "tibbin",
       "tip",
+      "tipta",
+      "uluslararasi",
+      "uygulama",
+      "uzmanlik",
+      "uzmanlik:",
       "ve",
+      "yapay",
       "yonelik",
+      "zeka",
       "🩺 saglik bilimleri, klinik tip & yasam"
     ]
   },
@@ -22777,28 +23489,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "sosyal_ve_beseri_bilimler/felsefe/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Felsefi Terminoloji, Kavramsal Analiz ve Akademik Hazırlık"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "sosyal_ve_beseri_bilimler/felsefe/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "sosyal_ve_beseri_bilimler/felsefe/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Mantığın Temel Aksiyomları, Çıkarım Kuralları ve Felsefeye Giriş"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "sosyal_ve_beseri_bilimler/felsefe/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "sosyal_ve_beseri_bilimler/felsefe/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Çekirdek Felsefe Kuramları: Epistemoloji, Etik, Zihin ve Bilim Felsefesi"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "sosyal_ve_beseri_bilimler/felsefe/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "sosyal_ve_beseri_bilimler/felsefe/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Felsefe Uzmanlıkları: Yapay Zekâ Etiği, Biçimsel Epistemoloji ve Proje Tasarımı"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "sosyal_ve_beseri_bilimler/felsefe/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -22808,7 +23544,8 @@
         "files": [
           {
             "filename": "arastirma_bilinc_felsefesi_ve_agi_ontolojisi.md",
-            "path": "sosyal_ve_beseri_bilimler/felsefe/04_Arastirma_ve_Bitirme/arastirma_bilinc_felsefesi_ve_agi_ontolojisi.md"
+            "path": "sosyal_ve_beseri_bilimler/felsefe/04_Arastirma_ve_Bitirme/arastirma_bilinc_felsefesi_ve_agi_ontolojisi.md",
+            "title": "Bilinç Felsefesi, Entegre Bilgi Teorisi (IIT) ve Yapay Genel Zeka (AGI) Ontolojisi"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -22817,14 +23554,26 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "sosyal_ve_beseri_bilimler/felsefe/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Felsefe Literatürü, Kavramsal Metodoloji ve Akademik Kariyer"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "sosyal_ve_beseri_bilimler/felsefe/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "sosyal_ve_beseri_bilimler/felsefe/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Felsefe İçin Küresel Etik Standartlar, Yönetişim ve Sertifikasyon Rehberi"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "sosyal_ve_beseri_bilimler/felsefe/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
@@ -22833,28 +23582,81 @@
       "($\\phi$),",
       "(agi)",
       "(iit)",
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
       "agi",
+      "akademik",
+      "aksiyomlar",
+      "aksiyomlari,",
+      "analiz",
       "arastirma",
+      "bicimsel",
       "bilgi",
+      "bilim",
       "bilinc",
+      "cekirdek",
+      "cikarim",
+      "ders",
+      "endustriyel",
       "entegre",
+      "epistemoloji",
+      "epistemoloji,",
+      "etigi,",
+      "etik",
+      "etik,",
       "felsefe",
       "felsefesi",
       "felsefesi,",
+      "felsefeye",
+      "felsefi",
       "genel",
+      "giris",
+      "hazirlik",
+      "icin",
       "ikili",
+      "ileri",
+      "kariyer",
+      "kavramsal",
+      "kurallari",
+      "kuram",
       "kurami",
       "kurami,",
+      "kuramlari:",
+      "kuresel",
+      "lisansustu",
+      "literatur",
+      "literaturu,",
+      "mantigin",
+      "metodoloji",
+      "metodolojisi",
       "ontolojisi",
+      "proje",
+      "rehberi",
       "semantik",
       "sentaks",
+      "sertifikasyon",
       "sosyal_ve_beseri_bilimler",
+      "standartlar",
+      "standartlar,",
+      "tasarimi",
+      "temel",
       "teorisi",
+      "terminoloji",
+      "terminoloji,",
+      "uygulama",
+      "uzmanlik",
+      "uzmanliklari:",
       "varlik",
       "ve",
       "vs",
       "yapay",
+      "yonetisim",
       "zeka",
+      "zihin",
       "⚖️ sosyal, beseri, idari & davranissal bilimler"
     ]
   },
@@ -23151,28 +23953,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "sosyal_ve_beseri_bilimler/iktisat/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "İktisadi Terminoloji, Matematiksel Notasyon ve Akademik Hazırlık"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "sosyal_ve_beseri_bilimler/iktisat/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "sosyal_ve_beseri_bilimler/iktisat/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "İktisadın Temel Aksiyomları: Rasyonel Seçim, Fayda Maksimizasyonu ve Piyasa Dengesi"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "sosyal_ve_beseri_bilimler/iktisat/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "sosyal_ve_beseri_bilimler/iktisat/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Çekirdek İktisat Kuramı: Mikro, Makro, Ekonometri ve Oyun Kuramı"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "sosyal_ve_beseri_bilimler/iktisat/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "sosyal_ve_beseri_bilimler/iktisat/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri İktisat Uzmanlıkları: Davranışsal İktisat, Para Politikası ve Mekanizma Tasarımı"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "sosyal_ve_beseri_bilimler/iktisat/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -23182,7 +24008,8 @@
         "files": [
           {
             "filename": "arastirma_makroekonomik_kaldirac_ve_merkez_bankaciligi.md",
-            "path": "sosyal_ve_beseri_bilimler/iktisat/04_Arastirma_ve_Bitirme/arastirma_makroekonomik_kaldirac_ve_merkez_bankaciligi.md"
+            "path": "sosyal_ve_beseri_bilimler/iktisat/04_Arastirma_ve_Bitirme/arastirma_makroekonomik_kaldirac_ve_merkez_bankaciligi.md",
+            "title": "Makroekonomik Kaldıraç, Likidite Tuzakları ve Dijital Merkez Bankası Paraları (CBDC)"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -23191,40 +24018,112 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "sosyal_ve_beseri_bilimler/iktisat/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü İktisat Literatürü, Nedensel Çıkarım ve Araştırma Metodolojisi"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "sosyal_ve_beseri_bilimler/iktisat/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "sosyal_ve_beseri_bilimler/iktisat/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "İktisat İçin Küresel Finans, Risk ve Politika Standartları Sertifikasyon Rehberi"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "sosyal_ve_beseri_bilimler/iktisat/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
     ],
     "tokens": [
       "(cbdc)",
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
+      "akademik",
+      "aksiyomlar",
+      "aksiyomlari:",
       "arastirma",
       "bankaciligi",
       "bankasi",
       "cbdc",
+      "cekirdek",
+      "cikarim",
+      "davranissal",
+      "dengesi",
       "dengesi,",
+      "ders",
       "dijital",
+      "ekonometri",
+      "endustriyel",
+      "fayda",
+      "finans,",
+      "giris",
+      "hazirlik",
+      "icin",
       "iki",
+      "iktisadi",
+      "iktisadin",
       "iktisat",
+      "iktisat,",
+      "ileri",
       "is-lm-pc",
       "kademeli",
       "kaldirac",
       "kaldirac,",
       "kurali,",
+      "kuram",
+      "kurami",
+      "kurami:",
+      "kuresel",
       "likidite",
+      "lisansustu",
+      "literatur",
+      "literaturu,",
+      "makro,",
       "makroekonomik",
+      "maksimizasyonu",
+      "matematiksel",
+      "mekanizma",
       "merkez",
+      "metodolojisi",
+      "mikro,",
+      "nedensel",
+      "notasyon",
+      "oyun",
+      "para",
       "paralari",
+      "piyasa",
+      "politika",
+      "politikasi",
+      "proje",
+      "rasyonel",
+      "rehberi",
+      "risk",
+      "secim,",
+      "sertifikasyon",
       "sosyal_ve_beseri_bilimler",
+      "standartlar",
+      "standartlari",
+      "tasarimi",
       "taylor",
+      "temel",
+      "terminoloji",
+      "terminoloji,",
       "tuzaklari",
+      "uygulama",
+      "uzmanlik",
+      "uzmanliklari:",
       "ve",
       "⚖️ sosyal, beseri, idari & davranissal bilimler"
     ]
@@ -23831,7 +24730,8 @@
         "files": [
           {
             "filename": "arastirma_bilissel_mimari_ve_davranissal_karar_kurami.md",
-            "path": "sosyal_ve_beseri_bilimler/psikoloji/04_Arastirma_ve_Bitirme/arastirma_bilissel_mimari_ve_davranissal_karar_kurami.md"
+            "path": "sosyal_ve_beseri_bilimler/psikoloji/04_Arastirma_ve_Bitirme/arastirma_bilissel_mimari_ve_davranissal_karar_kurami.md",
+            "title": "Bilişsel Mimari (ACT-R & SOAR), Bayesyen Beyin Hipotezi ve Beklenti Teorisi (Prospect Theory)"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -24830,7 +25730,8 @@
         "files": [
           {
             "filename": "arastirma_biyomekanik_performans_modelleme_ve_periyodizasyon.md",
-            "path": "spor_bilimleri/antrenorluk_egitimi/04_Arastirma_ve_Bitirme/arastirma_biyomekanik_performans_modelleme_ve_periyodizasyon.md"
+            "path": "spor_bilimleri/antrenorluk_egitimi/04_Arastirma_ve_Bitirme/arastirma_biyomekanik_performans_modelleme_ve_periyodizasyon.md",
+            "title": "Biyomekanik Performans Modelleme, Yük Takibi ve Antrenman Periyodizasyonu"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -25078,7 +25979,8 @@
         "files": [
           {
             "filename": "arastirma_futbol_analitigi_beklenen_gol_xg_ve_mekansal_kontrol.md",
-            "path": "spor_bilimleri/futbol_bilimi/04_Arastirma_ve_Bitirme/arastirma_futbol_analitigi_beklenen_gol_xg_ve_mekansal_kontrol.md"
+            "path": "spor_bilimleri/futbol_bilimi/04_Arastirma_ve_Bitirme/arastirma_futbol_analitigi_beklenen_gol_xg_ve_mekansal_kontrol.md",
+            "title": "Futbol Analitiği: Beklenen Gol (xG), Mekânsal Kontrol ve Dinamik Pozisyon Değerleme"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -25595,7 +26497,8 @@
         "files": [
           {
             "filename": "arastirma_genomik_seleksiyon_ve_crispr_ile_iklime_dayanikli_islah.md",
-            "path": "tarim_ve_ziraat_bilimleri/biyolojik_islah_teknolojisi/04_Arastirma_ve_Bitirme/arastirma_genomik_seleksiyon_ve_crispr_ile_iklime_dayanikli_islah.md"
+            "path": "tarim_ve_ziraat_bilimleri/biyolojik_islah_teknolojisi/04_Arastirma_ve_Bitirme/arastirma_genomik_seleksiyon_ve_crispr_ile_iklime_dayanikli_islah.md",
+            "title": "Genomik Seleksiyon ve CRISPR-Cas Tabanlı İklime Dayanıklı Bitki Islahı"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -25839,7 +26742,8 @@
         "files": [
           {
             "filename": "arastirma_toprak_mikrobiyomu_karbon_tutulumu_ve_hassas_tarim.md",
-            "path": "tarim_ve_ziraat_bilimleri/toprak_bilimi_ve_bitki_besleme/04_Arastirma_ve_Bitirme/arastirma_toprak_mikrobiyomu_karbon_tutulumu_ve_hassas_tarim.md"
+            "path": "tarim_ve_ziraat_bilimleri/toprak_bilimi_ve_bitki_besleme/04_Arastirma_ve_Bitirme/arastirma_toprak_mikrobiyomu_karbon_tutulumu_ve_hassas_tarim.md",
+            "title": "Toprak Mikrobiyomu, Karbon Tutulumu ve Hassas Tarım Optimizasyonu"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -26079,7 +26983,8 @@
         "files": [
           {
             "filename": "arastirma_yercekimsel_dalga_astronomisi_ve_karadelik_termodinamigi.md",
-            "path": "temel_bilimler/astronomi_ve_uzay_bilimleri/04_Arastirma_ve_Bitirme/arastirma_yercekimsel_dalga_astronomisi_ve_karadelik_termodinamigi.md"
+            "path": "temel_bilimler/astronomi_ve_uzay_bilimleri/04_Arastirma_ve_Bitirme/arastirma_yercekimsel_dalga_astronomisi_ve_karadelik_termodinamigi.md",
+            "title": "Yerçekimsel Dalga Astronomisi, LIGO İnterferometrisi ve Karadelik Termodinamiği"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -26244,7 +27149,8 @@
         "files": [
           {
             "filename": "arastirma_protein_katlanmasi_alphafold_ve_yapisal_biyoloji.md",
-            "path": "temel_bilimler/biyoloji/04_Arastirma_ve_Bitirme/arastirma_protein_katlanmasi_alphafold_ve_yapisal_biyoloji.md"
+            "path": "temel_bilimler/biyoloji/04_Arastirma_ve_Bitirme/arastirma_protein_katlanmasi_alphafold_ve_yapisal_biyoloji.md",
+            "title": "Hesaplamalı Yapısal Biyoloji, De Novo Protein Tasarımı ve Geometrik Derin Öğrenme"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -26452,28 +27358,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "temel_bilimler/fizik/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Fizik Terminolojisi, SI Birim Sistemi ve Akademik Hazırlık"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "temel_bilimler/fizik/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "temel_bilimler/fizik/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Fiziğin Birinci İlkeleri: Newton, Lagrange ve Noether Korunum Yasaları"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "temel_bilimler/fizik/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "temel_bilimler/fizik/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Çekirdek Fizik Kuramları: Elektromanyetizma, Kuantum ve İstatistiksel Mekanik"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "temel_bilimler/fizik/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "temel_bilimler/fizik/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Fizik Uzmanlıkları ve Araştırma Projesi Tasarımı"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "temel_bilimler/fizik/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -26483,7 +27413,8 @@
         "files": [
           {
             "filename": "arastirma_standart_model_ve_sicim_teorisi_ufuklari.md",
-            "path": "temel_bilimler/fizik/04_Arastirma_ve_Bitirme/arastirma_standart_model_ve_sicim_teorisi_ufuklari.md"
+            "path": "temel_bilimler/fizik/04_Arastirma_ve_Bitirme/arastirma_standart_model_ve_sicim_teorisi_ufuklari.md",
+            "title": "Parçacık Fiziği Standart Modeli, Ayar Alanları ve Kuantum Kütleçekimi Ufukları"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -26492,41 +27423,102 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "temel_bilimler/fizik/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Fizik Literatürü ve Araştırma Metodolojisi"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "temel_bilimler/fizik/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "temel_bilimler/fizik/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Fizikte Endüstriyel Standartlar, Metroloji ve Sertifikasyon Rehberi"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "temel_bilimler/fizik/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
     ],
     "tokens": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
       "ads/cft",
+      "akademik",
+      "aksiyomlar",
       "alanlari",
       "arastirma",
       "ayar",
+      "birim",
+      "birinci",
+      "cekirdek",
+      "ders",
+      "elektromanyetizma,",
+      "endustriyel",
       "fizigi",
+      "fizigin",
       "fizik",
+      "fizikte",
+      "giris",
+      "hazirlik",
       "higgs",
+      "ileri",
+      "ilkeleri:",
+      "istatistiksel",
+      "korunum",
       "kuantum",
+      "kuram",
+      "kuramlari:",
       "kutlecekimi",
+      "lagrange",
+      "lisansustu",
+      "literatur",
+      "literaturu",
+      "mekanik",
       "mekanizmasi,",
+      "metodolojisi",
+      "metroloji",
       "model",
       "modeli,",
+      "newton,",
+      "noether",
       "parcacik",
+      "proje",
+      "projesi",
+      "rehberi",
+      "sertifikasyon",
+      "si",
       "sicim",
+      "sistemi",
       "standart",
+      "standartlar",
+      "standartlar,",
+      "tasarimi",
+      "temel",
       "temel_bilimler",
       "teorisi",
       "teorisi,",
+      "terminoloji",
+      "terminolojisi,",
       "ufuklari",
+      "uygulama",
       "uyusumu",
+      "uzmanlik",
+      "uzmanliklari",
       "ve",
       "yang-mills",
+      "yasalari",
       "🧪 temel fen bilimleri (fizik, kimya, matematik)"
     ]
   },
@@ -26718,7 +27710,8 @@
         "files": [
           {
             "filename": "arastirma_kuantum_kimyasi_ve_dft_molekuler_dinamik.md",
-            "path": "temel_bilimler/kimya/04_Arastirma_ve_Bitirme/arastirma_kuantum_kimyasi_ve_dft_molekuler_dinamik.md"
+            "path": "temel_bilimler/kimya/04_Arastirma_ve_Bitirme/arastirma_kuantum_kimyasi_ve_dft_molekuler_dinamik.md",
+            "title": "Kuantum Kimyası, Yoğunluk Fonksiyoneli Teorisi (DFT) ve Ab Initio Moleküler Dinamik"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -26790,28 +27783,52 @@
       {
         "code": "00",
         "dir": "00_Akademik_Hazirlik_ve_Dil",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "path": "temel_bilimler/matematik/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md",
+            "title": "Matematiksel Terminoloji, Mantık Dili ve Akademik Hazırlık"
+          }
+        ],
         "label": "Akademik Hazırlık ve Dil",
         "path": "temel_bilimler/matematik/00_Akademik_Hazirlik_ve_Dil"
       },
       {
         "code": "01",
         "dir": "01_Temel_Bilimler_ve_Giris",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_01_temel_aksiyomlar_ve_giris.md",
+            "path": "temel_bilimler/matematik/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md",
+            "title": "Matematiksel Aksiyomatik Temeller: ZFC, Peano ve Analize Giriş"
+          }
+        ],
         "label": "Temel Bilimler ve Seminerler",
         "path": "temel_bilimler/matematik/01_Temel_Bilimler_ve_Giris"
       },
       {
         "code": "02",
         "dir": "02_Alan_Dersleri",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_02_cekirdek_kuram_ve_uygulama.md",
+            "path": "temel_bilimler/matematik/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md",
+            "title": "Çekirdek Matematik Kuramları: Analiz, Soyut Cebir ve Topoloji"
+          }
+        ],
         "label": "Alan Dersleri ve Pratik",
         "path": "temel_bilimler/matematik/02_Alan_Dersleri"
       },
       {
         "code": "03",
         "dir": "03_Secmeli_ve_Ileri_Uygulama",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "path": "temel_bilimler/matematik/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md",
+            "title": "İleri Matematik Uzmanlıkları ve Araştırma Projesi Tasarımı"
+          }
+        ],
         "label": "Seçmeli ve İleri Uygulama",
         "path": "temel_bilimler/matematik/03_Secmeli_ve_Ileri_Uygulama"
       },
@@ -26821,7 +27838,8 @@
         "files": [
           {
             "filename": "arastirma_kategori_teorisi_ve_formal_ispat_sistemleri.md",
-            "path": "temel_bilimler/matematik/04_Arastirma_ve_Bitirme/arastirma_kategori_teorisi_ve_formal_ispat_sistemleri.md"
+            "path": "temel_bilimler/matematik/04_Arastirma_ve_Bitirme/arastirma_kategori_teorisi_ve_formal_ispat_sistemleri.md",
+            "title": "Kategori Teorisi, Homotopi Tip Teorisi (HoTT) ve Lean 4 ile Biçimsel İspat Mimarisi"
           }
         ],
         "label": "Araştırma ve Bitirme",
@@ -26830,41 +27848,101 @@
       {
         "code": "05",
         "dir": "05_Lisansustu_ve_Akademik_Kariyer",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "path": "temel_bilimler/matematik/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md",
+            "title": "Lisansüstü Matematik Literatürü ve Araştırma Metodolojisi"
+          }
+        ],
         "label": "Lisansüstü ve Akademik Kariyer",
         "path": "temel_bilimler/matematik/05_Lisansustu_ve_Akademik_Kariyer"
       },
       {
         "code": "06",
         "dir": "06_Sertifikasyon_ve_Endustriyel_Standartlar",
-        "files": [],
+        "files": [
+          {
+            "filename": "ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "path": "temel_bilimler/matematik/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md",
+            "title": "Matematikte Endüstriyel Standartlar, Kantitatif Sertifikasyon ve Kariyer"
+          }
+        ],
         "label": "Sertifikasyon ve Endüstriyel Standartlar",
         "path": "temel_bilimler/matematik/06_Sertifikasyon_ve_Endustriyel_Standartlar"
       }
     ],
     "tokens": [
       "(hott)",
+      "00",
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
       "4",
+      "akademik",
+      "aksiyomatik",
+      "aksiyomlar",
+      "analiz,",
+      "analize",
       "arastirma",
       "bicimsel",
+      "cebir",
+      "cekirdek",
       "curry-howard",
+      "ders",
+      "dili",
       "donusum,",
+      "endustriyel",
       "esbicimliligi,",
       "formal",
       "functor/dogal",
+      "giris",
+      "hazirlik",
       "homotopi",
       "ile",
+      "ileri",
       "ispat",
+      "kantitatif",
+      "kariyer",
       "kategori",
+      "kuram",
+      "kuramlari:",
       "lean",
+      "lisansustu",
+      "literatur",
+      "literaturu",
+      "mantik",
       "matematik",
+      "matematiksel",
+      "matematikte",
+      "metodolojisi",
       "mimarisi",
+      "peano",
+      "proje",
+      "projesi",
+      "rehberi",
+      "sertifikasyon",
       "sistemleri",
+      "soyut",
+      "standartlar",
+      "standartlar,",
+      "tasarimi",
+      "temel",
       "temel_bilimler",
+      "temeller:",
       "teorisi",
       "teorisi,",
+      "terminoloji",
+      "terminoloji,",
       "tip",
+      "topoloji",
+      "uygulama",
+      "uzmanlik",
+      "uzmanliklari",
       "ve",
+      "zfc,",
       "🧪 temel fen bilimleri (fizik, kimya, matematik)"
     ]
   },
@@ -27061,7 +28139,8 @@
         "files": [
           {
             "filename": "arastirma_molekuler_gastronomi_maillard_kinetigi_ve_fermantasyon.md",
-            "path": "turizm_ve_gastronomi/gastronomi_ve_mutfak_sanatlari/04_Arastirma_ve_Bitirme/arastirma_molekuler_gastronomi_maillard_kinetigi_ve_fermantasyon.md"
+            "path": "turizm_ve_gastronomi/gastronomi_ve_mutfak_sanatlari/04_Arastirma_ve_Bitirme/arastirma_molekuler_gastronomi_maillard_kinetigi_ve_fermantasyon.md",
+            "title": "Moleküler Gastronomi: Maillard Kinetiği, Isı İletimi ve Hassas Fermantasyon"
           }
         ],
         "label": "Araştırma ve Bitirme",

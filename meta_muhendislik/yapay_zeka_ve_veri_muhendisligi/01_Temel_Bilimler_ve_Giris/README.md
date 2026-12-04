@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Bölüme giriş niteliğindeki temel ders notları, genel kavramlar ve başlangıç kaynakları.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Yapay Zeka ve Veri Mühendisliğinin Matematiksel Aksiyomları ve İlk İlkeleri**](./ders_01_temel_aksiyomlar_ve_giris.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

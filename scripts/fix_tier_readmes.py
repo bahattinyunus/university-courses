@@ -6,6 +6,7 @@ deterministik biçimde günceller, ölü DERS_SABLONU.md referanslarını kaldı
 ve mevcut araştırma monografları ile ders dosyalarını otomatik listeler.
 """
 import os
+import re
 import sys
 
 # Safe UTF-8 encoding for Windows
@@ -41,10 +42,33 @@ TIER_DESCRIPTIONS: dict[str, str] = {
 TEMPLATE_REL_LINK = "[templates/COURSE_TEMPLATE.md](../../../templates/COURSE_TEMPLATE.md)"
 
 
-def _discover_tier_files(tier_path: str) -> tuple[list[dict], list[str]]:
-    """Return sorted monograph metadata dicts and other non-README .md/.pdf filenames."""
+def _extract_doc_title(filepath: str, fallback: str) -> str:
+    """Extract the first H1 '# ' heading from a markdown file, stripping leading '#' and emojis."""
+    if not filepath.lower().endswith(".md"):
+        return fallback
+    try:
+        with open(filepath, "r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                stripped = line.strip()
+                if stripped.startswith("# "):
+                    raw = stripped[2:].lstrip("#").strip()
+                    cleaned = re.sub(
+                        r"^[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f\u200d\s]+",
+                        "",
+                        raw,
+                    ).strip()
+                    if cleaned:
+                        return cleaned
+                    break
+    except OSError:
+        pass
+    return fallback
+
+
+def _discover_tier_files(tier_path: str) -> tuple[list[dict], list[dict]]:
+    """Return sorted monograph metadata dicts and other non-README .md/.pdf item dicts."""
     monographs: list[dict] = []
-    other_files: list[str] = []
+    other_files: list[dict] = []
 
     for fname in sorted(os.listdir(tier_path)):
         full_path = os.path.join(tier_path, fname)
@@ -60,8 +84,13 @@ def _discover_tier_files(tier_path: str) -> tuple[list[dict], list[str]]:
                 "focus": meta.get("focus") or "",
             })
         elif fname.lower().endswith((".md", ".pdf")):
-            other_files.append(fname)
+            title = _extract_doc_title(full_path, fname)
+            other_files.append({
+                "filename": fname,
+                "title": title,
+            })
 
+    other_files.sort(key=lambda item: item["filename"])
     return monographs, other_files
 
 
@@ -69,7 +98,7 @@ def _render_tier_readme(
     dept_slug: str,
     tier_code: str,
     monographs: list[dict],
-    other_files: list[str],
+    other_files: list[dict],
 ) -> str:
     """Render deterministic Markdown content for a single 00–06 tier README.md."""
     dept_name = format_dept_name(dept_slug)
@@ -106,8 +135,8 @@ def _render_tier_readme(
             "## 📄 Mevcut Ders ve Kaynak Dosyaları",
             "",
         ])
-        for fname in other_files:
-            lines.append(f"- [{fname}](./{fname})")
+        for item in other_files:
+            lines.append(f"- [**{item['title']}**](./{item['filename']})")
 
     lines.extend([
         "",

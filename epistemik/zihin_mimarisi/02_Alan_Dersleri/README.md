@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Bölümün özgül ve zorunlu alan derslerine ait notlar, ödevler ve kaynaklar.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Çekirdek Kuram ve Uygulama: Zettelkasten Topolojisi, Feynman Sentezi ve FSRS Bellek Mühendisliği**](./ders_02_cekirdek_kuram_ve_uygulama.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

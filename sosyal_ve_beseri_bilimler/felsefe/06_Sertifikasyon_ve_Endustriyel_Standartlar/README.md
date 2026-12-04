@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Mesleki yeterlilik sınavları, uluslararası sertifikalar ve endüstri standartları dokümantasyonu.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Felsefe İçin Küresel Etik Standartlar, Yönetişim ve Sertifikasyon Rehberi**](./ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

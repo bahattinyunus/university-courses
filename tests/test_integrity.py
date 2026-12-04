@@ -290,6 +290,58 @@ class TestRepositoryIntegrity(unittest.TestCase):
             f"Expected at least 26 flagship department portals across 21 containers, found {total_flagships}",
         )
 
+    def test_all_seven_tiers_have_course_content(self):
+        """Verify all 7 tier codes (00-06) have content, >= 72 course modules, and >= 122 total sub-content files."""
+        expected_tiers = tuple(f"0{i}" for i in range(7))
+        expected_prefixes = tuple(f"{code}_" for code in expected_tiers)
+        tier_counts = {code: 0 for code in expected_tiers}
+        course_module_count = 0
+        monograph_count = 0
+
+        for container in CANONICAL_CONTAINERS:
+            c_path = os.path.join(ROOT_DIR, container)
+            if not os.path.isdir(c_path):
+                continue
+            for dept in sorted(os.listdir(c_path)):
+                d_path = os.path.join(c_path, dept)
+                if not os.path.isdir(d_path) or dept.startswith("."):
+                    continue
+                for tier_dir in sorted(os.listdir(d_path)):
+                    if not tier_dir.startswith(expected_prefixes):
+                        continue
+                    t_path = os.path.join(d_path, tier_dir)
+                    if not os.path.isdir(t_path):
+                        continue
+                    tier_code = tier_dir[:2]
+                    for fname in sorted(os.listdir(t_path)):
+                        if not fname.endswith(".md") or fname.lower() == "readme.md":
+                            continue
+                        if not os.path.isfile(os.path.join(t_path, fname)):
+                            continue
+                        tier_counts[tier_code] += 1
+                        if fname.startswith("arastirma_"):
+                            monograph_count += 1
+                        else:
+                            course_module_count += 1
+
+        empty_tiers = [code for code in expected_tiers if tier_counts[code] < 1]
+        self.assertEqual(
+            empty_tiers,
+            [],
+            f"Tier codes with zero non-README .md files across the repo: {empty_tiers} (counts={tier_counts})",
+        )
+        self.assertGreaterEqual(
+            course_module_count,
+            72,
+            f"Expected at least 72 non-monograph course modules across tiers 00-06, found {course_module_count}",
+        )
+        total_sub_content = monograph_count + course_module_count
+        self.assertGreaterEqual(
+            total_sub_content,
+            122,
+            f"Expected at least 122 total sub-content files (monographs + course modules), found {total_sub_content}",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

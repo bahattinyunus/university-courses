@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Bölümün özgül ve zorunlu alan derslerine ait notlar, ödevler ve kaynaklar.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Klinik Çekirdek: Patoloji, Farmakoloji ve İç Hastalıkları Entegrasyonu**](./ders_02_cekirdek_kuram_ve_uygulama.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

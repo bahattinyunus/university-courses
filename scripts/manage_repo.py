@@ -19,6 +19,11 @@ from common_metadata import CANONICAL_CONTAINERS, ROOT_DIR, discover_all_monogra
 from final_sanity_check import final_sanity_check
 
 
+def _call_build_tiers() -> None:
+    from fix_tier_readmes import fix_tier_readmes
+    fix_tier_readmes()
+
+
 def _call_build_hubs() -> None:
     from generate_container_hubs import generate_container_hubs
     generate_container_hubs()
@@ -57,6 +62,7 @@ def print_repo_stats() -> None:
     container_count = 0
     dept_count = 0
     tier_count = 0
+    course_module_count = 0
 
     for entry in os.listdir(ROOT_DIR):
         ep = os.path.join(ROOT_DIR, entry)
@@ -84,6 +90,16 @@ def print_repo_stats() -> None:
                 and t.startswith(('00_', '01_', '02_', '03_', '04_', '05_', '06_'))
             ]
             tier_count += len(tiers)
+            for t in tiers:
+                tp = os.path.join(dp, t)
+                for fname in os.listdir(tp):
+                    if (
+                        fname.endswith('.md')
+                        and fname.lower() != 'readme.md'
+                        and not fname.startswith('arastirma_')
+                        and os.path.isfile(os.path.join(tp, fname))
+                    ):
+                        course_module_count += 1
 
         for _, dirs, files in os.walk(cp):
             dirs_count += len(dirs)
@@ -102,6 +118,7 @@ def print_repo_stats() -> None:
     print(f"Total Academic Depts    : {dept_count}")
     print(f"Total Standard Tiers    : {tier_count}")
     print(f"Total Research Monographs: {monograph_count}")
+    print(f"Total Course Modules    : {course_module_count}")
     print(f"Total Markdown Files    : {md_count}")
     print(f"Total PDF Files         : {pdf_count}")
     print(f"Total Directories       : {dirs_count}")
@@ -112,6 +129,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="UAOS Repository Management Suite")
     parser.add_argument("--stats", action="store_true", help="Display repository statistics")
     parser.add_argument("--verify", action="store_true", help="Run repository sanity checks")
+    parser.add_argument("--build-tiers", action="store_true", help="Regenerate 00-06 tier README.md files")
     parser.add_argument("--build-hubs", action="store_true", help="Generate container hub README.md files")
     parser.add_argument("--build-readme", action="store_true", help="Generate readme.md")
     parser.add_argument("--build-english", action="store_true", help="Generate README.en.md")
@@ -121,7 +139,7 @@ def main() -> None:
     parser.add_argument(
         "--build-all",
         action="store_true",
-        help="Regenerate hubs, index, SUMMARY, explorer, readme, README.en.md, and run integrity verification",
+        help="Regenerate tier READMEs, hubs, index, SUMMARY, explorer, readme, README.en.md, and run integrity verification",
     )
     parser.add_argument("--search", "-s", type=str, help="Search curriculum for academic departments or topics")
     parser.add_argument("--research", "-r", action="store_true", help="List all advanced academic and technological research monographs")
@@ -146,19 +164,21 @@ def main() -> None:
         return
 
     if len(sys.argv) == 1 or args.build_all:
-        print("[1/7] Generating container hubs...")
+        print("[1/8] Updating 00-06 tier READMEs...")
+        _call_build_tiers()
+        print("[2/8] Generating container hubs...")
         _call_build_hubs()
-        print("[2/7] Building assets/curriculum_index.json...")
+        print("[3/8] Building assets/curriculum_index.json...")
         _call_build_index()
-        print("[3/7] Generating SUMMARY.md...")
+        print("[4/8] Generating SUMMARY.md...")
         _call_build_summary()
-        print("[4/7] Generating docs/index.html...")
+        print("[5/8] Generating docs/index.html...")
         _call_build_explorer()
-        print("[5/7] Generating readme.md...")
+        print("[6/8] Generating readme.md...")
         _call_build_readme()
-        print("[6/7] Generating README.en.md...")
+        print("[7/8] Generating README.en.md...")
         _call_build_english()
-        print("[7/7] Running full repository integrity verification...")
+        print("[8/8] Running full repository integrity verification...")
         if not final_sanity_check():
             print("[ERROR] Integrity check failed.")
             sys.exit(1)
@@ -171,6 +191,8 @@ def main() -> None:
     if args.verify:
         if not final_sanity_check():
             sys.exit(1)
+    if args.build_tiers:
+        _call_build_tiers()
     if args.build_hubs:
         _call_build_hubs()
     if args.build_index:
