@@ -991,3 +991,7 @@ Bu proje **MIT Lisansı** altında lisanslanmıştır. Bilgi insanlığın ortak
 ---
 © 2024-2026 Evrensel Akademik İşletim Sistemi (UAOS).
 </div>
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
