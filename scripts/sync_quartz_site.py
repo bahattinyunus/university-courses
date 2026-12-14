@@ -15,6 +15,7 @@ Generates a deterministic, interconnected hierarchical Markdown vault under
   - `assets/` (12 Nano Banana PNG artworks)
 """
 
+import json
 import os
 import posixpath
 import re
@@ -60,6 +61,38 @@ from sync_starlight_site import (
 QUARTZ_SITE_DIR = os.path.join(ROOT_DIR, "site")
 QUARTZ_CONTENT_DIR = os.path.join(QUARTZ_SITE_DIR, "content")
 QUARTZ_ASSETS_DIR = os.path.join(QUARTZ_CONTENT_DIR, "assets")
+QUARTZ_DATA_FILE = os.path.join(QUARTZ_SITE_DIR, "quartz", "data", "ulugData.ts")
+
+_TR_FOLD_MAP = str.maketrans({
+    "ç": "c",
+    "Ç": "c",
+    "ğ": "g",
+    "Ğ": "g",
+    "ı": "i",
+    "İ": "i",
+    "I": "i",
+    "ö": "o",
+    "Ö": "o",
+    "ş": "s",
+    "Ş": "s",
+    "ü": "u",
+    "Ü": "u",
+})
+
+
+def _tr_fold(text: str) -> str:
+    """Fold Turkish characters into ASCII lowercase for deterministic client filtering."""
+    return (text or "").translate(_TR_FOLD_MAP).lower().strip()
+
+
+def _md_to_slug(md_path: str) -> str:
+    """Convert a generated file path under site/content/ into a Quartz SimpleSlug."""
+    clean = md_path.replace("\\", "/").strip("/")
+    if clean == "index.md":
+        return "index"
+    if clean.endswith(".md"):
+        return clean[:-3]
+    return clean
 
 PILLAR_DIR_MAP = {
     "fen-muhendislik": "01-Fen-Muhendislik-ve-Teknoloji",
@@ -372,60 +405,48 @@ def sync_quartz_site() -> dict:
 
     generated = {}
 
-    # 1. Home (`index.md`)
+    # 1. Home (`index.md`) — concise Knowledge Graph hub (UlugHomeHero renders the interactive UI above)
     idx_lines = [
         q_frontmatter(
             "ULUĞ — Açık Bilim Gözlemevi ve Evrensel Akademik Sistem",
             f"{stats['containers']} Fakülte, {stats['disciplines']} Bölüm, {stats['course_modules']} Ders Modülü, {stats['monographs']} Araştırma Monografı ve {len(CODE_LAB_SPECS)} Kod Laboratuvarı.",
         ),
-        f"![ULUĞ Açık Bilim Gözlemevi]({q_img('index.md', 'uaos_portal_hero_v6.png')})\n\n",
-        "> *“Dinler sis gibi dağılır, krallıklar yok olur; fakat âlimlerin eserleri ebediyen kalır.”* — **Uluğ Bey**\n\n",
-        "**ULUĞ (UAOS v5.5)**; Semerkant Rasathanesi’nin bilimsel ölçüm ve tasnif geleneğinden ilham alarak "
-        f"**{stats['containers']} fakülte** ve **{stats['disciplines']} akademik bölümü** beş ana bilim alanı, "
-        "yedi kademeli müfredat standardı (`00–06`) ve etkileşimli bir **Bilgi Grafiği (Knowledge Graph)** içinde birleştirir.\n\n",
-        "## Akademik Kapsam\n\n",
-        "| Ana Gösterge | Adet | Doğrudan Erişim |\n| :--- | :---: | :--- |\n",
-        f"| Üst Bilim Alanı | **5** | [Aşağıda Sınıflandırıldı](#5-ust-bilim-alani) |\n",
-        f"| Tematik Fakülte | **{stats['containers']}** | [374 Disiplin Kataloğu]({q_rel('index.md', '00-Baslangic/374-disiplin-katalogu.md')}) |\n",
-        f"| Akademik Bölüm | **{stats['disciplines']}** | [ULUĞ Mimarisi ve 7 Kademe]({q_rel('index.md', '00-Baslangic/ulug-mimarisi.md')}) |\n",
-        f"| Amiral Bölüm (7/7 Tam Kapsam) | **{stats['full_tier_disciplines']}** | [Etiket: amiral-bolum]({q_rel('index.md', 'tags/amiral-bolum')}) |\n",
-        f"| Tam Metin Ders Modülü | **{stats['course_modules']}** | [Etiket: ders-modulu]({q_rel('index.md', 'tags/ders-modulu')}) |\n",
-        f"| Araştırma Monografı | **{stats['monographs']}** | [Etiket: arastirma-monografi]({q_rel('index.md', 'tags/arastirma-monografi')}) |\n",
-        f"| Polimatik Öğrenme Rotası | **{stats['tracks']}** | [6 Polimatik Rota]({q_rel('index.md', '06-Polimatik-Rotalar/index.md')}) |\n",
-        f"| Uygulamalı Kod Laboratuvarı | **{len(CODE_LAB_SPECS)}** | [Python · Bash · SQL Lab]({q_rel('index.md', '07-Kod-Laboratuvarlari/index.md')}) |\n",
-        f"| Ek Alan Rehberi | **{len(EXTRA_CURRICULUM_DOCS)}** | [12 Ek Rehber]({q_rel('index.md', '08-Ek-Alan-Rehberleri/index.md')}) |\n\n",
-        '<a id="5-ust-bilim-alani"></a>\n\n',
-        "## 5 Üst Bilim Alanı\n\n",
+        "## Bilgi Grafiği Ana Bağlantı Ağı\n\n",
+        "> [!info] Semerkant Rasathanesi Dizin Mimarisi\n"
+        f"> Bu merkez düğüm; **5 Üst Bilim Alanı**, **{stats['containers']} Tematik Fakülte**, "
+        f"**{stats['disciplines']} Bölüm**, **{stats['tracks']} Polimatik Rota**, **{len(CODE_LAB_SPECS)} Kod Laboratuvarı** "
+        f"ve **{len(EXTRA_CURRICULUM_DOCS)} Ek Rehber** arasında çift yönlü bilgi grafiği bağlantıları kurar.\n\n",
+        "### Çekirdek Referanslar\n\n",
+        f"- [ULUĞ Mimarisi ve 7 Kademe (`00–06`)]({q_rel('index.md', '00-Baslangic/ulug-mimarisi.md')}) · "
+        f"[374 Disiplin Kataloğu]({q_rel('index.md', '00-Baslangic/374-disiplin-katalogu.md')}) · "
+        f"[16 Zihinsel Model]({q_rel('index.md', '00-Baslangic/16-zihinsel-model.md')}) · "
+        f"[Evrensel Akademik Sözlük]({q_rel('index.md', '00-Baslangic/sozluk.md')})\n",
+        f"- [Amiral Bölümler (26)]({q_rel('index.md', 'tags/amiral-bolum')}) · "
+        f"[Ders Modülleri ({stats['course_modules']})]({q_rel('index.md', 'tags/ders-modulu')}) · "
+        f"[Araştırma Monografları ({stats['monographs']})]({q_rel('index.md', 'tags/arastirma-monografi')})\n\n",
+        "### 5 Üst Bilim Alanı ve 21 Fakülte\n\n",
     ]
     for p in ACADEMIC_PILLARS:
         p_dir = PILLAR_DIR_MAP[p["id"]]
         p_idx = f"{p_dir}/index.md"
-        p_discs = [d for d in disciplines if d["container"] in p["containers"]]
-        p_mods = [cm for cm in course_modules if cm["container"] in p["containers"]]
-        p_monos = [m for m in monographs if m["container"] in p["containers"]]
-        idx_lines.append(
-            f"### {p['order']:02d}. [{p['title']}]({q_rel('index.md', p_idx)})\n\n"
-            f"{p['subtitle']} (`{len(p['containers'])}` fakülte · `{len(p_discs)}` bölüm · "
-            f"`{len(p_mods)}` modül · `{len(p_monos)}` monograf)\n\n"
-            "| Fakülte | Bölüm | Modül | Monograf |\n| :--- | :---: | :---: | :---: |\n"
+        fac_links = " · ".join(
+            f"[{_clean_heading(container_by_key[ck]['title'])}]({q_rel('index.md', faculty_file_by_key[ck])})"
+            for ck in p["containers"]
         )
-        for ck in p["containers"]:
-            c = container_by_key[ck]
-            f_idx = faculty_file_by_key[ck]
-            idx_lines.append(
-                f"| [{_clean_heading(c['title'])}]({q_rel('index.md', f_idx)}) | {c['dept_count']} | {c['course_module_count']} | {c['monograph_count']} |\n"
-            )
-        idx_lines.append("\n")
+        idx_lines.append(f"- **{p['order']:02d}. [{p['title']}]({q_rel('index.md', p_idx)}):** {fac_links}\n")
 
-    idx_lines.append("## Polimatik Öğrenme Rotaları ve Uygulama Merkezleri\n\n")
-    for t in tracks:
-        t_file = track_file_by_id[t["id"]]
-        idx_lines.append(f"- **Rota {t['order']:02d} — [{t['title']}]({q_rel('index.md', t_file)}):** {t['subtitle']}\n")
-    idx_lines.append(
-        f"\n- **Kod Laboratuvarları:** [{len(CODE_LAB_SPECS)} Python, Bash & SQL Laboratuvarı]({q_rel('index.md', '07-Kod-Laboratuvarlari/index.md')})\n"
-        f"- **Ek Alan Rehberleri:** [{len(EXTRA_CURRICULUM_DOCS)} Yardımcı Ders ve Stüdyo Rehberi]({q_rel('index.md', '08-Ek-Alan-Rehberleri/index.md')})\n"
-        f"- **Düşünce Çerçevesi:** [16 Zihinsel Model ve Panteon]({q_rel('index.md', '00-Baslangic/16-zihinsel-model.md')})\n"
+    idx_lines.append("\n### Polimatik Rotalar, Kod Laboratuvarları ve Ek Rehberler\n\n")
+    track_links = " · ".join(
+        f"[{t['order']:02d}. {t['title']}]({q_rel('index.md', track_file_by_id[t['id']])})"
+        for t in tracks
     )
+    lab_links = " · ".join(
+        f"[{lab['title']}]({q_rel('index.md', lab_file_by_slug[lab['slug']])})"
+        for lab in CODE_LAB_SPECS
+    )
+    idx_lines.append(f"- **[6 Polimatik Öğrenme Rotası]({q_rel('index.md', '06-Polimatik-Rotalar/index.md')}):** {track_links}\n")
+    idx_lines.append(f"- **[5 Kod Laboratuvarı]({q_rel('index.md', '07-Kod-Laboratuvarlari/index.md')}):** {lab_links}\n")
+    idx_lines.append(f"- **[12 Ek Alan Rehberi]({q_rel('index.md', '08-Ek-Alan-Rehberleri/index.md')})** · [Katkı Rehberi]({q_rel('index.md', '00-Baslangic/katki-rehberi.md')}) · [Ders Şablonu]({q_rel('index.md', '00-Baslangic/ders-sablonu.md')})\n")
     generated["index.md"] = "".join(idx_lines)
 
     # 2. `00-Baslangic/` Folder & Core Pages
@@ -895,6 +916,208 @@ def sync_quartz_site() -> dict:
             written += 1
     valid_all = set(generated.keys()) | {f"assets/{fn}" for fn in png_artworks}
     removed = _prune_stale_files(QUARTZ_CONTENT_DIR, valid_all)
+
+    # Emit typed ULUG_DATA module for Quartz UI components
+    pillars_data = []
+    faculties_data = []
+    for p in ACADEMIC_PILLARS:
+        p_id = p["id"]
+        p_discs = [d for d in disciplines if d["container"] in p["containers"]]
+        p_mods = [cm for cm in course_modules if cm["container"] in p["containers"]]
+        p_monos = [m for m in monographs if m["container"] in p["containers"]]
+        pillars_data.append({
+            "id": p_id,
+            "order": p["order"],
+            "code": f"{p['order']:02d}",
+            "title": p["title"],
+            "subtitle": p["subtitle"],
+            "slug": _md_to_slug(f"{PILLAR_DIR_MAP[p_id]}/index.md"),
+            "faculty_count": len(p["containers"]),
+            "dept_count": len(p_discs),
+            "flagship_count": sum(1 for d in p_discs if d["is_full_tier"]),
+            "module_count": len(p_mods),
+            "monograph_count": len(p_monos),
+            "faculties": [_clean_heading(container_by_key[ck]["title"]) for ck in p["containers"]],
+        })
+        for ck in p["containers"]:
+            c_obj = container_by_key[ck]
+            c_clean = _clean_heading(c_obj["title"])
+            f_dir = faculty_dir_by_key[ck]
+            c_discs = sorted(
+                [d for d in disciplines if d["container"] == ck],
+                key=lambda x: (0 if x["is_full_tier"] else 1, x["name"]),
+            )
+            c_mods = [cm for cm in course_modules if cm["container"] == ck]
+            c_monos = [m for m in monographs if m["container"] == ck]
+            disc_rows = []
+            for d in c_discs:
+                disc_rows.append({
+                    "key": d["slug"],
+                    "slug": _md_to_slug(dept_file_by_key[(ck, d["slug"])]),
+                    "name": d["name"],
+                    "tier_count": d["tier_count"],
+                    "flagship": bool(d["is_full_tier"]),
+                    "modules": d["course_module_count"],
+                    "monographs": len(d["research_papers"]),
+                    "search": _tr_fold(f"{d['name']} {d['slug']} {c_clean} {p['title']}"),
+                })
+            faculties_data.append({
+                "key": ck,
+                "title": c_clean,
+                "summary": c_obj["summary"] or c_clean,
+                "pillar_id": p_id,
+                "pillar_title": p["title"],
+                "slug": _md_to_slug(faculty_file_by_key[ck]),
+                "mod_index_slug": _md_to_slug(f"{f_dir}/moduller/index.md") if c_mods else "",
+                "mono_index_slug": _md_to_slug(f"{f_dir}/monograflar/index.md") if c_monos else "",
+                "dept_count": len(c_discs),
+                "flagship_count": sum(1 for d in c_discs if d["is_full_tier"]),
+                "module_count": len(c_mods),
+                "monograph_count": len(c_monos),
+                "search": _tr_fold(f"{c_clean} {p['title']} {c_obj['summary'] or ''}"),
+                "disciplines": disc_rows,
+            })
+
+    tiers_data = []
+    for code, role in sorted(TIER_NAMES.items()):
+        tier_mods = [cm for cm in course_modules if str(cm.get("tier", "")).startswith(code)]
+        samples = []
+        for cm in tier_mods[:4]:
+            samples.append({
+                "title": _clean_heading(cm["title"]),
+                "dept": cm["discipline_name"],
+                "slug": _md_to_slug(mod_file_by_id[cm["id"]]),
+                "read_min": cm["read_min"],
+            })
+        if code == "05" and len(samples) < 4:
+            for m in monographs[: 4 - len(samples)]:
+                samples.append({
+                    "title": _clean_heading(m["title"]),
+                    "dept": m["discipline_name"],
+                    "slug": _md_to_slug(mono_file_by_id[m["id"]]),
+                    "read_min": m["read_min"],
+                })
+        tier_tag = f"tags/kademe-{code}" if tier_mods else "tags/arastirma-monografi"
+        tiers_data.append({
+            "code": code,
+            "label": role,
+            "summary": TIER_STUDY_GUIDE[code][0],
+            "outcome": TIER_STUDY_GUIDE[code][1],
+            "module_count": len(tier_mods),
+            "tag_slug": tier_tag,
+            "samples": samples,
+        })
+
+    tracks_data = []
+    for t in tracks:
+        banner_info = TRACK_BANNER_BY_ID.get(t["id"], ("uaos_constellation_nebula.png", t["title"]))
+        stop_names = [discipline_by_slug[s]["name"] for s in t["slugs"] if s in discipline_by_slug]
+        tracks_data.append({
+            "id": t["id"],
+            "order": t["order"],
+            "code": f"ROTA {t['order']:02d}",
+            "title": t["title"],
+            "subtitle": t["subtitle"],
+            "slug": _md_to_slug(track_file_by_id[t["id"]]),
+            "banner": banner_info[0],
+            "banner_alt": banner_info[1],
+            "stop_count": len(t["slugs"]),
+            "stops": stop_names[:5],
+        })
+
+    labs_data = []
+    for lab in CODE_LAB_SPECS:
+        ck = lab["container"]
+        d_slug = lab["discipline_slug"]
+        d_obj = discipline_by_slug.get(d_slug)
+        labs_data.append({
+            "slug": _md_to_slug(lab_file_by_slug[lab["slug"]]),
+            "title": lab["title"],
+            "lang": lab["lang_badge"],
+            "file_count": len(lab["files"]),
+            "files": list(lab["files"]),
+            "faculty": _clean_heading(container_by_key[ck]["title"]),
+            "dept": d_obj["name"] if d_obj else d_slug,
+            "dept_slug": _md_to_slug(dept_file_by_key[(ck, d_slug)]) if (ck, d_slug) in dept_file_by_key else "",
+        })
+
+    extras_data = []
+    for _ex_path, ex_slug, ex_title, ex_cont, ex_dept in EXTRA_CURRICULUM_DOCS:
+        d_obj = discipline_by_slug.get(ex_dept)
+        extras_data.append({
+            "slug": _md_to_slug(extra_file_by_slug[ex_slug]),
+            "title": ex_title,
+            "faculty": _clean_heading(container_by_key[ex_cont]["title"]),
+            "dept": d_obj["name"] if d_obj else ex_dept,
+        })
+
+    featured_monos = []
+    seen_mono_facs = set()
+    sorted_monos = sorted(monographs, key=lambda x: (-int(x.get("read_min", 0)), x["id"]))
+    for pass_i in range(2):
+        for m in sorted_monos:
+            if len(featured_monos) >= 12:
+                break
+            if pass_i == 0 and m["container"] in seen_mono_facs:
+                continue
+            if any(x["id"] == m["id"] for x in featured_monos):
+                continue
+            seen_mono_facs.add(m["container"])
+            featured_monos.append({
+                "id": m["id"],
+                "title": _clean_heading(m["title"]),
+                "faculty": _clean_heading(m["container_title"]),
+                "dept": m["discipline_name"],
+                "read_min": m["read_min"],
+                "tags": list(m.get("focus_tags", [])[:3]),
+                "slug": _md_to_slug(mono_file_by_id[m["id"]]),
+            })
+
+    models_data = [
+        {
+            "id": m["id"],
+            "code": f"M{m['id']:02d}",
+            "name": m["name"],
+            "desc": m["desc"],
+            "thinker": m["thinker"],
+            "slug": "00-Baslangic/16-zihinsel-model",
+        }
+        for m in MENTAL_MODELS
+    ]
+
+    quotes_data = [
+        {"quote": q["quote"], "author": q["author"]}
+        for q in PANTHEON_QUOTES[:4]
+    ]
+
+    ulug_payload = {
+        "stats": {
+            "pillars": len(ACADEMIC_PILLARS),
+            "faculties": stats["containers"],
+            "disciplines": stats["disciplines"],
+            "flagships": stats["full_tier_disciplines"],
+            "course_modules": stats["course_modules"],
+            "monographs": stats["monographs"],
+            "tracks": stats["tracks"],
+            "labs": len(CODE_LAB_SPECS),
+            "extra_docs": len(EXTRA_CURRICULUM_DOCS),
+            "mental_models": len(MENTAL_MODELS),
+            "total_pages": len(generated),
+        },
+        "pillars": pillars_data,
+        "faculties": faculties_data,
+        "tiers": tiers_data,
+        "tracks": tracks_data,
+        "labs": labs_data,
+        "extra_docs": extras_data,
+        "featured_monographs": featured_monos,
+        "mental_models": models_data,
+        "quotes": quotes_data,
+    }
+    os.makedirs(os.path.dirname(QUARTZ_DATA_FILE), exist_ok=True)
+    ts_banner = "// Auto-generated by scripts/sync_quartz_site.py — do not edit manually.\n"
+    ts_body = ts_banner + "export const ULUG_DATA = " + json.dumps(ulug_payload, ensure_ascii=False, indent=2) + " as const\n"
+    _write_text_if_changed(QUARTZ_DATA_FILE, ts_body)
 
     print(
         f"[OK] Quartz 4 bilgi kasası senkronize edildi: {len(generated)} sayfa "

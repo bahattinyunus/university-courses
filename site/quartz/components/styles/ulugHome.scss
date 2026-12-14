@@ -1,0 +1,921 @@
+.ulug-home-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* 1. VitePress-inspired Executive 2-col Hero */
+.ulug-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 1.75rem;
+  align-items: center;
+  padding: 1.75rem;
+  border-radius: 16px;
+  border: 1px solid var(--lightgray);
+  background:
+    radial-gradient(circle at 8% 12%, var(--highlight), transparent 52%),
+    var(--light);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+.ulug-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.ulug-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--secondary);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--secondary) 30%, var(--lightgray));
+  background: var(--highlight);
+}
+
+.ulug-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tertiary);
+}
+
+.ulug-hero-title {
+  margin: 0 !important;
+  font-family: var(--headerFont);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--dark);
+}
+
+.ulug-hero-gradient {
+  background: linear-gradient(120deg, var(--secondary), var(--tertiary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ulug-hero-lead {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--darkgray);
+}
+
+.ulug-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+.ulug-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  font-family: var(--bodyFont);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.58rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.ulug-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ulug-btn-primary {
+  background: var(--secondary) !important;
+  border-color: var(--secondary);
+  color: #ffffff !important;
+}
+
+.ulug-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.ulug-btn-secondary {
+  background: var(--highlight) !important;
+  border-color: color-mix(in srgb, var(--secondary) 35%, var(--lightgray));
+  color: var(--secondary) !important;
+}
+
+.ulug-btn-ghost {
+  background: var(--light) !important;
+  color: var(--darkgray) !important;
+}
+
+.ulug-btn-ghost:hover {
+  border-color: var(--secondary);
+  color: var(--dark) !important;
+}
+
+.ulug-hero-media {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+}
+
+.ulug-hero-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.ulug-hero-caption {
+  padding: 0.58rem 0.85rem;
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  color: var(--darkgray);
+  border-top: 1px solid var(--lightgray);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* 2. Fumadocs 6-col Telemetry Strip */
+.ulug-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--lightgray);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--light);
+}
+
+.ulug-kpi-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.95rem 0.85rem;
+  border-right: 1px solid var(--lightgray);
+  text-decoration: none;
+  background: none !important;
+  transition: background-color 0.14s ease;
+}
+
+.ulug-kpi-cell:last-child {
+  border-right: none;
+}
+
+.ulug-kpi-cell:hover {
+  background: var(--highlight) !important;
+}
+
+.ulug-kpi-value {
+  font-family: var(--headerFont);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--dark);
+}
+
+.ulug-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--darkgray);
+}
+
+/* Shared Section Header */
+.ulug-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ulug-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--lightgray);
+  padding-bottom: 0.75rem;
+}
+
+.ulug-section-kicker {
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.ulug-section-title {
+  margin: 0.15rem 0 0 !important;
+  font-family: var(--headerFont);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+
+.ulug-section-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--darkgray);
+}
+
+/* 3. 5 Academic Pillars Bento Grid */
+.ulug-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 0.85rem;
+}
+
+.ulug-pillar-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ulug-pillar-card:hover {
+  border-color: var(--secondary);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.ulug-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ulug-code-badge {
+  font-family: var(--codeFont);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.48rem;
+  border-radius: 6px;
+  border: 1px solid var(--lightgray);
+  background: var(--highlight);
+  color: var(--secondary);
+}
+
+.ulug-pillar-stat-line {
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  color: var(--gray);
+}
+
+.ulug-pillar-title {
+  margin: 0.35rem 0 0.25rem !important;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--dark);
+}
+
+.ulug-pillar-desc {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--darkgray);
+}
+
+.ulug-pillar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.ulug-mini-chip {
+  font-size: 0.7rem;
+  padding: 0.14rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--lightgray);
+  color: var(--darkgray);
+}
+
+.ulug-pillar-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--lightgray);
+}
+
+.ulug-inline-btn {
+  font-family: var(--bodyFont);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--secondary);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ulug-inline-btn:hover {
+  text-decoration: underline;
+}
+
+.ulug-inline-link {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--darkgray);
+  text-decoration: none;
+  background: none !important;
+}
+
+.ulug-inline-link:hover {
+  color: var(--secondary);
+}
+
+/* 4. Docusaurus Faceted Live Catalog */
+.ulug-catalog-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+}
+
+.ulug-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ulug-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+}
+
+.ulug-search-icon {
+  position: absolute;
+  left: 0.7rem;
+  color: var(--gray);
+  pointer-events: none;
+}
+
+.ulug-search-input {
+  width: 100%;
+  font-family: var(--bodyFont);
+  font-size: 0.85rem;
+  padding: 0.52rem 2rem 0.52rem 2.15rem;
+  border-radius: 8px;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+}
+
+.ulug-search-input:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px var(--highlight);
+}
+
+.ulug-search-clear {
+  position: absolute;
+  right: 0.55rem;
+  background: none;
+  border: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gray);
+  cursor: pointer;
+}
+
+.ulug-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  flex: 1 1 auto;
+}
+
+.ulug-filter-btn {
+  font-family: var(--bodyFont);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.36rem 0.68rem;
+  border-radius: 8px;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--darkgray);
+  cursor: pointer;
+  transition: all 0.13s ease;
+}
+
+.ulug-filter-btn:hover {
+  border-color: var(--secondary);
+  color: var(--dark);
+}
+
+.ulug-filter-btn.is-active {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: #ffffff;
+}
+
+.ulug-match-counter {
+  font-family: var(--codeFont);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.ulug-faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.ulug-faculty-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+}
+
+.ulug-faculty-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.ulug-faculty-title {
+  font-family: var(--headerFont);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--dark);
+  text-decoration: none;
+  background: none !important;
+  line-height: 1.3;
+}
+
+.ulug-faculty-title:hover {
+  color: var(--secondary);
+}
+
+.ulug-faculty-summary {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--darkgray);
+  line-height: 1.42;
+}
+
+.ulug-faculty-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-family: var(--codeFont);
+  font-size: 0.68rem;
+  color: var(--gray);
+}
+
+.ulug-dept-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.34rem;
+}
+
+.ulug-dept-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.25rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid var(--lightgray);
+  color: var(--darkgray);
+  text-decoration: none;
+  background: transparent !important;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.ulug-dept-chip:hover {
+  border-color: var(--secondary);
+  background: var(--highlight) !important;
+  color: var(--dark);
+}
+
+.ulug-dept-chip.is-flagship {
+  border-color: color-mix(in srgb, var(--tertiary) 45%, var(--lightgray));
+}
+
+.ulug-dept-chip.is-collapsed-dept {
+  display: none;
+}
+
+.ulug-flag-tag {
+  font-family: var(--codeFont);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--tertiary);
+}
+
+.ulug-card-more-btn {
+  align-self: flex-start;
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--secondary);
+  background: var(--highlight);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.24rem 0.55rem;
+  cursor: pointer;
+}
+
+.ulug-card-more-btn:hover {
+  border-color: var(--secondary);
+}
+
+.ulug-empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  border: 1px dashed var(--lightgray);
+  border-radius: 12px;
+  color: var(--darkgray);
+}
+
+/* 5. Interactive 7-Tier Explorer */
+.ulug-tier-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.ulug-tier-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.58rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--darkgray);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.14s ease;
+}
+
+.ulug-tier-tab:hover {
+  border-color: var(--secondary);
+}
+
+.ulug-tier-tab.is-active {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: #ffffff;
+}
+
+.ulug-tier-tab-code {
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0.9;
+}
+
+.ulug-tier-tab-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ulug-tier-panel {
+  padding: 1.1rem;
+  border-radius: 12px;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+}
+
+.ulug-tier-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ulug-tier-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.ulug-sample-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 9px;
+  border: 1px solid var(--lightgray);
+  text-decoration: none;
+  background: transparent !important;
+  color: var(--dark);
+}
+
+.ulug-sample-link:hover {
+  border-color: var(--secondary);
+  background: var(--highlight) !important;
+}
+
+.ulug-sample-meta {
+  font-family: var(--codeFont);
+  font-size: 0.7rem;
+  color: var(--gray);
+}
+
+/* 6. Illustrated Polymath Tracks */
+.ulug-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.ulug-track-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--lightgray);
+  overflow: hidden;
+  background: var(--light);
+  text-decoration: none !important;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.ulug-track-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--secondary);
+}
+
+.ulug-track-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.ulug-track-body {
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.ulug-track-title {
+  margin: 0 !important;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.ulug-track-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--darkgray);
+  line-height: 1.42;
+}
+
+/* 7. Spotlight Split (Amiral + Code Labs) */
+.ulug-spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.ulug-spotlight-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--lightgray);
+  overflow: hidden;
+  background: var(--light);
+}
+
+.ulug-spotlight-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.ulug-spotlight-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.ulug-lab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.ulug-lab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.48rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--lightgray);
+  text-decoration: none;
+  background: transparent !important;
+  color: var(--dark);
+  font-size: 0.82rem;
+}
+
+.ulug-lab-row:hover {
+  border-color: var(--secondary);
+  background: var(--highlight) !important;
+}
+
+/* 8. Monographs Bento Grid & Extra Accordion */
+.ulug-mono-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ulug-mono-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  text-decoration: none;
+  color: var(--dark);
+}
+
+.ulug-mono-card:hover {
+  border-color: var(--secondary);
+  background: var(--highlight) !important;
+}
+
+.ulug-mono-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--dark);
+}
+
+.ulug-extras-details {
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  background: var(--light);
+}
+
+.ulug-extras-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--dark);
+}
+
+.ulug-extras-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+/* 9. Mental Models & Pantheon Quotes */
+.ulug-models-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.ulug-model-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.78rem;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  text-decoration: none;
+  color: var(--dark);
+}
+
+.ulug-model-card:hover {
+  border-color: var(--secondary);
+}
+
+.ulug-models-grid:not(.is-expanded) .ulug-model-card:nth-child(n + 9) {
+  display: none;
+}
+
+.ulug-quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ulug-quote-card {
+  margin: 0 !important;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  border-left: 3px solid var(--secondary);
+  background: var(--light);
+}
+
+.ulug-quote-card blockquote {
+  margin: 0;
+  border: none;
+  padding: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--dark);
+}
+
+.ulug-quote-card figcaption {
+  margin-top: 0.45rem;
+  font-family: var(--codeFont);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+@media (max-width: 1024px) {
+  .ulug-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ulug-tier-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ulug-tracks-grid,
+  .ulug-mono-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ulug-models-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .ulug-hero,
+  .ulug-faculty-grid,
+  .ulug-spotlight-grid,
+  .ulug-quotes-grid,
+  .ulug-tracks-grid,
+  .ulug-mono-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ulug-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ulug-tier-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ulug-hero {
+    padding: 1.1rem;
+  }
+}

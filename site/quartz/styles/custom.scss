@@ -1,5 +1,26 @@
 @use "./base.scss";
 
+// ULUĞ (UAOS v5.5) Desktop Grid Breathing Room & Typographic Polish
+@media (min-width: 1200px) {
+  .page {
+    max-width: 1620px;
+
+    & > #quartz-body {
+      grid-template-columns: 280px minmax(0, 1fr) 280px;
+      column-gap: 1.5rem;
+    }
+  }
+}
+
+article blockquote.callout {
+  border-radius: 10px;
+}
+
+article pre {
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+}
+
 html {
   scroll-behavior: smooth;
 }

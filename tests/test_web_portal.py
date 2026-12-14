@@ -33,6 +33,12 @@ class TestQuartzInfrastructure(unittest.TestCase):
             "site/quartz/components/Backlinks.tsx",
             "site/quartz/components/Footer.tsx",
             "site/quartz/components/PageTitle.tsx",
+            "site/quartz/components/UlugTopNav.tsx",
+            "site/quartz/components/UlugHomeHero.tsx",
+            "site/quartz/components/scripts/ulugTopNav.inline.ts",
+            "site/quartz/components/scripts/ulugHome.inline.ts",
+            "site/quartz/components/styles/ulugHome.scss",
+            "site/quartz/data/ulugData.ts",
             "site/quartz/styles/custom.scss",
             "site/quartz/static/icon.png",
             ".github/workflows/deploy-pages.yml",
@@ -55,6 +61,12 @@ class TestQuartzInfrastructure(unittest.TestCase):
         self.assertIn("Component.Graph(", layout)
         self.assertIn("Component.Explorer(", layout)
         self.assertIn("Component.Backlinks(", layout)
+        self.assertIn("Component.UlugTopNav(", layout)
+        self.assertIn("Component.UlugHomeHero(", layout)
+
+        comp_barrel = (ROOT / "site" / "quartz" / "components" / "index.ts").read_text(encoding="utf-8")
+        self.assertIn("UlugTopNav", comp_barrel)
+        self.assertIn("UlugHomeHero", comp_barrel)
 
         wf = (ROOT / ".github" / "workflows" / "deploy-pages.yml").read_text(encoding="utf-8")
         self.assertIn("sync_quartz_site.py", wf)
@@ -128,6 +140,20 @@ class TestQuartzArtworksAndVaultSync(unittest.TestCase):
         self.assertEqual(count_notes("06-Polimatik-Rotalar"), 6)
         self.assertEqual(count_notes("07-Kod-Laboratuvarlari"), 5)
         self.assertEqual(count_notes("08-Ek-Alan-Rehberleri"), 12)
+
+        raw_ts = (ROOT / "site" / "quartz" / "data" / "ulugData.ts").read_text(encoding="utf-8")
+        json_start = raw_ts.index("{")
+        json_end = raw_ts.rfind("}") + 1
+        ulug_data = json.loads(raw_ts[json_start:json_end])
+        self.assertEqual(len(ulug_data["pillars"]), 5)
+        self.assertEqual(len(ulug_data["faculties"]), 21)
+        self.assertEqual(sum(len(f["disciplines"]) for f in ulug_data["faculties"]), 374)
+        self.assertEqual(len(ulug_data["tiers"]), 7)
+        self.assertEqual(len(ulug_data["tracks"]), 6)
+        self.assertEqual(len(ulug_data["labs"]), 5)
+        self.assertEqual(len(ulug_data["extra_docs"]), 12)
+        self.assertEqual(len(ulug_data["featured_monographs"]), 12)
+        self.assertEqual(len(ulug_data["mental_models"]), 16)
 
         all_mds = list(self.content_dir.rglob("*.md"))
         self.assertGreaterEqual(len(all_mds), 620)

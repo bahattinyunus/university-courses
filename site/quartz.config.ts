@@ -26,18 +26,18 @@ const config: QuartzConfig = {
       },
       colors: {
         lightMode: {
-          light: "#fcfcfa",
+          light: "#ffffff",
           lightgray: "#e4e4e7",
           gray: "#a1a1aa",
           darkgray: "#3f3f46",
           dark: "#09090b",
-          secondary: "#1d4ed8",
-          tertiary: "#0f766e",
-          highlight: "rgba(29, 78, 216, 0.08)",
+          secondary: "#2563eb",
+          tertiary: "#0d9488",
+          highlight: "rgba(37, 99, 235, 0.08)",
           textHighlight: "#fef08a",
         },
         darkMode: {
-          light: "#0d0f14",
+          light: "#09090b",
           lightgray: "#27272a",
           gray: "#71717a",
           darkgray: "#d4d4d8",
