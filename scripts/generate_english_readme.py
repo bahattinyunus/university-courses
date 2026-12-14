@@ -217,8 +217,9 @@ def generate_english_readme() -> None:
 # 🌌 UNIVERSITY COURSES (UC)
 ### *Universal Academic Operating System & Solopreneur Knowledge Architecture* 🌐🧬🏗️
 
-🇬🇧 **English** · [🇹🇷 Türkçe (Ana Sürüm)](./readme.md) · [🚀 Astro Starlight Portal](https://bahattinyunus.github.io/university-courses/) ([Fallback](./docs/index.html))
+🇬🇧 **English** · [🇹🇷 Türkçe (Ana Sürüm)](./readme.md) · [🚀 Live Astro Starlight Portal](https://bahattinyunus.github.io/university-courses/) ([Fallback](./docs/index.html))
 
+[![Live Portal](https://img.shields.io/badge/LIVE_PORTAL-Astro_Starlight-12b8c4?style=for-the-badge&logo=astro&logoColor=white)](https://bahattinyunus.github.io/university-courses/)
 [![Version](https://img.shields.io/badge/CORE-v5.5--POLYMATH-00A9E0?style=for-the-badge&logo=target)](./)
 [![Architect](https://img.shields.io/badge/ARCHITECT-Bahattin_Yunus_%C3%87etin-D4AF37?style=for-the-badge&logo=codeforces&logoColor=white)](https://github.com/bahattinyunus)
 [![Scope](https://img.shields.io/badge/SCOPE-{total_depts}_Disciplines-18453B?style=for-the-badge&logo=rocket)](./SUMMARY.md)
@@ -267,11 +268,19 @@ Conventional higher education locks learners into narrow vertical silos. UAOS un
 
 ---
 
-## 🌌 Interactive Knowledge Explorer & CLI Quickstart
+## 🌐 Live Astro Starlight Portal & CLI Quickstart
 
-Explore all **{total_containers} containers**, **{total_depts} disciplines**, **{total_tiers} modules**, and **{total_monographs} research monographs** visually in your browser or directly from your terminal:
+<div align="center">
+  <a href="https://bahattinyunus.github.io/university-courses/">
+    <img src="assets/uaos_portal_hero_v6.png" alt="UAOS v5.5 Live Astro Starlight Portal" width="100%" />
+  </a>
+  <sub><i>Live on GitHub Pages via official Astro 7 + Starlight, Pagefind instant search, Expressive Code, and KaTeX math rendering.</i></sub>
+</div>
 
-* **Official Astro Starlight Portal (`site/`):** Published via GitHub Pages from [`site/`](./site/) ([https://bahattinyunus.github.io/university-courses/](https://bahattinyunus.github.io/university-courses/)) with static fallback at [`docs/index.html`](./docs/index.html) and [`docs/.nojekyll`](./docs/.nojekyll).
+Explore all **{total_containers} containers**, **{total_depts} disciplines**, **{total_tiers} modules**, and **{total_monographs} research monographs** online or directly from your terminal:
+
+* **Live Portal:** **[https://bahattinyunus.github.io/university-courses/](https://bahattinyunus.github.io/university-courses/)** ([21 Faculties](https://bahattinyunus.github.io/university-courses/fakulteler/) · [374 Disciplines](https://bahattinyunus.github.io/university-courses/disiplinler/) · [156 Course Modules](https://bahattinyunus.github.io/university-courses/moduller/) · [50 Monographs](https://bahattinyunus.github.io/university-courses/monograflar/) · [6 Polymath Tracks](https://bahattinyunus.github.io/university-courses/rotalar/))
+* **Official Astro Starlight Workspace (`site/`):** Synced automatically via [`scripts/sync_starlight_site.py`](./scripts/sync_starlight_site.py) and deployed by [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml), with static fallback at [`docs/index.html`](./docs/index.html) and [`docs/.nojekyll`](./docs/.nojekyll).
 * **Master Navigation Index:** Browse [`SUMMARY.md`](./SUMMARY.md) or query [`assets/curriculum_index.json`](./assets/curriculum_index.json).
 * **Full Turkish Encyclopedia:** Read the primary Turkish edition at [`readme.md`](./readme.md).
 
