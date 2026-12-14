@@ -6,6 +6,7 @@
   <title>UAOS v5.5 — Evrensel Akademik İşletim Sistemi &amp; Bilgi Portalı</title>
   <meta name="description" content="University Courses (UAOS v5.5): 21 Fakülte, 374 Akademik Disiplin, 2.618 Kademe, 156 Ders Modülü ve 50 Araştırma Monografı için açık kaynak etkileşimli bilgi portalı." />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles/premium.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -29,6 +30,7 @@
         <button class="tab-btn" data-tab="modules" role="tab" aria-selected="false" data-i18n="tabModules">📘 Ders Modülleri</button>
         <button class="tab-btn" data-tab="monographs" role="tab" aria-selected="false" data-i18n="tabMonographs">🔬 Monograflar</button>
         <button class="tab-btn" data-tab="tracks" role="tab" aria-selected="false" data-i18n="tabTracks">🛤️ Rotalar</button>
+        <button class="tab-btn" data-tab="studio" role="tab" aria-selected="false" data-i18n="tabStudio">⏱️ Stüdyo</button>
       </nav>
 
       <div class="header-actions">
@@ -46,6 +48,7 @@
         <button id="lang-toggle" class="icon-btn" type="button" title="Dil Değiştir (TR / EN)">TR</button>
         <button id="theme-toggle" class="icon-btn" type="button" title="Tema Değiştir (Koyu / Açık)">🌙</button>
         <button id="drawer-toggle" class="icon-btn" type="button" title="Akademik Müfettiş Çekmecesi">🧭</button>
+        <button id="btn-open-shortcuts" class="icon-btn" type="button" title="Klavye Kısayolları (?)">?</button>
       </div>
     </header>
 
@@ -111,6 +114,9 @@
 
         <!-- TAB 6: POLYMATH TRACKS -->
         <section id="panel-tracks" class="view-panel"></section>
+
+        <!-- TAB 7: ACADEMIC STUDY STUDIO -->
+        <section id="panel-studio" class="view-panel"></section>
       </div>
 
       <!-- RIGHT INSPECTOR DRAWER -->
@@ -150,10 +156,16 @@
     </div>
   </div>
 
+  <!-- KEYBOARD SHORTCUTS MODAL -->
+  <div id="shortcuts-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Klavye Kısayolları"></div>
+
   <!-- IN-BROWSER MARKDOWN READER MODAL (Quartz + Starlight Reader Pattern) -->
   <div id="reader-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reader-title">
     <div class="reader-dialog">
-      <div class="reader-progress-track"><div id="reader-progress-bar" class="reader-progress-bar"></div></div>
+      <div class="reader-progress-track">
+        <div id="reader-progress-bar" class="reader-progress-bar"></div>
+        <div id="reader-progress-fill" class="reader-progress-fill" style="width:0%"></div>
+      </div>
       <header class="reader-header">
         <div class="reader-meta">
           <span id="reader-badge" class="badge-cyan">MODÜL</span>
@@ -161,6 +173,11 @@
           <div id="reader-subtitle" class="reader-subtitle"></div>
         </div>
         <div class="reader-actions">
+          <div class="reader-font-controls" role="group" aria-label="Yazı Boyutu ve Yazdırma">
+            <button id="reader-font-dec" class="icon-btn" type="button" title="Yazı Boyutunu Küçült">A-</button>
+            <button id="reader-font-inc" class="icon-btn" type="button" title="Yazı Boyutunu Büyüt">A+</button>
+            <button id="reader-print-btn" class="icon-btn" type="button" title="Yazdır / PDF">🖨️</button>
+          </div>
           <button id="reader-toggle-done" class="btn-link" type="button">☐ Tamamlandı İşaretle</button>
           <button id="reader-inspect-dept" class="btn-link" type="button">🧭 Disiplini İncele</button>
           <a id="reader-github-link" class="btn-link gold" href="#" target="_blank" rel="noopener">🔗 GitHub</a>
@@ -168,13 +185,19 @@
         </div>
       </header>
       <div class="reader-layout">
-        <aside id="reader-toc" class="reader-toc" aria-label="İçindekiler"></aside>
+        <aside id="reader-toc" class="reader-toc" aria-label="İçindekiler"><div id="reader-toc-mount"></div></aside>
         <article id="reader-content" class="reader-content"></article>
       </div>
     </div>
   </div>
 
   <script id="uaos-data" type="application/json">__CURRICULUM_JSON__</script>
+  <script src="./modules/ux_polish.js"></script>
+  <script src="./modules/hero_canvas.js"></script>
+  <script src="./modules/reader_pro.js"></script>
+  <script src="./modules/quiz_arena.js"></script>
+  <script src="./modules/comparator.js"></script>
+  <script src="./modules/study_studio.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

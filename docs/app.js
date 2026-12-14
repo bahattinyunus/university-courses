@@ -80,6 +80,7 @@
       tabModules: "📘 Ders Modülleri",
       tabMonographs: "🔬 Monograflar",
       tabTracks: "🛤️ Rotalar",
+      tabStudio: "⏱️ Stüdyo",
       cmdHint: "Hızlı Ara…",
       resetFilters: "Sıfırla",
       inspectorKicker: "Akademik Müfettiş",
@@ -99,6 +100,7 @@
       tabModules: "📘 Course Modules",
       tabMonographs: "🔬 Monographs",
       tabTracks: "🛤️ Polymath Tracks",
+      tabStudio: "⏱️ Studio",
       cmdHint: "Quick Search…",
       resetFilters: "Reset",
       inspectorKicker: "Academic Inspector",
@@ -298,6 +300,12 @@
     progressPillText.textContent = `${st.count} / ${st.total}`;
   }
 
+  function toast(msg, kind) {
+    if (window.UAOSUX && typeof window.UAOSUX.toast === "function") {
+      window.UAOSUX.toast(msg, kind || "info");
+    }
+  }
+
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
@@ -419,6 +427,24 @@
 
     const galleryItems = [
       {
+        img: "./assets/uaos_study_sanctuary.png",
+        title: en ? "Deep Work Study Studio & Quiz Arena" : "Derin Çalışma Stüdyosu & Sınav Arenası",
+        desc: en ? "Pomodoro focus rings, Markdown scratchpad, SM-2 flashcards, and discipline comparator." : "Pomodoro kronometresi, Markdown defteri, aktif hatırlama kartları ve disiplin karşılaştırıcı.",
+        tab: "studio",
+      },
+      {
+        img: "./assets/uaos_constellation_nebula.png",
+        title: en ? "21-Faculty Constellation Graph" : "21 Fakülte Takımyıldız Grafiği",
+        desc: en ? "Polar orbital atlas connecting 374 academic disciplines across 6 polymath tracks." : "374 akademik disiplini 6 polimatik rota boyunca bağlayan göksel bilgi grafiği.",
+        tab: "graph",
+      },
+      {
+        img: "./assets/uaos_research_library.png",
+        title: en ? "156 Course Modules & Reader Pro" : "156 Ders Modülü & Okuyucu Pro",
+        desc: en ? "Offline math formulas, interactive Mermaid diagrams, collapsible TOC, and clean PDF print." : "Çevrimdışı matematik formülleri, Mermaid diyagramları, akıllı içindekiler ve PDF çıktısı.",
+        tab: "modules",
+      },
+      {
         img: "./assets/uaos_discipline_matrix.jpg",
         title: en ? "Universal Discipline Matrix" : "Evrensel Disiplin Matrisi",
         desc: en ? "21 faculties & 374 academic disciplines unified under one 7-tier protocol." : "21 fakülte ve 374 disiplini tek 7-kademeli arayüzde birleştiren göksel atlas.",
@@ -435,24 +461,6 @@
         title: en ? "6 Interdisciplinary Polymath Tracks" : "6 Polimatik Öğrenme Rotası",
         desc: en ? "Cross-faculty constellations from AI & Aerospace to Longevity & FinTech." : "Yapay zeka ve uzaydan longevity ve fintek'e fakülteler arası sentez rotaları.",
         tab: "tracks",
-      },
-      {
-        img: "./assets/uaos_mental_models.jpg",
-        title: en ? "16 Polymath Mental Models" : "16 Polimatik Zihinsel Model",
-        desc: en ? "First Principles, Bayesian Updating, Antifragility & Systems Thinking." : "İlk İlkeler, Bayesci Güncelleme, Antikırılganlık ve Sistem Düşüncesi.",
-        tab: "showcase",
-      },
-      {
-        img: "./assets/uaos_polymath_pantheon.jpg",
-        title: en ? "The Polymath Pantheon" : "Büyük Düşünürler Panteonu",
-        desc: en ? "Timeless wisdom bridging Golden Age scholars, Renaissance, and modern science." : "Altın Çağ bilginleri, Rönesans ve modern bilimi birleştiren epistemik miras.",
-        tab: "showcase",
-      },
-      {
-        img: "./assets/uaos_cognitive_leverage.jpg",
-        title: en ? "Cognitive Leverage & Deep Work" : "Bilişsel Kaldıraç & Derin Çalışma",
-        desc: en ? "Zettelkasten, Feynman synthesis, and zero-marginal-cost creation." : "Zettelkasten ağı, Feynman sentezi ve sıfır marjinal maliyetli üretim.",
-        tab: "modules",
       },
     ];
 
@@ -483,6 +491,7 @@
 
             <div class="hero-ctas">
               <button class="cta-btn primary" type="button" data-go-tab="graph">🌌 ${en ? "Explore Knowledge Graph" : "Bilgi Grafiğini Başlat"}</button>
+              <button class="cta-btn" type="button" data-go-tab="studio">⏱️ ${en ? "Study Studio & Quiz" : "Çalışma Stüdyosu"}</button>
               <button class="cta-btn" type="button" data-go-tab="modules">📘 ${en ? "156 Course Modules" : "156 Ders Modülünü Keşfet"}</button>
               <button class="cta-btn gold" type="button" data-go-tab="monographs">🔬 ${en ? "50 Master Monographs" : "50 Master Monograf"}</button>
               <button class="cta-btn" type="button" data-read-path="readme.md" data-read-title="UAOS Ana Ansiklopedi (readme.md)">📖 ${en ? "Read Encyclopedia" : "Ana Ansiklopediyi Oku"}</button>
@@ -492,7 +501,7 @@
               ${kpis
                 .map(
                   (k) => `<div class="hero-kpi ${k.cls}">
-                    <div class="hero-kpi-val">${escapeHtml(k.val)}</div>
+                    <div class="hero-kpi-val hero-stat-val" data-target="${escapeHtml(k.val)}">${escapeHtml(k.val)}</div>
                     <div class="hero-kpi-lbl">${escapeHtml(k.lbl)}</div>
                   </div>`
                 )
@@ -501,7 +510,7 @@
           </div>
 
           <div class="hero-art-frame">
-            <img src="./assets/uaos_hero_banner.png" alt="UAOS v5.5 Cosmic Observatory" />
+            <img src="./assets/uaos_portal_hero_v6.png" alt="UAOS v5.5 Cosmic Observatory" />
             <div class="hero-art-caption">
               <span>✦ 21/21 ${en ? "Full 7-Tier Faculty Coverage" : "Fakültede 7/7 Tam Müfredat"}</span>
               <span class="badge-gold">MIT Open Source</span>
@@ -527,6 +536,8 @@
           </div>
           <div class="progress-actions">
             <button class="btn-link" id="btn-export-progress" type="button">⬇ ${en ? "Export JSON" : "Dışa Aktar"}</button>
+            <button class="btn-link" id="btn-import-progress" type="button">⬆ ${en ? "Import JSON" : "İçe Aktar"}</button>
+            <input id="input-import-progress" type="file" accept="application/json,.json" hidden />
             <button class="btn-link" id="btn-reset-progress" type="button">↺ ${en ? "Reset" : "Sıfırla"}</button>
           </div>
         </section>
@@ -668,6 +679,16 @@
         </footer>
       </div>
     `;
+
+    const heroCard = panel.querySelector(".hero-card");
+    if (heroCard && window.UAOSHeroCanvas) {
+      if (typeof window.UAOSHeroCanvas.mount === "function") {
+        window.UAOSHeroCanvas.mount(heroCard, () => state.theme);
+      }
+      if (typeof window.UAOSHeroCanvas.animateCounters === "function") {
+        window.UAOSHeroCanvas.animateCounters(heroCard);
+      }
+    }
   }
 
   // ------------------------------------------------------------------
@@ -1948,15 +1969,26 @@
 
     const parsed = renderMarkdownToHtml(rawMd);
     readerContent.innerHTML = parsed.html;
-    readerToc.innerHTML =
-      `<div class="reader-toc-title">İçindekiler</div>` +
-      (parsed.toc.length
-        ? parsed.toc
-            .map(
-              (item) => `<a class="reader-toc-link lvl-${item.lvl}" href="#${escapeHtml(item.id)}" data-toc-target="${escapeHtml(item.id)}">${escapeHtml(item.text)}</a>`
-            )
-            .join("")
-        : `<span style="font-size:0.75rem; color:var(--text-muted)">Alt başlık yok</span>`);
+
+    if (window.UAOSReaderPro && typeof window.UAOSReaderPro.enhance === "function") {
+      readerToc.innerHTML = `<div id="reader-toc-mount"></div>`;
+      window.UAOSReaderPro.enhance(readerContent, {
+        state,
+        escapeHtml,
+        toast,
+        containerEl: readerContent,
+      });
+    } else {
+      readerToc.innerHTML =
+        `<div class="reader-toc-title">İçindekiler</div>` +
+        (parsed.toc.length
+          ? parsed.toc
+              .map(
+                (item) => `<a class="reader-toc-link lvl-${item.lvl}" href="#${escapeHtml(item.id)}" data-toc-target="${escapeHtml(item.id)}">${escapeHtml(item.text)}</a>`
+              )
+              .join("")
+          : `<span style="font-size:0.75rem; color:var(--text-muted)">Alt başlık yok</span>`);
+    }
   }
 
   function closeReader() {
@@ -1967,6 +1999,22 @@
   // ------------------------------------------------------------------
   // NAVIGATION & DISPATCH
   // ------------------------------------------------------------------
+  function renderStudioView() {
+    const panel = document.getElementById("panel-studio");
+    if (!panel) return;
+    if (window.UAOSStudyStudio && typeof window.UAOSStudyStudio.render === "function") {
+      const completedIds = new Set(Object.keys(state.doneMap).filter((k) => state.doneMap[k]));
+      window.UAOSStudyStudio.render(panel, {
+        DATA,
+        state: { ...state, completedIds },
+        escapeHtml,
+        toast,
+        switchTab,
+        openReader,
+      });
+    }
+  }
+
   function renderCurrentTab() {
     if (state.activeTab === "showcase") renderShowcaseView();
     else if (state.activeTab === "graph") drawGraph();
@@ -1974,9 +2022,13 @@
     else if (state.activeTab === "modules") renderModulesView();
     else if (state.activeTab === "monographs") renderMonographsView();
     else if (state.activeTab === "tracks") renderTracksView();
+    else if (state.activeTab === "studio") renderStudioView();
   }
 
   function switchTab(tabName) {
+    if (tabName !== "showcase" && window.UAOSHeroCanvas && typeof window.UAOSHeroCanvas.destroy === "function") {
+      window.UAOSHeroCanvas.destroy();
+    }
     state.activeTab = tabName;
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       const active = btn.dataset.tab === tabName;
@@ -2268,6 +2320,12 @@
       a.download = "uaos-progress.json";
       a.click();
       URL.revokeObjectURL(a.href);
+      toast(state.lang === "en" ? "Progress exported as JSON." : "İlerleme JSON olarak indirildi.", "success");
+      return;
+    }
+    if (ev.target.closest("#btn-import-progress")) {
+      const fileInput = document.getElementById("input-import-progress");
+      if (fileInput) fileInput.click();
       return;
     }
     if (ev.target.closest("#btn-reset-progress")) {
@@ -2400,10 +2458,61 @@
     if (state.activeTab === "graph") resizeCanvas();
   });
 
+  // Import JSON progress handler
+  document.addEventListener("change", (ev) => {
+    const fileInput = ev.target && ev.target.id === "input-import-progress" ? ev.target : null;
+    if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        const doneObj = parsed && typeof parsed.done === "object" && parsed.done ? parsed.done : {};
+        let merged = 0;
+        Object.keys(doneObj).forEach((k) => {
+          if (doneObj[k] === true && typeof k === "string" && k.length < 300) {
+            state.doneMap[k] = true;
+            merged += 1;
+          }
+        });
+        saveProgress(state.doneMap);
+        updateProgressUI();
+        renderCurrentTab();
+        toast(
+          state.lang === "en"
+            ? `Imported ${merged} completed items.`
+            : `${merged} tamamlanan öğe içe aktarıldı.`,
+          "success"
+        );
+      } catch (_err) {
+        toast(
+          state.lang === "en" ? "Invalid JSON progress file." : "Geçersiz JSON ilerleme dosyası.",
+          "warn"
+        );
+      }
+      fileInput.value = "";
+    };
+    reader.readAsText(fileInput.files[0]);
+  });
+
   // Boot
   applyTheme(state.theme);
   applyLang(state.lang);
   renderGraphTrackBar();
   setDrawerOpen(false);
   switchTab("showcase");
+
+  if (window.UAOSUX && typeof window.UAOSUX.init === "function") {
+    window.UAOSUX.init({
+      state,
+      switchTab,
+      toggleTheme: () => applyTheme(state.theme === "dark" ? "light" : "dark"),
+      toggleLang: () => applyLang(state.lang === "tr" ? "en" : "tr"),
+      openCmdModal: openCmdPalette,
+      closeModals: () => {
+        if (state.cmdOpen) closeCmdPalette();
+        if (!readerModal.classList.contains("hidden")) closeReader();
+        if (state.drawerOpen) setDrawerOpen(false);
+      },
+    });
+  }
 })();

@@ -31,6 +31,10 @@ REPO_URL = "https://github.com/bahattinyunus/university-courses"
 
 WEB_ASSETS = [
     "uaos_hero_banner.png",
+    "uaos_portal_hero_v6.png",
+    "uaos_study_sanctuary.png",
+    "uaos_constellation_nebula.png",
+    "uaos_research_library.png",
     "uaos_discipline_matrix.jpg",
     "uaos_monographs_lab.jpg",
     "uaos_learning_tracks.jpg",
@@ -448,6 +452,38 @@ def _sync_web_assets() -> int:
     return copied
 
 
+def _write_bytes_if_changed(path: str, data: bytes) -> bool:
+    """Write raw bytes deterministically only when missing or content differs."""
+    if os.path.isfile(path):
+        with open(path, "rb") as fh:
+            if fh.read() == data:
+                return False
+    with open(path, "wb") as fh:
+        fh.write(data)
+    return True
+
+
+def _sync_template_subdir(subdir_name: str, ext: str) -> int:
+    """Deterministically mirror static sub-assets (styles/*.css, modules/*.js) into docs/."""
+    src_dir = os.path.join(TEMPLATES_DIR, subdir_name)
+    dst_dir = os.path.join(DOCS_DIR, subdir_name)
+    if not os.path.isdir(src_dir):
+        return 0
+    os.makedirs(dst_dir, exist_ok=True)
+    copied = 0
+    for filename in sorted(os.listdir(src_dir)):
+        if not filename.endswith(ext):
+            continue
+        src_path = os.path.join(src_dir, filename)
+        if not os.path.isfile(src_path):
+            continue
+        with open(src_path, "rb") as sf:
+            src_bytes = sf.read()
+        if _write_bytes_if_changed(os.path.join(dst_dir, filename), src_bytes):
+            copied += 1
+    return copied
+
+
 def _write_if_changed(path: str, content: str) -> None:
     """Write UTF-8 LF text deterministically only when missing or content differs."""
     existing = None
@@ -476,6 +512,8 @@ def generate_knowledge_explorer() -> str:
 
     os.makedirs(DOCS_DIR, exist_ok=True)
     _sync_web_assets()
+    _sync_template_subdir("styles", ".css")
+    _sync_template_subdir("modules", ".js")
     _write_if_changed(os.path.join(DOCS_DIR, "styles.css"), styles_content)
     _write_if_changed(os.path.join(DOCS_DIR, "app.js"), app_content)
     _write_if_changed(OUTPUT_PATH, html_output)
