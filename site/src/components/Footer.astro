@@ -2,42 +2,472 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const footerSvg = `${baseUrl}assets/arat-dynamics-footer.svg`;
+const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
 ---
 
 <Default><slot /></Default>
 
-<div class="uaos-arat-footer">
-  <a
-    href="https://github.com/ARAT-DYNAMICS"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Arat Dynamics"
-  >
-    <img
-      class="uaos-arat-footer-banner"
-      src={footerSvg}
-      alt="University Courses (UAOS) — Arat Dynamics"
-      loading="lazy"
-    />
-  </a>
-  <div class="uaos-arat-footer-meta">
-    <a href="https://github.com/ARAT-DYNAMICS" target="_blank" rel="noopener noreferrer">
-      <strong>Arat Dynamics</strong>
-    </a>
-    <span aria-hidden="true">·</span>
-    <a href="https://github.com/bahattinyunus" target="_blank" rel="noopener noreferrer">
-      <strong>Bahattin Yunus ÇETİN</strong>
-    </a>
-    <span aria-hidden="true">·</span>
-    <span>MIT License · UAOS v5.5</span>
-    <span aria-hidden="true">·</span>
-    <a
-      href="https://github.com/bahattinyunus/university-courses"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      GitHub Repository
-    </a>
+<footer class="uaos-footer not-content" aria-label="UAOS & Arat Dynamics Alt Bilgi">
+  <div class="uaos-footer-glow" aria-hidden="true"></div>
+
+  <div class="uaos-footer-inner">
+    <div class="uaos-footer-grid">
+      <!-- Column 1: Brand & Observatory Crest -->
+      <div class="uaos-footer-brand">
+        <a class="uaos-footer-logo" href={u('')}>
+          <svg
+            class="uaos-crest"
+            width="42"
+            height="42"
+            viewBox="0 0 42 42"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle cx="21" cy="21" r="19" stroke="url(#uaosCrestRing)" stroke-width="1.4" />
+            <ellipse
+              cx="21"
+              cy="21"
+              rx="15"
+              ry="7"
+              transform="rotate(-28 21 21)"
+              stroke="#12b8c4"
+              stroke-width="1.2"
+              stroke-opacity="0.85"
+            />
+            <ellipse
+              cx="21"
+              cy="21"
+              rx="15"
+              ry="7"
+              transform="rotate(28 21 21)"
+              stroke="#d4af37"
+              stroke-width="1.2"
+              stroke-opacity="0.85"
+            />
+            <polygon points="21,11 26,21 21,31 16,21" stroke="#d4af37" stroke-width="1.2" fill="rgba(212,175,55,0.14)" />
+            <circle cx="21" cy="21" r="3" fill="#9ceef4" />
+            <circle cx="34" cy="13" r="1.6" fill="#d4af37" />
+            <circle cx="8" cy="29" r="1.6" fill="#12b8c4" />
+            <defs>
+              <linearGradient id="uaosCrestRing" x1="2" y1="2" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#12b8c4" />
+                <stop offset="0.55" stop-color="#d4af37" />
+                <stop offset="1" stop-color="#12b8c4" stop-opacity="0.4" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="uaos-brand-text">
+            <div class="uaos-brand-row">
+              <strong>UAOS v5.5</strong>
+              <span class="uaos-arat-pill">ARAT DYNAMICS</span>
+            </div>
+            <span class="uaos-brand-sub">Evrensel Akademik İşletim Sistemi</span>
+          </div>
+        </a>
+
+        <p class="uaos-footer-desc">
+          21 fakülte, 374 akademik bölüm, 156 ders modülü ve 50 sınır araştırma monografını tek 7-kademeli açık kaynak bilgi mimarisinde birleştirir.
+        </p>
+
+        <div class="uaos-status-row">
+          <span class="uaos-status-pill">
+            <span class="uaos-status-dot" aria-hidden="true"></span>
+            GitHub Pages · Canlı
+          </span>
+          <span class="uaos-version-pill">MIT Açık Kaynak</span>
+        </div>
+      </div>
+
+      <!-- Column 2: Explore -->
+      <nav class="uaos-footer-col" aria-label="Keşfet">
+        <h3 class="uaos-footer-heading">Keşfet</h3>
+        <ul>
+          <li><a href={u('genel-bakis/')}>UAOS Mimarisi &amp; 7 Kademe</a></li>
+          <li><a href={u('fakulteler/')}>21 Tematik Fakülte</a></li>
+          <li><a href={u('bolumler/')}>374 Akademik Bölüm</a></li>
+          <li><a href={u('amiral/')}>26 Amiral Bölüm (7/7)</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 3: Depth & Synthesis -->
+      <nav class="uaos-footer-col" aria-label="Derinlik ve Sentez">
+        <h3 class="uaos-footer-heading">Derinlik &amp; Sentez</h3>
+        <ul>
+          <li><a href={u('moduller/')}>156 Ders Modülü</a></li>
+          <li><a href={u('monograflar/')}>50 Araştırma Monografı</a></li>
+          <li><a href={u('rotalar/')}>6 Polimatik Rota</a></li>
+          <li><a href={u('zihinsel-modeller/')}>16 Zihinsel Model &amp; Panteon</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 4: Ecosystem -->
+      <div class="uaos-footer-col">
+        <h3 class="uaos-footer-heading">Ekosistem</h3>
+        <ul>
+          <li>
+            <a href="https://github.com/ARAT-DYNAMICS" target="_blank" rel="noopener noreferrer">
+              Arat Dynamics ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/bahattinyunus" target="_blank" rel="noopener noreferrer">
+              Bahattin Yunus ÇETİN ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/bahattinyunus/university-courses"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Deposu ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/bahattinyunus/university-courses/blob/main/LICENSE"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              MIT Lisansı ↗
+            </a>
+          </li>
+        </ul>
+
+        <button id="uaos-back-to-top" class="uaos-top-btn" type="button">
+          <span aria-hidden="true">↑</span> Yukarı Çık
+        </button>
+      </div>
+    </div>
+
+    <div class="uaos-footer-bottom">
+      <p class="uaos-copyright">
+        © 2024–2026 <strong>University Courses (UAOS)</strong> ·{' '}
+        <a href="https://github.com/ARAT-DYNAMICS" target="_blank" rel="noopener noreferrer">Arat Dynamics</a>{' '}
+        tarafından açık bilim için tasarlandı.
+      </p>
+      <div class="uaos-tech-pills" aria-label="Altyapı Teknolojileri">
+        <span>Astro Starlight</span>
+        <span>Pagefind</span>
+        <span>KaTeX</span>
+        <span>MIT</span>
+      </div>
+    </div>
   </div>
-</div>
+</footer>
+
+<script>
+  (() => {
+    const btn = document.getElementById('uaos-back-to-top');
+    btn?.addEventListener('click', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  })();
+</script>
+
+<style>
+  .uaos-footer {
+    position: relative;
+    margin-top: 3rem;
+    border-radius: 1.1rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background:
+      radial-gradient(circle at 12% 0%, rgba(18, 184, 196, 0.12), transparent 46%),
+      radial-gradient(circle at 88% 100%, rgba(212, 175, 55, 0.11), transparent 46%),
+      radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+      var(--sl-color-gray-6);
+    background-size: 100% 100%, 100% 100%, 22px 22px, 100% 100%;
+    overflow: hidden;
+  }
+
+  .uaos-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--sl-color-accent) 28%,
+      var(--uaos-gold) 72%,
+      transparent 100%
+    );
+  }
+
+  .uaos-footer-glow {
+    position: absolute;
+    inset: -40px auto auto 50%;
+    width: 340px;
+    height: 80px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(18, 184, 196, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+
+  .uaos-footer-inner {
+    position: relative;
+    padding: 2.25rem 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .uaos-footer-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* Brand column */
+  .uaos-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .uaos-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  .uaos-crest {
+    flex: 0 0 auto;
+    filter: drop-shadow(0 0 10px rgba(18, 184, 196, 0.28));
+    transition: transform 0.35s ease;
+  }
+
+  .uaos-footer-logo:hover .uaos-crest {
+    transform: rotate(18deg) scale(1.04);
+  }
+
+  .uaos-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .uaos-brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .uaos-brand-row strong {
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--sl-color-white);
+  }
+
+  .uaos-arat-pill {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    padding: 0.18rem 0.52rem;
+    border-radius: 999px;
+    color: var(--uaos-gold);
+    border: 1px solid color-mix(in srgb, var(--uaos-gold) 50%, transparent);
+    background: color-mix(in srgb, var(--uaos-gold) 12%, transparent);
+  }
+
+  .uaos-brand-sub {
+    font-size: 0.78rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .uaos-footer-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--sl-color-gray-2);
+    max-width: 40ch;
+  }
+
+  .uaos-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .uaos-status-pill,
+  .uaos-version-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 0.24rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-hairline-light);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-1);
+  }
+
+  .uaos-status-dot {
+    width: 0.46rem;
+    height: 0.46rem;
+    border-radius: 999px;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+  }
+
+  /* Navigation columns */
+  .uaos-footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .uaos-footer-heading {
+    margin: 0;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--uaos-gold);
+  }
+
+  .uaos-footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+
+  .uaos-footer-col a {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  .uaos-footer-col a:hover {
+    color: var(--sl-color-accent-high);
+    transform: translateX(2px);
+  }
+
+  .uaos-top-btn {
+    margin-top: 0.55rem;
+    width: fit-content;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.82rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .uaos-top-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 6px 18px rgba(18, 184, 196, 0.2);
+  }
+
+  /* Bottom bar */
+  .uaos-footer-bottom {
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .uaos-copyright {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .uaos-copyright strong {
+    color: var(--sl-color-gray-1);
+  }
+
+  .uaos-copyright a {
+    color: var(--uaos-gold);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .uaos-copyright a:hover {
+    text-decoration: underline;
+  }
+
+  .uaos-tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+  }
+
+  .uaos-tech-pills span {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.16rem 0.5rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
+  }
+
+  /* Light theme polish */
+  :global([data-theme='light']) .uaos-footer {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(12, 116, 137, 0.08), transparent 46%),
+      radial-gradient(circle at 88% 100%, rgba(138, 100, 8, 0.08), transparent 46%),
+      radial-gradient(rgba(100, 116, 139, 0.14) 1px, transparent 1px),
+      var(--sl-color-gray-6);
+    background-size: 100% 100%, 100% 100%, 22px 22px, 100% 100%;
+  }
+
+  @media (max-width: 960px) {
+    .uaos-footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem;
+    }
+
+    .uaos-footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .uaos-footer-inner {
+      padding: 1.6rem 1.25rem 1.25rem;
+    }
+
+    .uaos-footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+
+    .uaos-footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uaos-crest,
+    .uaos-footer-col a,
+    .uaos-top-btn {
+      transition: none;
+    }
+  }
+</style>
