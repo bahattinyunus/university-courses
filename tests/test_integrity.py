@@ -172,17 +172,27 @@ class TestRepositoryIntegrity(unittest.TestCase):
             '"slug"' in html_content
             and '"container"' in html_content
             and '"course_modules"' in html_content
+            and '"mental_models"' in html_content
             and ('"research_papers"' in html_content or '"tiers"' in html_content)
         )
         self.assertTrue(
             has_embedded_json,
             "docs/index.html does not appear to embed enriched v5.5 curriculum JSON data.",
         )
-        self.assertIn(
-            'id="panel-modules"',
-            html_content,
-            "docs/index.html must include the Course Modules explorer tab (#panel-modules).",
-        )
+        for marker in ('id="panel-showcase"', 'id="panel-modules"', 'id="cmd-modal"', 'id="reader-modal"'):
+            self.assertIn(
+                marker,
+                html_content,
+                f"docs/index.html must include {marker}.",
+            )
+        for asset_rel in (
+            "docs/styles.css",
+            "docs/app.js",
+            "docs/assets/uaos_hero_banner.png",
+            "docs/assets/arat-dynamics-footer.svg",
+        ):
+            abs_asset = os.path.join(ROOT_DIR, asset_rel)
+            self.assertTrue(os.path.isfile(abs_asset) and os.path.getsize(abs_asset) > 0, f"Missing web asset: {asset_rel}")
         self.assertNotIn(
             "../README.md",
             html_content,

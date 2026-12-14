@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UAOS v5.5 — Evrensel Akademik İşletim Sistemi &amp; Bilgi Portalı</title>
+  <meta name="description" content="University Courses (UAOS v5.5): 21 Fakülte, 374 Akademik Disiplin, 2.618 Kademe, 156 Ders Modülü ve 50 Araştırma Monografı için açık kaynak etkileşimli bilgi portalı." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER (Starlight + UAOS Observatory Chrome) -->
+    <header class="topbar">
+      <div class="brand" role="button" tabindex="0" id="brand-home" title="Vitrin'e Dön">
+        <div class="brand-emblem" aria-hidden="true">🌌</div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 class="brand-title"><span>UAOS</span> <span class="ver-pill">v5.5</span></h1>
+            <span class="brand-tag" data-i18n="brandTag">Evrensel Akademik İşletim Sistemi</span>
+          </div>
+          <p class="brand-subtitle" data-i18n="brandSub">21 Fakülte · 374 Disiplin · 156 Ders Modülü · 50 Araştırma Monografı</p>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Ana Görünümler">
+        <button class="tab-btn active" data-tab="showcase" role="tab" aria-selected="true" data-i18n="tabShowcase">🏛️ Vitrin</button>
+        <button class="tab-btn" data-tab="graph" role="tab" aria-selected="false" data-i18n="tabGraph">🌌 Bilgi Grafiği</button>
+        <button class="tab-btn" data-tab="matrix" role="tab" aria-selected="false" data-i18n="tabMatrix">📚 Disiplin Matrisi</button>
+        <button class="tab-btn" data-tab="modules" role="tab" aria-selected="false" data-i18n="tabModules">📘 Ders Modülleri</button>
+        <button class="tab-btn" data-tab="monographs" role="tab" aria-selected="false" data-i18n="tabMonographs">🔬 Monograflar</button>
+        <button class="tab-btn" data-tab="tracks" role="tab" aria-selected="false" data-i18n="tabTracks">🛤️ Rotalar</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-open-cmd" class="cmd-trigger" type="button" title="Hızlı Komut &amp; Arama (Ctrl+K / /)">
+          <span>🔍</span>
+          <span class="cmd-placeholder" data-i18n="cmdHint">Ara…</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button id="progress-pill" class="action-pill gold" type="button" title="Polimatik İlerleme Profili">
+          <span>✦</span>
+          <span id="progress-pill-text">0 / 206</span>
+        </button>
+
+        <button id="lang-toggle" class="icon-btn" type="button" title="Dil Değiştir (TR / EN)">TR</button>
+        <button id="theme-toggle" class="icon-btn" type="button" title="Tema Değiştir (Koyu / Açık)">🌙</button>
+        <button id="drawer-toggle" class="icon-btn" type="button" title="Akademik Müfettiş Çekmecesi">🧭</button>
+      </div>
+    </header>
+
+    <!-- CONTEXTUAL FILTER STRIP (visible on Matrix / Modules / Monographs / Graph) -->
+    <section id="controls-strip" class="controls-strip hidden">
+      <div class="controls-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="search-input" class="search-input" type="search" placeholder="Disiplin, fakülte, ders modülü veya monograf ara... (Kısayol: /)" autocomplete="off" />
+          <button id="search-clear" class="search-clear" type="button" title="Aramayı Temizle">×</button>
+        </div>
+        <div class="filter-meta">
+          <span id="match-badge" class="match-badge"></span>
+          <button id="btn-reset-filters" class="icon-btn" type="button" data-i18n="resetFilters">Sıfırla</button>
+        </div>
+      </div>
+      <div class="faculty-pills" id="faculty-pills" aria-label="Fakülte Filtreleri"></div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <div class="stage">
+        <!-- TAB 1: MONUMENTAL SHOWCASE LANDING -->
+        <section id="panel-showcase" class="view-panel active"></section>
+
+        <!-- TAB 2: CONSTELLATION GRAPH -->
+        <section id="panel-graph" class="view-panel graph-panel">
+          <div class="graph-hud-top">
+            <div class="track-overlay-bar" id="graph-track-bar" aria-label="Polimatik Rota Katmanları"></div>
+            <div class="graph-zoom-controls">
+              <button id="btn-monograph-halo" class="icon-btn active" type="button" title="Monograflı Disiplinleri Vurgula">✦ Monograf</button>
+              <button id="btn-zoom-in" class="icon-btn" type="button" title="Yakınlaştır">+</button>
+              <button id="btn-zoom-out" class="icon-btn" type="button" title="Uzaklaştır">−</button>
+              <button id="btn-zoom-reset" class="icon-btn" type="button" title="Görünümü Sıfırla">Sıfırla</button>
+            </div>
+          </div>
+
+          <canvas id="graph-canvas"></canvas>
+          <div id="graph-tooltip" class="graph-tooltip"></div>
+
+          <div class="graph-hud-bottom">
+            <div class="graph-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#eef2ff; box-shadow:0 0 8px #12d6df"></span> UAOS Core</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#12d6df"></span> <span data-i18n="legFac">Fakülte (21)</span></span>
+              <span class="legend-item"><span class="legend-dot" style="background:#6e7fa0"></span> <span data-i18n="legDisc">Disiplin Yıldızı</span></span>
+              <span class="legend-item"><span class="legend-dot" style="background:#d4af37; box-shadow:0 0 8px #d4af37"></span> <span data-i18n="legMono">Monograflı</span></span>
+              <span class="legend-item"><span class="legend-dot" style="background:transparent; border:2px solid #12d6df"></span> <span data-i18n="legFull">7/7 Tam Müfredat</span></span>
+              <span class="legend-item"><span class="legend-dot" style="background:#34d399"></span> <span data-i18n="legDone">Tamamlandı</span></span>
+              <span class="legend-item"><span style="color:#d4af37;font-weight:700">━━</span> <span data-i18n="legTrack">Polimatik Rota</span></span>
+            </div>
+            <div id="track-banner" class="track-banner"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: DISCIPLINE MATRIX -->
+        <section id="panel-matrix" class="view-panel"></section>
+
+        <!-- TAB 4: COURSE MODULES -->
+        <section id="panel-modules" class="view-panel"></section>
+
+        <!-- TAB 5: RESEARCH MONOGRAPHS -->
+        <section id="panel-monographs" class="view-panel"></section>
+
+        <!-- TAB 6: POLYMATH TRACKS -->
+        <section id="panel-tracks" class="view-panel"></section>
+      </div>
+
+      <!-- RIGHT INSPECTOR DRAWER -->
+      <aside id="inspector" class="inspector collapsed" aria-label="Akademik Müfettiş Çekmecesi">
+        <div class="inspector-header">
+          <div>
+            <div class="inspector-kicker" data-i18n="inspectorKicker">Akademik Müfettiş</div>
+          </div>
+          <button id="inspector-close" class="icon-btn" type="button" title="Paneli Kapat">✕</button>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL (Quartz ⌘K Pattern) -->
+  <div id="cmd-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cmd-input">
+    <div class="cmd-dialog">
+      <div class="cmd-head">
+        <span class="cmd-search-icon">🔍</span>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Fakülte, disiplin, ders modülü, monograf veya zihinsel model ara..." autocomplete="off" />
+        <button id="cmd-close" class="icon-btn" type="button" title="Kapat (Esc)">Esc</button>
+      </div>
+      <div class="cmd-scope-bar" id="cmd-scope-bar">
+        <button class="faculty-pill active" data-cmd-scope="all" type="button">Tümü</button>
+        <button class="faculty-pill" data-cmd-scope="discipline" type="button">🎓 Disiplinler</button>
+        <button class="faculty-pill" data-cmd-scope="module" type="button">📘 Ders Modülleri</button>
+        <button class="faculty-pill" data-cmd-scope="monograph" type="button">🔬 Monograflar</button>
+        <button class="faculty-pill" data-cmd-scope="model" type="button">🧠 Zihinsel Modeller</button>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+      <div class="cmd-foot">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Gezin</span>
+        <span><kbd>Enter</kbd> Aç</span>
+        <span><kbd>Esc</kbd> Kapat</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-BROWSER MARKDOWN READER MODAL (Quartz + Starlight Reader Pattern) -->
+  <div id="reader-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <div class="reader-dialog">
+      <div class="reader-progress-track"><div id="reader-progress-bar" class="reader-progress-bar"></div></div>
+      <header class="reader-header">
+        <div class="reader-meta">
+          <span id="reader-badge" class="badge-cyan">MODÜL</span>
+          <h2 id="reader-title" class="reader-title">Yükleniyor…</h2>
+          <div id="reader-subtitle" class="reader-subtitle"></div>
+        </div>
+        <div class="reader-actions">
+          <button id="reader-toggle-done" class="btn-link" type="button">☐ Tamamlandı İşaretle</button>
+          <button id="reader-inspect-dept" class="btn-link" type="button">🧭 Disiplini İncele</button>
+          <a id="reader-github-link" class="btn-link gold" href="#" target="_blank" rel="noopener">🔗 GitHub</a>
+          <button id="reader-close" class="icon-btn" type="button" title="Kapat (Esc)">✕</button>
+        </div>
+      </header>
+      <div class="reader-layout">
+        <aside id="reader-toc" class="reader-toc" aria-label="İçindekiler"></aside>
+        <article id="reader-content" class="reader-content"></article>
+      </div>
+    </div>
+  </div>
+
+  <script id="uaos-data" type="application/json">__CURRICULUM_JSON__</script>
+  <script src="./app.js"></script>
+</body>
+</html>
