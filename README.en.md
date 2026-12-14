@@ -220,8 +220,21 @@ This project is licensed under the **MIT License** — knowledge is the shared h
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/bahattinyunuscetin)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bahattinyunus)
+[![Arat Dynamics](https://img.shields.io/badge/Arat_Dynamics-06111F?style=for-the-badge&logo=github&logoColor=E2B86B)](https://github.com/ARAT-DYNAMICS)
 
----
-© 2024-2026 Universal Academic Operating System (UAOS).
+<br/>
+
+<!-- ARAT-DYNAMICS-BRAND -->
+<a href="https://github.com/ARAT-DYNAMICS">
+  <img src="assets/arat-dynamics-footer.svg" width="100%" alt="University Courses (UAOS) — Arat Dynamics" />
+</a>
+<br/>
+<sub>
+  <a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a> ·
+  <a href="https://github.com/bahattinyunus"><strong>Bahattin Yunus ÇETİN</strong></a> ·
+  Building What Comes Next · © 2024–2026 Universal Academic Operating System (UAOS) ·
+  <a href="#readme">↑ Back to Top</a>
+</sub>
+<!-- /ARAT-DYNAMICS-BRAND -->
 
 </div>

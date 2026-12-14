@@ -986,10 +986,24 @@ Bu proje **MIT Lisansı** altında lisanslanmıştır. Bilgi insanlığın ortak
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/bahattinyunuscetin) 
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bahattinyunus)
+[![Arat Dynamics](https://img.shields.io/badge/Arat_Dynamics-06111F?style=for-the-badge&logo=github&logoColor=E2B86B)](https://github.com/ARAT-DYNAMICS)
 
 ---
 > *“Bilgi arayışı; merakla beslenen, akılla terbiye edilen ve hakikatle taçlanan sonu olmayan kutlu bir yolculuktur.”*
 
----
-© 2024-2026 Evrensel Akademik İşletim Sistemi (UAOS).
+<br/>
+
+<!-- ARAT-DYNAMICS-BRAND -->
+<a href="https://github.com/ARAT-DYNAMICS">
+  <img src="assets/arat-dynamics-footer.svg" width="100%" alt="University Courses (UAOS) — Arat Dynamics" />
+</a>
+<br/>
+<sub>
+  <a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a> ·
+  <a href="https://github.com/bahattinyunus"><strong>Bahattin Yunus ÇETİN</strong></a> ·
+  Building What Comes Next · © 2024–2026 Evrensel Akademik İşletim Sistemi (UAOS) ·
+  <a href="#readme">↑ Başa Dön</a>
+</sub>
+<!-- /ARAT-DYNAMICS-BRAND -->
+
 </div>
