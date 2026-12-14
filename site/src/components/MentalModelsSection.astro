@@ -1,0 +1,297 @@
+---
+import data from '../data/uaos-home.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const u = (route: string) => `${base}${route.replace(/^\//, '')}`;
+
+interface MentalModel {
+  id: number;
+  name: string;
+  desc: string;
+  thinker: string;
+}
+
+interface QuoteItem {
+  quote: string;
+  author: string;
+}
+
+const models: MentalModel[] = data.mental_models;
+const quotes: QuoteItem[] = data.quotes.slice(0, 4);
+
+const cleanQuote = (raw: string): string =>
+  raw.replace(/^[“"«']+|[”"»']+$/g, '').trim();
+---
+
+<section
+  class="ulug-mm-section not-content"
+  id="zihinsel-modeller-bolumu"
+  aria-labelledby="ulug-mm-heading"
+>
+  <div class="ulug-mm-head">
+    <div class="ulug-mm-title-group">
+      <span class="ulug-mm-kicker">DÜŞÜNCE ÇERÇEVESİ</span>
+      <h2 id="ulug-mm-heading">16 Zihinsel Model ve Düşünürler Panteonu</h2>
+    </div>
+
+    <div class="ulug-mm-controls">
+      <button
+        id="ulug-toggle-models"
+        class="ulug-mm-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ulug-models-grid"
+      >
+        Tüm 16 Modeli Göster
+      </button>
+      <a class="ulug-mm-more" href={u('zihinsel-modeller/')}>Tam Sayfa →</a>
+    </div>
+  </div>
+
+  <div id="ulug-models-grid" class="ulug-mm-grid">
+    {
+      models.map((mm, idx) => (
+        <article
+          class="ulug-mm-card"
+          data-extra-model={idx >= 8 ? '1' : undefined}
+        >
+          <span class="ulug-mm-num">{String(mm.id).padStart(2, '0')}</span>
+          <h3 class="ulug-mm-name">{mm.name}</h3>
+          <p class="ulug-mm-desc">{mm.desc}</p>
+          <span class="ulug-mm-thinker">{mm.thinker}</span>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="ulug-mm-pantheon" aria-label="Düşünürler Panteonu">
+    <span class="ulug-mm-pantheon-kicker">DÜŞÜNÜRLER PANTEONU</span>
+    <div class="ulug-mm-quotes">
+      {
+        quotes.map((q) => (
+          <blockquote class="ulug-mm-quote">
+            <p>“{cleanQuote(q.quote)}”</p>
+            <footer>— {q.author}</footer>
+          </blockquote>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const toggleBtn = document.getElementById('ulug-toggle-models') as HTMLButtonElement | null;
+    const grid = document.getElementById('ulug-models-grid');
+    if (!toggleBtn || !grid) return;
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = grid.classList.toggle('show-all');
+      toggleBtn.setAttribute('aria-expanded', String(expanded));
+      toggleBtn.textContent = expanded ? 'İlk 8 Modele Daralt' : 'Tüm 16 Modeli Göster';
+    });
+  })();
+</script>
+
+<style>
+  .ulug-mm-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .ulug-mm-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .ulug-mm-kicker,
+  .ulug-mm-pantheon-kicker {
+    display: block;
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-mm-kicker {
+    margin-bottom: 0.3rem;
+  }
+
+  .ulug-mm-head h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+    line-height: 1.15;
+  }
+
+  .ulug-mm-controls {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ulug-mm-toggle {
+    appearance: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1;
+    padding: 0.5rem 0.85rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .ulug-mm-toggle:hover {
+    border-color: var(--muted-foreground);
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .ulug-mm-toggle:focus-visible,
+  .ulug-mm-more:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+
+  .ulug-mm-more {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.14s ease;
+  }
+
+  .ulug-mm-more:hover {
+    color: var(--foreground);
+  }
+
+  .ulug-mm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .ulug-mm-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--background);
+    transition: border-color 0.15s ease;
+  }
+
+  .ulug-mm-card:hover {
+    border-color: var(--muted-foreground);
+  }
+
+  .ulug-mm-card[data-extra-model='1'] {
+    display: none;
+  }
+
+  #ulug-models-grid.show-all .ulug-mm-card[data-extra-model='1'] {
+    display: flex;
+  }
+
+  .ulug-mm-num {
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-mm-name {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--foreground);
+    line-height: 1.3;
+  }
+
+  .ulug-mm-desc {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    line-height: 1.48;
+  }
+
+  .ulug-mm-thinker {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    font-size: 0.76rem;
+    font-style: italic;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-mm-pantheon {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-top: 0.35rem;
+  }
+
+  .ulug-mm-quotes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .ulug-mm-quote {
+    margin: 0;
+    padding: 1.1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--foreground);
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .ulug-mm-quote p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+
+  .ulug-mm-quote footer {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  @media (max-width: 1080px) {
+    .ulug-mm-grid,
+    .ulug-mm-quotes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ulug-mm-head {
+      align-items: flex-start;
+    }
+
+    .ulug-mm-grid,
+    .ulug-mm-quotes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

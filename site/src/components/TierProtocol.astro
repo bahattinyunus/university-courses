@@ -1,0 +1,690 @@
+---
+import data from '../data/uaos-home.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const u = (route: string) => `${base}${route.replace(/^\//, '')}`;
+
+const stripLeadingEmoji = (text: string) => text.replace(/^[^\wÇĞİÖŞÜçğıöşü]+/u, '').trim();
+
+interface ProtocolEntry {
+  title: string;
+  discipline: string;
+  faculty: string;
+  route: string;
+  read_min: number;
+  badgeLabel: string;
+}
+
+interface ProtocolTier {
+  code: string;
+  role: string;
+  scope: string;
+  outcome: string;
+  moduleCount: number;
+  isMonographFallback: boolean;
+  metaHeader: string;
+  ctaLabel: string;
+  ctaRoute: string;
+  rightHeading: string;
+  entries: ProtocolEntry[];
+}
+
+const monographFallbacks: ProtocolEntry[] = data.monographs.slice(0, 4).map((m) => ({
+  title: m.title,
+  discipline: m.discipline,
+  faculty: m.clean_faculty ? m.clean_faculty : stripLeadingEmoji(m.faculty),
+  route: m.route,
+  read_min: m.read_min,
+  badgeLabel: 'Araştırma Monografı',
+}));
+
+const tiers: ProtocolTier[] = data.tiers.map((tier) => {
+  const isMonographFallback = tier.samples.length === 0;
+  const entries: ProtocolEntry[] = isMonographFallback
+    ? monographFallbacks
+    : tier.samples.slice(0, 4).map((s) => ({
+        title: s.title,
+        discipline: s.discipline,
+        faculty: stripLeadingEmoji(s.faculty),
+        route: s.route,
+        read_min: s.read_min,
+        badgeLabel: `Kademe ${tier.code}`,
+      }));
+
+  return {
+    code: tier.code,
+    role: tier.role,
+    scope: tier.scope,
+    outcome: tier.outcome,
+    moduleCount: tier.module_count,
+    isMonographFallback,
+    metaHeader:
+      tier.module_count > 0
+        ? `KADEME ${tier.code} · ${tier.module_count} Ders Modülü`
+        : `KADEME ${tier.code} · ${data.stats.monographs} Araştırma Monografı`,
+    ctaLabel: tier.code === '04' || isMonographFallback ? 'Tüm Monografları Gör' : 'Tüm Modülleri Gör',
+    ctaRoute: tier.code === '04' || isMonographFallback ? 'monograflar/' : 'moduller/',
+    rightHeading: isMonographFallback ? 'Araştırma Monografı' : 'Örnek Ders Modülleri',
+    entries,
+  };
+});
+---
+
+<section
+  class="ulug-tier-section not-content"
+  id="kademe-protokolu"
+  aria-labelledby="ulug-tier-heading"
+  data-ulug-tier-root
+>
+  <div class="ulug-tier-head">
+    <div>
+      <span class="ulug-tier-kicker">YAPISAL STANDART</span>
+      <h2 id="ulug-tier-heading">7 Kademeli Akademik Protokol (00–06)</h2>
+      <p class="ulug-tier-sub">
+        Her bölümde ortak uygulanan yedi kademeli ilerleme standardını kademe bazında inceleyin.
+      </p>
+    </div>
+    <a class="ulug-tier-more" href={u('genel-bakis/')}>
+      <span>Mimari Kılavuz</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="ulug-tier-tablist" role="tablist" aria-label="7 Kademeli Akademik Protokol Kademeleri">
+    {
+      tiers.map((tier, idx) => {
+        const active = idx === 0;
+        return (
+          <button
+            type="button"
+            role="tab"
+            id={`ulug-tier-tab-${tier.code}`}
+            class={`ulug-tier-tab${active ? ' is-active' : ''}`}
+            aria-selected={active ? 'true' : 'false'}
+            aria-controls={`ulug-tier-panel-${tier.code}`}
+            tabindex={active ? 0 : -1}
+            data-tier-code={tier.code}
+          >
+            <span class="ulug-tier-code">{tier.code}</span>
+            <span class="ulug-tier-role">{tier.role}</span>
+          </button>
+        );
+      })
+    }
+  </div>
+
+  <div class="ulug-tier-panels">
+    {
+      tiers.map((tier, idx) => {
+        const active = idx === 0;
+        return (
+          <div
+            role="tabpanel"
+            id={`ulug-tier-panel-${tier.code}`}
+            class={`ulug-tier-panel${active ? ' is-active' : ''}`}
+            aria-labelledby={`ulug-tier-tab-${tier.code}`}
+            tabindex={0}
+            hidden={!active}
+            data-tier-code={tier.code}
+          >
+            <div class="ulug-tier-summary">
+              <div class="ulug-tier-summary-top">
+                <span class="ulug-tier-meta-header">{tier.metaHeader}</span>
+                <h3 class="ulug-tier-panel-title">{tier.role}</h3>
+
+                <div class="ulug-tier-callouts">
+                  <div class="ulug-tier-callout">
+                    <span class="ulug-tier-callout-label">Kapsam</span>
+                    <p class="ulug-tier-callout-text">{tier.scope}</p>
+                  </div>
+                  <div class="ulug-tier-callout">
+                    <span class="ulug-tier-callout-label">Beklenen Çıktı</span>
+                    <p class="ulug-tier-callout-text">{tier.outcome}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ulug-tier-summary-actions">
+                <a class="ulug-tier-cta" href={u(tier.ctaRoute)}>
+                  <span>{tier.ctaLabel}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="ulug-tier-samples-col">
+              <div class="ulug-tier-samples-head">
+                <span class="ulug-tier-samples-label">{tier.rightHeading}</span>
+                <span class="ulug-tier-samples-count">
+                  {tier.isMonographFallback ? '4 / 50 MONOGRAF' : `4 / ${tier.moduleCount} MODÜL`}
+                </span>
+              </div>
+
+              <div class="ulug-tier-sample-list">
+                {tier.entries.map((item) => (
+                  <a class="ulug-tier-sample" href={u(item.route)}>
+                    <div class="ulug-tier-sample-main">
+                      <div class="ulug-tier-sample-title-row">
+                        <span class="ulug-tier-sample-title">{item.title}</span>
+                        {tier.isMonographFallback && (
+                          <span class="ulug-tier-sample-tag">{item.badgeLabel}</span>
+                        )}
+                      </div>
+                      <span class="ulug-tier-sample-meta">
+                        {item.discipline} · {item.faculty}
+                      </span>
+                    </div>
+                    <div class="ulug-tier-sample-side">
+                      <span class="ulug-tier-readtime">~{item.read_min} dk</span>
+                      <svg
+                        class="ulug-tier-arrow"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</section>
+
+<script>
+  (() => {
+    const initTierProtocol = () => {
+      const roots = document.querySelectorAll<HTMLElement>('[data-ulug-tier-root]');
+      roots.forEach((root) => {
+        if (root.dataset.ulugTierInit === 'true') return;
+        root.dataset.ulugTierInit = 'true';
+
+        const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.ulug-tier-tab'));
+        const panels = Array.from(root.querySelectorAll<HTMLElement>('.ulug-tier-panel'));
+        if (tabs.length === 0 || panels.length === 0) return;
+
+        const activateTab = (nextTab: HTMLButtonElement, moveFocus = false) => {
+          const targetCode = nextTab.dataset.tierCode;
+          if (!targetCode) return;
+
+          tabs.forEach((tab) => {
+            const isSelected = tab === nextTab;
+            tab.classList.toggle('is-active', isSelected);
+            tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            tab.tabIndex = isSelected ? 0 : -1;
+          });
+
+          panels.forEach((panel) => {
+            const isMatch = panel.dataset.tierCode === targetCode;
+            panel.hidden = !isMatch;
+            panel.classList.toggle('is-active', isMatch);
+          });
+
+          if (moveFocus) {
+            nextTab.focus();
+            nextTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+          }
+        };
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => {
+            activateTab(tab, false);
+          });
+
+          tab.addEventListener('keydown', (event: KeyboardEvent) => {
+            let nextIndex: number | null = null;
+            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+              nextIndex = (index + 1) % tabs.length;
+            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+              nextIndex = (index - 1 + tabs.length) % tabs.length;
+            } else if (event.key === 'Home') {
+              nextIndex = 0;
+            } else if (event.key === 'End') {
+              nextIndex = tabs.length - 1;
+            }
+
+            if (nextIndex !== null) {
+              event.preventDefault();
+              const targetTab = tabs[nextIndex];
+              if (targetTab) {
+                activateTab(targetTab, true);
+              }
+            }
+          });
+        });
+      });
+    };
+
+    initTierProtocol();
+    document.addEventListener('astro:page-load', initTierProtocol);
+  })();
+</script>
+
+<style>
+  .ulug-tier-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .ulug-tier-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .ulug-tier-kicker {
+    display: block;
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+    margin-bottom: 0.3rem;
+  }
+
+  .ulug-tier-head h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+    line-height: 1.15;
+  }
+
+  .ulug-tier-sub {
+    margin: 0.4rem 0 0;
+    font-size: 0.92rem;
+    color: var(--muted-foreground);
+    max-width: 64ch;
+  }
+
+  .ulug-tier-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.14s ease;
+  }
+
+  .ulug-tier-more:hover {
+    color: var(--foreground);
+  }
+
+  .ulug-tier-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.35rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--secondary);
+  }
+
+  .ulug-tier-tab {
+    appearance: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.48rem 0.75rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: left;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .ulug-tier-tab:hover {
+    color: var(--foreground);
+    background: var(--accent);
+  }
+
+  .ulug-tier-tab:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 1px;
+  }
+
+  .ulug-tier-tab.is-active {
+    background: var(--background);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+
+  .ulug-tier-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.65rem;
+    padding: 0.14rem 0.36rem;
+    border-radius: calc(var(--radius) - 4px);
+    border: 1px solid var(--border);
+    background: var(--muted);
+    color: var(--muted-foreground);
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.1;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .ulug-tier-tab.is-active .ulug-tier-code {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+  }
+
+  .ulug-tier-role {
+    white-space: nowrap;
+  }
+
+  .ulug-tier-panels {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--background);
+    overflow: hidden;
+  }
+
+  .ulug-tier-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+
+  .ulug-tier-panel[hidden] {
+    display: none;
+  }
+
+  .ulug-tier-panel:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: -2px;
+  }
+
+  .ulug-tier-summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-right: 1px solid var(--border);
+    background: var(--background);
+  }
+
+  .ulug-tier-summary-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .ulug-tier-meta-header {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-tier-panel-title {
+    margin: 0;
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--foreground);
+  }
+
+  .ulug-tier-callouts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.25rem;
+  }
+
+  .ulug-tier-callout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--secondary);
+  }
+
+  .ulug-tier-callout-label {
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-tier-callout-text {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--secondary-foreground);
+  }
+
+  .ulug-tier-summary-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .ulug-tier-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.35rem;
+    padding: 0 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .ulug-tier-cta:hover {
+    opacity: 0.9;
+  }
+
+  .ulug-tier-samples-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.5rem;
+    background: var(--background);
+  }
+
+  .ulug-tier-samples-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ulug-tier-samples-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .ulug-tier-samples-count {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-tier-sample-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .ulug-tier-sample {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .ulug-tier-sample:hover {
+    background: var(--accent);
+    border-color: var(--foreground);
+  }
+
+  .ulug-tier-sample:hover .ulug-tier-arrow {
+    color: var(--foreground);
+    transform: translateX(2px);
+  }
+
+  .ulug-tier-sample-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .ulug-tier-sample-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .ulug-tier-sample-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--foreground);
+  }
+
+  .ulug-tier-sample-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.42rem;
+    border-radius: calc(var(--radius) - 4px);
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--muted-foreground);
+    font-family: var(--sl-font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .ulug-tier-sample-meta {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-tier-sample-side {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ulug-tier-readtime {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+
+  .ulug-tier-arrow {
+    color: var(--muted-foreground);
+    transition:
+      color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  @media (max-width: 1080px) {
+    .ulug-tier-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .ulug-tier-summary {
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ulug-tier-tablist {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ulug-tier-tab {
+      flex: 0 0 auto;
+    }
+
+    .ulug-tier-summary,
+    .ulug-tier-samples-col {
+      padding: 1.1rem;
+    }
+
+    .ulug-tier-sample {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .ulug-tier-sample-side {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

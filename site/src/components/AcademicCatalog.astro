@@ -1,0 +1,1257 @@
+---
+import data from '../data/uaos-home.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const u = (route: string) => `${base}${route.replace(/^\//, '')}`;
+
+const fold = (value: string) =>
+  value
+    .replace(/İ/g, 'i')
+    .toLocaleLowerCase('tr')
+    .replace(/ç/g, 'c')
+    .replace(/ğ/g, 'g')
+    .replace(/ı/g, 'i')
+    .replace(/ö/g, 'o')
+    .replace(/ş/g, 's')
+    .replace(/ü/g, 'u')
+    .replace(/â/g, 'a')
+    .replace(/î/g, 'i')
+    .replace(/û/g, 'u')
+    .trim();
+
+const sortedPillars = [...data.pillars].sort((a, b) => a.order - b.order);
+
+const pillarShortById: Record<string, string> = {};
+const pillarTitleById: Record<string, string> = {};
+for (const p of sortedPillars) {
+  pillarShortById[p.id] = p.short_title;
+  pillarTitleById[p.id] = p.title;
+}
+
+const facultiesPrepared = data.faculties.map((fac, idx) => {
+  const sortedDisciplines = [...fac.disciplines].sort(
+    (a, b) => Number(b.flagship) - Number(a.flagship)
+  );
+  const pillarShort = pillarShortById[fac.pillar_id] ?? '';
+  const pillarTitle = pillarTitleById[fac.pillar_id] ?? '';
+  const foldedPillar = fold(`${pillarShort} ${pillarTitle}`);
+  const foldedFac = fold(fac.clean_title);
+
+  return {
+    ...fac,
+    orderIdx: idx,
+    pillarShort,
+    disciplines: sortedDisciplines.map((d, dIdx) => ({
+      ...d,
+      isExtraChip: dIdx >= 10,
+      searchIndex: `${d.search} ${foldedFac} ${foldedPillar}`.trim(),
+    })),
+  };
+});
+
+const allDisciplinesAZ = facultiesPrepared
+  .flatMap((fac) =>
+    fac.disciplines.map((d) => ({
+      ...d,
+      facKey: fac.key,
+      facTitle: fac.clean_title,
+      facRoute: fac.route,
+      pillarShort: fac.pillarShort,
+    }))
+  )
+  .sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+
+const totalDepts = data.stats.disciplines;
+const totalFacs = data.stats.containers;
+---
+
+<section class="ulug-section not-content" id="tum-bolumler" aria-labelledby="ulug-cat-heading">
+  <div class="ulug-sec-head">
+    <div>
+      <span class="ulug-kicker">FAKÜLTE VE BÖLÜM SINIFLANDIRICI</span>
+      <h2 id="ulug-cat-heading">21 Fakülte, 374 Akademik Bölüm</h2>
+    </div>
+    <a class="ulug-more-link" href={u('bolumler/')}>A–Z Dizin Sayfası →</a>
+  </div>
+
+  <!-- Primary 5-Pillar Filter Tabs -->
+  <div class="ulug-cat-pillars" role="tablist" aria-label="Ana Bilim Alanı Süzgeci">
+    <button
+      class="ulug-cat-pillar-tab is-active"
+      type="button"
+      role="tab"
+      aria-selected="true"
+      data-cat-pillar="all"
+    >
+      <span>Tümü</span>
+      <span class="ulug-cat-tab-count">({totalFacs})</span>
+    </button>
+    {
+      sortedPillars.map((p) => (
+        <button
+          class="ulug-cat-pillar-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-cat-pillar={p.id}
+          title={p.title}
+        >
+          <span>{p.short_title}</span>
+          <span class="ulug-cat-tab-count">{p.dept_count}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Sticky Control Toolbar -->
+  <div class="ulug-cat-toolbar" role="region" aria-label="Bölüm Arama ve Süzme Araçları">
+    <label class="ulug-cat-search-wrap" for="uaos-atlas-search">
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        id="uaos-atlas-search"
+        class="ulug-cat-search-input"
+        type="search"
+        placeholder="374 bölüm veya fakülte içinde ara…"
+        autocomplete="off"
+      />
+    </label>
+
+    <div class="ulug-cat-facets" role="group" aria-label="Kademe ve İçerik Filtresi">
+      <button
+        class="ulug-cat-facet-btn is-active"
+        type="button"
+        data-cat-facet="all"
+        aria-pressed="true"
+      >
+        Tümü
+      </button>
+      <button class="ulug-cat-facet-btn" type="button" data-cat-facet="flag" aria-pressed="false">
+        7/7 Amiral
+      </button>
+      <button class="ulug-cat-facet-btn" type="button" data-cat-facet="mod" aria-pressed="false">
+        Modüllü
+      </button>
+      <button class="ulug-cat-facet-btn" type="button" data-cat-facet="mono" aria-pressed="false">
+        Monograflı
+      </button>
+      <button class="ulug-cat-facet-btn" type="button" data-cat-facet="lab" aria-pressed="false">
+        Kod Lab
+      </button>
+    </div>
+
+    <div class="ulug-cat-controls">
+      <label class="ulug-cat-sr-only" for="ulug-cat-sort">Fakülte Sıralaması</label>
+      <select id="ulug-cat-sort" class="ulug-cat-select" aria-label="Fakülte Sıralaması">
+        <option value="order">Fakülte Sırası</option>
+        <option value="depts">Bölüm Sayısı (Azalan)</option>
+        <option value="mods">Modül Sayısı (Azalan)</option>
+        <option value="monos">Monograf Sayısı (Azalan)</option>
+      </select>
+
+      <button
+        id="ulug-cat-expand-all"
+        class="ulug-cat-action-btn"
+        type="button"
+        aria-pressed="false"
+      >
+        Tümünü Genişlet
+      </button>
+
+      <div class="ulug-cat-view-switch" role="group" aria-label="Görünüm Modu">
+        <button
+          id="ulug-view-cards"
+          class="ulug-cat-view-btn is-active"
+          type="button"
+          aria-pressed="true"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+            <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+            <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+            <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+          </svg>
+          <span>Kartlar</span>
+        </button>
+        <button id="ulug-view-table" class="ulug-cat-view-btn" type="button" aria-pressed="false">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18"></path>
+            <path d="M3 12h18"></path>
+            <path d="M3 18h18"></path>
+          </svg>
+          <span>Tablo</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ulug-cat-counter" id="uaos-atlas-count" aria-live="polite">
+      {totalDepts} / {totalDepts} bölüm · {totalFacs} fakülte
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="ulug-cat-empty" id="uaos-atlas-empty" hidden>
+    <p>Seçili ölçütlere uyan bölüm veya fakülte bulunamadı.</p>
+    <button type="button" id="ulug-cat-reset" class="ulug-cat-reset-btn">
+      Filtreleri Temizle
+    </button>
+  </div>
+
+  <!-- View Mode A: Smart Expandable 2-Column Faculty Cards -->
+  <div class="ulug-cat-cards" id="ulug-cards-container">
+    {
+      facultiesPrepared.map((fac) => (
+        <article
+          class="ulug-cat-card"
+          data-fac-key={fac.key}
+          data-pillar={fac.pillar_id}
+          data-order={fac.orderIdx}
+          data-depts={fac.dept_count}
+          data-mods={fac.course_module_count}
+          data-monos={fac.monograph_count}
+        >
+          <header class="ulug-cat-card-head">
+            <div class="ulug-cat-card-top">
+              <span class="ulug-cat-fac-idx">{String(fac.orderIdx + 1).padStart(2, '0')}</span>
+              <span class="ulug-cat-fac-pillar">{fac.pillarShort}</span>
+            </div>
+            <h3 class="ulug-cat-fac-title">
+              <a href={u(fac.route)}>{fac.clean_title}</a>
+            </h3>
+            {fac.summary && <p class="ulug-cat-fac-summary">{fac.summary}</p>}
+            <div class="ulug-cat-fac-meta">
+              <span>{fac.dept_count} bölüm</span>
+              <span aria-hidden="true">·</span>
+              <span>{fac.course_module_count} modül</span>
+              <span aria-hidden="true">·</span>
+              <span>{fac.monograph_count} monograf</span>
+            </div>
+          </header>
+
+          <div class="ulug-chip-cloud">
+            {fac.disciplines.map((d) => (
+              <a
+                class:list={['ulug-cat-chip', d.flagship && 'is-flagship']}
+                href={u(d.route)}
+                data-extra-chip={d.isExtraChip ? '1' : undefined}
+                data-search={d.searchIndex}
+                data-flag={d.flagship ? '1' : '0'}
+                data-mono={d.monographs > 0 ? '1' : '0'}
+                data-mod={d.modules > 0 ? '1' : '0'}
+                data-lab={d.has_lab ? '1' : '0'}
+                title={`${d.name} (${d.tiers}/7 kademe${d.modules ? `, ${d.modules} modül` : ''}${d.monographs ? `, ${d.monographs} monograf` : ''}${d.has_lab ? ', Kod Lab' : ''})`}
+              >
+                <span>{d.name}</span>
+                {d.flagship && <span class="ulug-cat-badge is-flag">7/7</span>}
+                {d.has_lab && <span class="ulug-cat-badge is-lab">LAB</span>}
+              </a>
+            ))}
+            {fac.disciplines.length > 10 && (
+              <button
+                type="button"
+                class="ulug-expand-chip-btn"
+                aria-expanded="false"
+                data-extra-count={fac.disciplines.length - 10}
+              >
+                + {fac.disciplines.length - 10} bölüm daha
+              </button>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- View Mode B: Institutional A–Z Directory Table -->
+  <div class="ulug-cat-table-wrap" id="ulug-table-container" hidden>
+    <table class="ulug-cat-table">
+      <thead>
+        <tr>
+          <th scope="col">Bölüm</th>
+          <th scope="col">Fakülte</th>
+          <th scope="col">Ana Bilim Alanı</th>
+          <th scope="col" class="is-num">Kademe</th>
+          <th scope="col" class="is-num">Modül</th>
+          <th scope="col" class="is-num">Monograf</th>
+          <th scope="col">Durum</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          allDisciplinesAZ.map((d) => (
+            <tr
+              class="ulug-cat-row"
+              data-pillar={d.pillar_id}
+              data-fac-key={d.facKey}
+              data-search={d.searchIndex}
+              data-flag={d.flagship ? '1' : '0'}
+              data-mono={d.monographs > 0 ? '1' : '0'}
+              data-mod={d.modules > 0 ? '1' : '0'}
+              data-lab={d.has_lab ? '1' : '0'}
+            >
+              <td>
+                <a class="ulug-cat-tbl-dept" href={u(d.route)}>
+                  {d.name}
+                </a>
+              </td>
+              <td>
+                <a class="ulug-cat-tbl-fac" href={u(d.facRoute)}>
+                  {d.facTitle}
+                </a>
+              </td>
+              <td>
+                <span class="ulug-cat-tbl-pillar">{d.pillarShort}</span>
+              </td>
+              <td class="is-num ulug-cat-mono">{d.tiers}/7</td>
+              <td class="is-num ulug-cat-mono">{d.modules > 0 ? d.modules : '—'}</td>
+              <td class="is-num ulug-cat-mono">{d.monographs > 0 ? d.monographs : '—'}</td>
+              <td>
+                <div class="ulug-cat-tbl-badges">
+                  {d.flagship && <span class="ulug-cat-badge is-flag">7/7</span>}
+                  {d.has_lab && <span class="ulug-cat-badge is-lab">LAB</span>}
+                  {!d.flagship && !d.has_lab && <span class="ulug-cat-tbl-std">Standart</span>}
+                </div>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const fold = (value: string): string =>
+      value
+        .replace(/İ/g, 'i')
+        .toLocaleLowerCase('tr')
+        .replace(/ç/g, 'c')
+        .replace(/ğ/g, 'g')
+        .replace(/ı/g, 'i')
+        .replace(/ö/g, 'o')
+        .replace(/ş/g, 's')
+        .replace(/ü/g, 'u')
+        .replace(/â/g, 'a')
+        .replace(/î/g, 'i')
+        .replace(/û/g, 'u')
+        .trim();
+
+    const searchInput = document.getElementById('uaos-atlas-search') as HTMLInputElement | null;
+    const countEl = document.getElementById('uaos-atlas-count');
+    const emptyEl = document.getElementById('uaos-atlas-empty');
+    const resetBtn = document.getElementById('ulug-cat-reset') as HTMLButtonElement | null;
+    const sortSelect = document.getElementById('ulug-cat-sort') as HTMLSelectElement | null;
+    const expandAllBtn = document.getElementById('ulug-cat-expand-all') as HTMLButtonElement | null;
+    const viewCardsBtn = document.getElementById('ulug-view-cards') as HTMLButtonElement | null;
+    const viewTableBtn = document.getElementById('ulug-view-table') as HTMLButtonElement | null;
+    const cardsContainer = document.getElementById('ulug-cards-container');
+    const tableContainer = document.getElementById('ulug-table-container');
+
+    const pillarTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cat-pillar]'));
+    const facetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cat-facet]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#ulug-cards-container .ulug-cat-card'));
+    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#ulug-table-container .ulug-cat-row'));
+    const perCardExpandBtns = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('#ulug-cards-container .ulug-expand-chip-btn')
+    );
+
+    const totalDepts = rows.length || 374;
+    let activePillar = 'all';
+    let activeFacet = 'all';
+    let isExpandAll = false;
+    let activeView: 'cards' | 'table' = 'cards';
+
+    const matchesFacet = (el: HTMLElement): boolean => {
+      if (activeFacet === 'all') return true;
+      if (activeFacet === 'flag') return el.dataset.flag === '1';
+      if (activeFacet === 'mod') return el.dataset.mod === '1';
+      if (activeFacet === 'mono') return el.dataset.mono === '1';
+      if (activeFacet === 'lab') return el.dataset.lab === '1';
+      return true;
+    };
+
+    const applyFilter = () => {
+      const q = fold(searchInput?.value || '');
+      const isFiltering = q.length > 0 || activeFacet !== 'all';
+
+      cardsContainer?.classList.toggle('is-filtering', isFiltering);
+
+      let visibleDepts = 0;
+      let visibleFacs = 0;
+
+      for (const card of cards) {
+        const pillarMatches = activePillar === 'all' || card.dataset.pillar === activePillar;
+        const cardChips = Array.from(card.querySelectorAll<HTMLAnchorElement>('.ulug-cat-chip'));
+        let cardVisible = 0;
+
+        for (const chip of cardChips) {
+          const queryMatches = !q || (chip.dataset.search || '').includes(q);
+          const show = pillarMatches && queryMatches && matchesFacet(chip);
+          chip.hidden = !show;
+          if (show) {
+            visibleDepts += 1;
+            cardVisible += 1;
+          }
+        }
+
+        card.hidden = cardVisible === 0;
+        if (cardVisible > 0) {
+          visibleFacs += 1;
+        }
+      }
+
+      for (const row of rows) {
+        const pillarMatches = activePillar === 'all' || row.dataset.pillar === activePillar;
+        const queryMatches = !q || (row.dataset.search || '').includes(q);
+        row.hidden = !(pillarMatches && queryMatches && matchesFacet(row));
+      }
+
+      if (countEl) {
+        countEl.textContent = `${visibleDepts} / ${totalDepts} bölüm · ${visibleFacs} fakülte`;
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visibleDepts > 0;
+      }
+    };
+
+    const setActivePillar = (nextPillar: string, emitChange = true) => {
+      activePillar = nextPillar;
+      for (const tab of pillarTabs) {
+        const selected = (tab.dataset.catPillar || 'all') === activePillar;
+        tab.classList.toggle('is-active', selected);
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      }
+      applyFilter();
+      if (emitChange) {
+        window.dispatchEvent(new CustomEvent('ulug:pillar-changed', { detail: activePillar }));
+      }
+    };
+
+    const setActiveFacet = (nextFacet: string) => {
+      activeFacet = nextFacet;
+      for (const btn of facetBtns) {
+        const selected = (btn.dataset.catFacet || 'all') === activeFacet;
+        btn.classList.toggle('is-active', selected);
+        btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      }
+      applyFilter();
+    };
+
+    const sortCards = (mode: string) => {
+      if (!cardsContainer) return;
+      const sorted = [...cards].sort((a, b) => {
+        const ordA = Number(a.dataset.order || 0);
+        const ordB = Number(b.dataset.order || 0);
+        if (mode === 'depts') {
+          return Number(b.dataset.depts || 0) - Number(a.dataset.depts || 0) || ordA - ordB;
+        }
+        if (mode === 'mods') {
+          return Number(b.dataset.mods || 0) - Number(a.dataset.mods || 0) || ordA - ordB;
+        }
+        if (mode === 'monos') {
+          return Number(b.dataset.monos || 0) - Number(a.dataset.monos || 0) || ordA - ordB;
+        }
+        return ordA - ordB;
+      });
+      const frag = document.createDocumentFragment();
+      for (const card of sorted) {
+        frag.appendChild(card);
+      }
+      cardsContainer.appendChild(frag);
+    };
+
+    const setView = (view: 'cards' | 'table') => {
+      activeView = view;
+      const isCards = activeView === 'cards';
+      if (cardsContainer) cardsContainer.hidden = !isCards;
+      if (tableContainer) tableContainer.hidden = isCards;
+      if (viewCardsBtn) {
+        viewCardsBtn.classList.toggle('is-active', isCards);
+        viewCardsBtn.setAttribute('aria-pressed', isCards ? 'true' : 'false');
+      }
+      if (viewTableBtn) {
+        viewTableBtn.classList.toggle('is-active', !isCards);
+        viewTableBtn.setAttribute('aria-pressed', !isCards ? 'true' : 'false');
+      }
+    };
+
+    searchInput?.addEventListener('input', applyFilter);
+
+    for (const tab of pillarTabs) {
+      tab.addEventListener('click', () => {
+        setActivePillar(tab.dataset.catPillar || 'all', true);
+      });
+    }
+
+    for (const btn of facetBtns) {
+      btn.addEventListener('click', () => {
+        setActiveFacet(btn.dataset.catFacet || 'all');
+      });
+    }
+
+    sortSelect?.addEventListener('change', () => {
+      sortCards(sortSelect.value);
+    });
+
+    expandAllBtn?.addEventListener('click', () => {
+      isExpandAll = !isExpandAll;
+      cardsContainer?.classList.toggle('is-expand-all', isExpandAll);
+      expandAllBtn.classList.toggle('is-active', isExpandAll);
+      expandAllBtn.setAttribute('aria-pressed', isExpandAll ? 'true' : 'false');
+      expandAllBtn.textContent = isExpandAll ? 'Daralt' : 'Tümünü Genişlet';
+    });
+
+    for (const btn of perCardExpandBtns) {
+      btn.addEventListener('click', () => {
+        const card = btn.closest<HTMLElement>('.ulug-cat-card');
+        if (!card) return;
+        const expanded = card.classList.toggle('is-expanded');
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        const extraCount = btn.dataset.extraCount || '';
+        btn.textContent = expanded ? 'Daralt' : `+ ${extraCount} bölüm daha`;
+      });
+    }
+
+    viewCardsBtn?.addEventListener('click', () => setView('cards'));
+    viewTableBtn?.addEventListener('click', () => setView('table'));
+
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      const heroSearch = document.getElementById('uaos-hero-search') as HTMLInputElement | null;
+      if (heroSearch) heroSearch.value = '';
+      activeFacet = 'all';
+      for (const btn of facetBtns) {
+        const selected = (btn.dataset.catFacet || 'all') === 'all';
+        btn.classList.toggle('is-active', selected);
+        btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      }
+      setActivePillar('all', true);
+    });
+
+    window.addEventListener('ulug:select-pillar', (ev: Event) => {
+      const detail = (ev as CustomEvent).detail;
+      const candidate =
+        typeof detail === 'string'
+          ? detail
+          : detail?.pillarId || detail?.id || detail?.pillar || 'all';
+      const valid = pillarTabs.some((t) => (t.dataset.catPillar || 'all') === candidate)
+        ? candidate
+        : 'all';
+      setActivePillar(valid, true);
+    });
+  })();
+</script>
+
+<style>
+  .ulug-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .ulug-sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .ulug-kicker {
+    display: block;
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+    margin-bottom: 0.3rem;
+  }
+
+  .ulug-sec-head h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+    line-height: 1.15;
+  }
+
+  .ulug-more-link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.14s ease;
+  }
+
+  .ulug-more-link:hover {
+    color: var(--foreground);
+  }
+
+  /* Primary 5-Pillar Filter Tabs */
+  .ulug-cat-pillars {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    scrollbar-width: none;
+  }
+
+  .ulug-cat-pillars::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ulug-cat-pillar-tab {
+    cursor: pointer;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.44rem 0.85rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      border-color 0.14s ease,
+      color 0.14s ease,
+      background-color 0.14s ease;
+  }
+
+  .ulug-cat-pillar-tab:hover {
+    color: var(--foreground);
+    border-color: var(--foreground);
+    background: var(--accent);
+  }
+
+  .ulug-cat-pillar-tab.is-active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+  }
+
+  .ulug-cat-tab-count {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    opacity: 0.78;
+  }
+
+  /* Sticky Control Toolbar */
+  .ulug-cat-toolbar {
+    position: sticky;
+    top: calc(var(--sl-nav-height) + 0.5rem);
+    z-index: 12;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: color-mix(in oklab, var(--background) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .ulug-cat-search-wrap {
+    flex: 1 1 15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.72rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+    min-width: 0;
+  }
+
+  .ulug-cat-search-wrap:focus-within {
+    border-color: var(--foreground);
+  }
+
+  .ulug-cat-search-input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--foreground);
+    font-size: 0.84rem;
+    outline: none;
+    min-width: 0;
+  }
+
+  .ulug-cat-search-input::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  .ulug-cat-facets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    padding: 0.2rem;
+    border-radius: calc(var(--radius) - 1px);
+    background: var(--secondary);
+  }
+
+  .ulug-cat-facet-btn {
+    cursor: pointer;
+    padding: 0.34rem 0.66rem;
+    border-radius: calc(var(--radius) - 3px);
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 0.76rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.14s ease,
+      color 0.14s ease;
+  }
+
+  .ulug-cat-facet-btn:hover {
+    color: var(--foreground);
+  }
+
+  .ulug-cat-facet-btn.is-active {
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+
+  .ulug-cat-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .ulug-cat-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .ulug-cat-select {
+    cursor: pointer;
+    padding: 0.4rem 0.65rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 0.78rem;
+    font-weight: 500;
+    outline: none;
+  }
+
+  .ulug-cat-select:focus-visible {
+    border-color: var(--foreground);
+  }
+
+  .ulug-cat-action-btn {
+    cursor: pointer;
+    padding: 0.4rem 0.72rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      border-color 0.14s ease,
+      color 0.14s ease,
+      background-color 0.14s ease;
+  }
+
+  .ulug-cat-action-btn:hover {
+    color: var(--foreground);
+    border-color: var(--foreground);
+  }
+
+  .ulug-cat-action-btn.is-active {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    border-color: var(--foreground);
+  }
+
+  .ulug-cat-view-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.18rem;
+    padding: 0.2rem;
+    border-radius: calc(var(--radius) - 1px);
+    background: var(--secondary);
+  }
+
+  .ulug-cat-view-btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.32rem 0.62rem;
+    border-radius: calc(var(--radius) - 3px);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 0.76rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.14s ease,
+      color 0.14s ease;
+  }
+
+  .ulug-cat-view-btn:hover {
+    color: var(--foreground);
+  }
+
+  .ulug-cat-view-btn.is-active {
+    background: var(--background);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+
+  .ulug-cat-counter {
+    margin-inline-start: auto;
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    padding-inline: 0.35rem;
+    white-space: nowrap;
+  }
+
+  /* Empty State */
+  .ulug-cat-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    padding: 2.25rem 1.25rem;
+    text-align: center;
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
+  }
+
+  .ulug-cat-empty[hidden] {
+    display: none;
+  }
+
+  .ulug-cat-empty p {
+    margin: 0;
+  }
+
+  .ulug-cat-reset-btn {
+    cursor: pointer;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: opacity 0.14s ease;
+  }
+
+  .ulug-cat-reset-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* View Mode A: 2-Column Faculty Cards */
+  .ulug-cat-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .ulug-cat-cards[hidden] {
+    display: none;
+  }
+
+  .ulug-cat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--background);
+    transition: border-color 0.15s ease;
+  }
+
+  .ulug-cat-card[hidden] {
+    display: none;
+  }
+
+  .ulug-cat-card:hover {
+    border-color: var(--muted-foreground);
+  }
+
+  .ulug-cat-card-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.36rem;
+  }
+
+  .ulug-cat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .ulug-cat-fac-idx {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-cat-fac-pillar {
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 0.12rem 0.45rem;
+    border-radius: calc(var(--radius) - 3px);
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    white-space: nowrap;
+  }
+
+  .ulug-cat-fac-title {
+    margin: 0.1rem 0 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .ulug-cat-fac-title a {
+    color: var(--foreground);
+    text-decoration: none;
+  }
+
+  .ulug-cat-fac-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ulug-cat-fac-summary {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: var(--muted-foreground);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ulug-cat-fac-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-chip-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.36rem;
+    align-items: center;
+  }
+
+  .ulug-cat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.24rem 0.56rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    font-size: 0.76rem;
+    font-weight: 450;
+    line-height: 1.35;
+    text-decoration: none;
+    transition:
+      border-color 0.14s ease,
+      background-color 0.14s ease,
+      color 0.14s ease;
+  }
+
+  .ulug-cat-chip[data-extra-chip='1'] {
+    display: none;
+  }
+
+  .ulug-cat-card.is-expanded .ulug-cat-chip[data-extra-chip='1'],
+  .ulug-cat-cards.is-filtering .ulug-cat-chip[data-extra-chip='1'],
+  .ulug-cat-cards.is-expand-all .ulug-cat-chip[data-extra-chip='1'] {
+    display: inline-flex;
+  }
+
+  .ulug-cat-chip[hidden] {
+    display: none !important;
+  }
+
+  .ulug-cat-chip:hover {
+    border-color: var(--foreground);
+    background: var(--accent);
+    color: var(--foreground);
+  }
+
+  .ulug-cat-chip.is-flagship {
+    font-weight: 500;
+    background: var(--background);
+    border-color: var(--muted-foreground);
+  }
+
+  .ulug-cat-badge {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.62rem;
+    font-weight: 600;
+    line-height: 1.15;
+    padding: 0.08rem 0.28rem;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+  }
+
+  .ulug-cat-badge.is-flag {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .ulug-cat-badge.is-lab {
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  .ulug-expand-chip-btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.58rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px dashed var(--border);
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    transition:
+      border-color 0.14s ease,
+      color 0.14s ease,
+      background-color 0.14s ease;
+  }
+
+  .ulug-expand-chip-btn:hover {
+    border-color: var(--foreground);
+    color: var(--foreground);
+    background: var(--accent);
+  }
+
+  .ulug-cat-cards.is-filtering .ulug-expand-chip-btn,
+  .ulug-cat-cards.is-expand-all .ulug-expand-chip-btn {
+    display: none;
+  }
+
+  /* View Mode B: Institutional A–Z Directory Table */
+  .ulug-cat-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--background);
+  }
+
+  .ulug-cat-table-wrap[hidden] {
+    display: none;
+  }
+
+  .ulug-cat-table {
+    width: 100%;
+    min-width: 48rem;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.82rem;
+  }
+
+  .ulug-cat-table th {
+    padding: 0.72rem 0.9rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    background: var(--secondary);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .ulug-cat-table td {
+    padding: 0.64rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--foreground);
+    vertical-align: middle;
+  }
+
+  .ulug-cat-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .ulug-cat-table tbody tr:hover {
+    background: var(--accent);
+  }
+
+  .ulug-cat-row[hidden] {
+    display: none;
+  }
+
+  .ulug-cat-table th.is-num,
+  .ulug-cat-table td.is-num {
+    text-align: right;
+  }
+
+  .ulug-cat-mono {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.76rem;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-cat-tbl-dept {
+    font-weight: 500;
+    color: var(--foreground);
+    text-decoration: none;
+  }
+
+  .ulug-cat-tbl-dept:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ulug-cat-tbl-fac {
+    color: var(--muted-foreground);
+    text-decoration: none;
+    font-size: 0.79rem;
+  }
+
+  .ulug-cat-tbl-fac:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ulug-cat-tbl-pillar {
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+
+  .ulug-cat-tbl-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .ulug-cat-tbl-std {
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    color: var(--muted-foreground);
+  }
+
+  @media (max-width: 1080px) {
+    .ulug-cat-toolbar {
+      gap: 0.5rem;
+    }
+
+    .ulug-cat-search-wrap {
+      flex: 1 1 100%;
+    }
+
+    .ulug-cat-counter {
+      margin-inline-start: auto;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ulug-cat-toolbar {
+      position: static;
+    }
+
+    .ulug-cat-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .ulug-cat-controls {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .ulug-cat-counter {
+      width: 100%;
+      margin-inline-start: 0;
+      padding-inline: 0;
+    }
+  }
+</style>

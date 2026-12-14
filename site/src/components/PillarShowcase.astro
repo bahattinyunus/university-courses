@@ -1,0 +1,345 @@
+---
+import data from '../data/uaos-home.json';
+
+interface PillarItem {
+  id: string;
+  order: number;
+  title: string;
+  short_title: string;
+  subtitle: string;
+  faculty_count: number;
+  dept_count: number;
+  module_count: number;
+  monograph_count: number;
+  flagship_count: number;
+}
+
+const pillars: PillarItem[] = [...(data.pillars as PillarItem[])].sort(
+  (a, b) => a.order - b.order
+);
+---
+
+<section class="ulug-pillars-section not-content" aria-labelledby="ulug-pillars-heading">
+  <div class="ulug-pillars-head">
+    <span class="ulug-pillars-kicker">BİLİMSEL SINIFLANDIRMA</span>
+    <h2 id="ulug-pillars-heading">5 Üst Bilim Alanı</h2>
+    <p class="ulug-pillars-sub">
+      21 fakülte ve 374 akademik bölüm, küresel bilgi taksonomisi doğrultusunda beş ana bilim çatısı altında yapılandırılmıştır.
+    </p>
+  </div>
+
+  <div class="ulug-pillars-grid" role="group" aria-label="5 Üst Bilim Alanı Seçici">
+    {
+      pillars.map((p) => (
+        <button
+          type="button"
+          class="ulug-pillar-card"
+          data-pillar-btn={p.id}
+          aria-pressed="false"
+        >
+          <div class="ulug-pillar-top">
+            <span class="ulug-pillar-idx">{String(p.order).padStart(2, '0')}</span>
+            <span class="ulug-pillar-arrow" aria-hidden="true">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="ulug-pillar-body">
+            <h3 class="ulug-pillar-title">{p.title}</h3>
+            <p class="ulug-pillar-desc">{p.subtitle}</p>
+          </div>
+
+          <div class="ulug-pillar-stats">
+            <div class="ulug-pillar-stat-row">
+              <span>{p.faculty_count} fakülte · {p.dept_count} bölüm</span>
+            </div>
+            <div class="ulug-pillar-stat-row">
+              <span>{p.module_count} modül · {p.monograph_count} monograf</span>
+            </div>
+            <div class="ulug-pillar-stat-foot">
+              <span class="ulug-pillar-flagship">{p.flagship_count} amiral</span>
+            </div>
+          </div>
+        </button>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  (() => {
+    const buttons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-pillar-btn]')
+    );
+    if (buttons.length === 0) return;
+
+    const syncActiveState = (activeId: string) => {
+      const normalized = activeId === 'all' ? '' : activeId;
+      for (const btn of buttons) {
+        const isMatch = Boolean(normalized) && btn.dataset.pillarBtn === normalized;
+        btn.classList.toggle('is-active', isMatch);
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      }
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        const pillarId = btn.dataset.pillarBtn;
+        if (!pillarId) return;
+        window.dispatchEvent(
+          new CustomEvent('ulug:select-pillar', { detail: pillarId })
+        );
+        const atlasSection = document.getElementById('tum-bolumler');
+        atlasSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    window.addEventListener('ulug:pillar-changed', (ev: Event) => {
+      const customEv = ev as CustomEvent<unknown>;
+      const detail = customEv.detail;
+      let activeId = '';
+
+      if (typeof detail === 'string') {
+        activeId = detail;
+      } else if (detail && typeof detail === 'object') {
+        const payload = detail as Record<string, unknown>;
+        if (typeof payload.pillarId === 'string') {
+          activeId = payload.pillarId;
+        } else if (typeof payload.id === 'string') {
+          activeId = payload.id;
+        }
+      }
+
+      syncActiveState(activeId);
+    });
+  })();
+</script>
+
+<style>
+  .ulug-pillars-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .ulug-pillars-head {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ulug-pillars-kicker {
+    display: block;
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+    margin-bottom: 0.3rem;
+  }
+
+  .ulug-pillars-head h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+    line-height: 1.15;
+  }
+
+  .ulug-pillars-sub {
+    margin: 0.4rem 0 0;
+    font-size: 0.92rem;
+    color: var(--muted-foreground);
+    max-width: 66ch;
+    line-height: 1.5;
+  }
+
+  .ulug-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .ulug-pillar-card {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    min-width: 0;
+    padding: 1.05rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .ulug-pillar-card:hover {
+    border-color: var(--muted-foreground);
+    background: var(--accent);
+  }
+
+  .ulug-pillar-card:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+
+  .ulug-pillar-card.is-active,
+  .ulug-pillar-card[aria-pressed='true'] {
+    border-color: var(--foreground);
+    background: var(--secondary);
+    box-shadow: inset 0 0 0 1px var(--foreground);
+  }
+
+  .ulug-pillar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .ulug-pillar-idx {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    transition: color 0.15s ease;
+  }
+
+  .ulug-pillar-card:hover .ulug-pillar-idx,
+  .ulug-pillar-card.is-active .ulug-pillar-idx {
+    color: var(--foreground);
+  }
+
+  .ulug-pillar-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-foreground);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+
+  .ulug-pillar-card:hover .ulug-pillar-arrow,
+  .ulug-pillar-card.is-active .ulug-pillar-arrow {
+    color: var(--foreground);
+    transform: translateX(2px);
+  }
+
+  .ulug-pillar-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .ulug-pillar-title {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--foreground);
+  }
+
+  .ulug-pillar-desc {
+    margin: 0;
+    font-size: 0.79rem;
+    line-height: 1.48;
+    color: var(--muted-foreground);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ulug-pillar-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 100%;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.71rem;
+    line-height: 1.35;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-pillar-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .ulug-pillar-stat-foot {
+    margin-top: 0.2rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .ulug-pillar-flagship {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.48rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .ulug-pillar-card.is-active .ulug-pillar-flagship {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+  }
+
+  @media (max-width: 1080px) {
+    .ulug-pillars-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ulug-pillars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .ulug-pillars-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,8 +1,11 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+import data from '../data/uaos-home.json';
 
-const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const u = (route: string) => `${base}${route.replace(/^\//, '')}`;
+
+const pillars = [...data.pillars].sort((a, b) => a.order - b.order);
 ---
 
 <Default><slot /></Default>
@@ -13,26 +16,55 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
       <div class="ulug-footer-brand">
         <a class="ulug-footer-logo" href={u('')}>
           <svg
-            width="28"
-            height="28"
+            class="ulug-crest-mark"
+            width="30"
+            height="30"
             viewBox="0 0 42 42"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
-            <circle cx="21" cy="21" r="19" fill="#091018" stroke="url(#ulugFtrRing)" stroke-width="1.4" />
-            <ellipse cx="21" cy="21" rx="15" ry="6.8" transform="rotate(-28 21 21)" stroke="#12b8c4" stroke-width="1.1" stroke-opacity="0.82" />
-            <ellipse cx="21" cy="21" rx="15" ry="6.8" transform="rotate(28 21 21)" stroke="#d4af37" stroke-width="1.1" stroke-opacity="0.82" />
-            <rect x="13.5" y="13.5" width="15" height="15" stroke="#d4af37" stroke-width="1.15" />
-            <rect x="13.5" y="13.5" width="15" height="15" transform="rotate(45 21 21)" stroke="#d4af37" stroke-width="1.15" />
-            <circle cx="21" cy="21" r="2.8" fill="#9ceef4" />
-            <defs>
-              <linearGradient id="ulugFtrRing" x1="2" y1="2" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#12b8c4" />
-                <stop offset="0.55" stop-color="#d4af37" />
-                <stop offset="1" stop-color="#12b8c4" stop-opacity="0.4" />
-              </linearGradient>
-            </defs>
+            <circle cx="21" cy="21" r="19" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" />
+            <ellipse
+              cx="21"
+              cy="21"
+              rx="15"
+              ry="6.8"
+              transform="rotate(-28 21 21)"
+              stroke="currentColor"
+              stroke-opacity="0.65"
+              stroke-width="1.1"
+            />
+            <ellipse
+              cx="21"
+              cy="21"
+              rx="15"
+              ry="6.8"
+              transform="rotate(28 21 21)"
+              stroke="currentColor"
+              stroke-opacity="0.65"
+              stroke-width="1.1"
+            />
+            <rect
+              x="13.5"
+              y="13.5"
+              width="15"
+              height="15"
+              stroke="currentColor"
+              stroke-opacity="0.9"
+              stroke-width="1.15"
+            />
+            <rect
+              x="13.5"
+              y="13.5"
+              width="15"
+              height="15"
+              transform="rotate(45 21 21)"
+              stroke="currentColor"
+              stroke-opacity="0.9"
+              stroke-width="1.15"
+            />
+            <circle cx="21" cy="21" r="2.8" fill="currentColor" />
           </svg>
           <div>
             <div class="ulug-brand-title">ULUĞ</div>
@@ -41,7 +73,9 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
         </a>
 
         <p class="ulug-footer-desc">
-          21 fakülte, 374 bölüm, 156 ders modülü, 50 araştırma monografı ve 5 kod laboratuvarını tek açık kaynak standartta birleştiren akademik platform.
+          {data.stats.containers} fakülte, {data.stats.disciplines} bölüm, {data.stats.course_modules} ders modülü,{' '}
+          {data.stats.monographs} araştırma monografı ve {data.stats.labs} kod laboratuvarını tek açık kaynak standartta
+          birleştiren akademik platform.
         </p>
 
         <p class="ulug-footer-quote">“Âlimlerin eserleri ebediyen kalır.” — Uluğ Bey</p>
@@ -51,20 +85,20 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
         <h3>Keşfet</h3>
         <ul>
           <li><a href={u('genel-bakis/')}>ULUĞ Mimarisi &amp; 7 Kademe</a></li>
-          <li><a href={u('fakulteler/')}>21 Tematik Fakülte</a></li>
-          <li><a href={u('bolumler/')}>374 Akademik Bölüm</a></li>
-          <li><a href={u('amiral/')}>26 Amiral Bölüm (7/7)</a></li>
+          <li><a href={u('fakulteler/')}>{data.stats.containers} Tematik Fakülte</a></li>
+          <li><a href={u('bolumler/')}>{data.stats.disciplines} Akademik Bölüm</a></li>
+          <li><a href={u('amiral/')}>{data.stats.full_tier_disciplines} Amiral Bölüm (7/7)</a></li>
         </ul>
       </nav>
 
       <nav class="ulug-footer-col" aria-label="İçerik">
         <h3>İçerik</h3>
         <ul>
-          <li><a href={u('moduller/')}>156 Ders Modülü</a></li>
-          <li><a href={u('monograflar/')}>50 Araştırma Monografı</a></li>
-          <li><a href={u('rotalar/')}>6 Polimatik Rota</a></li>
-          <li><a href={u('laboratuvar/')}>5 Kod Laboratuvarı</a></li>
-          <li><a href={u('zihinsel-modeller/')}>16 Zihinsel Model</a></li>
+          <li><a href={u('moduller/')}>{data.stats.course_modules} Ders Modülü</a></li>
+          <li><a href={u('monograflar/')}>{data.stats.monographs} Araştırma Monografı</a></li>
+          <li><a href={u('rotalar/')}>{data.stats.tracks} Polimatik Rota</a></li>
+          <li><a href={u('laboratuvar/')}>{data.stats.labs} Kod Laboratuvarı</a></li>
+          <li><a href={u('zihinsel-modeller/')}>{data.mental_models.length} Zihinsel Model</a></li>
         </ul>
       </nav>
 
@@ -72,8 +106,8 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
         <h3>Kaynaklar</h3>
         <ul>
           <li><a href={u('disiplinler/')}>Disiplin Kataloğu</a></li>
+          <li><a href={u('ek-kaynaklar/')}>{data.stats.extra_docs} Ek Alan Rehberi</a></li>
           <li><a href={u('sozluk/')}>Akademik Sözlük</a></li>
-          <li><a href={u('ek-kaynaklar/')}>12 Ek Alan Rehberi</a></li>
           <li><a href={u('ders-sablonu/')}>Ders Modülü Şablonu</a></li>
           <li><a href={u('katki-rehberi/')}>Katkı Rehberi</a></li>
           <li><a href={u('lisans/')}>MIT Lisansı</a></li>
@@ -81,14 +115,69 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
       </nav>
     </div>
 
+    <div class="ulug-footer-pillars" role="navigation" aria-label="5 Üst Bilim Alanı">
+      <div class="ulug-ftr-pillars-head">
+        <span class="ulug-ftr-pillars-kicker">5 ÜST BİLİM ALANI</span>
+        <a class="ulug-ftr-pillars-all" href={u('fakulteler/')}>
+          <span>Fakülteler</span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="ulug-ftr-pillars-row">
+        {
+          pillars.map((p) => (
+            <a class="ulug-ftr-pillar-link" href={u('fakulteler/')} title={p.title}>
+              <span class="ulug-ftr-pillar-top">
+                <span class="ulug-ftr-pillar-idx">{String(p.order).padStart(2, '0')}</span>
+                <span class="ulug-ftr-pillar-meta">
+                  {p.faculty_count} fakülte · {p.dept_count} bölüm
+                </span>
+              </span>
+              <span class="ulug-ftr-pillar-title">{p.short_title}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
     <div class="ulug-footer-bottom">
       <p class="ulug-copyright">
         © 2024–2026 <strong>ULUĞ</strong> ·{' '}
-        <a href="https://github.com/ARAT-DYNAMICS" target="_blank" rel="noopener noreferrer">Arat Dynamics</a>{' '}
+        <a href="https://github.com/ARAT-DYNAMICS" target="_blank" rel="noopener noreferrer">
+          Arat Dynamics
+        </a>{' '}
         açık bilim girişimi.
       </p>
-      <button id="uaos-back-to-top" class="ulug-top-btn" type="button">
-        Yukarı çık ↑
+      <button id="uaos-ftr-back-to-top" class="ulug-top-btn" type="button">
+        <span>Yukarı çık</span>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 19V5" />
+          <path d="m5 12 7-7 7 7" />
+        </svg>
       </button>
     </div>
   </div>
@@ -96,7 +185,7 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
 
 <script>
   (() => {
-    const btn = document.getElementById('uaos-back-to-top');
+    const btn = document.getElementById('uaos-ftr-back-to-top');
     btn?.addEventListener('click', () => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
@@ -114,7 +203,7 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
   .ulug-footer-inner {
     display: flex;
     flex-direction: column;
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .ulug-footer-grid {
@@ -133,9 +222,15 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
   .ulug-footer-logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.7rem;
     text-decoration: none;
+    color: var(--foreground);
     width: fit-content;
+  }
+
+  .ulug-crest-mark {
+    flex: 0 0 auto;
+    color: var(--foreground);
   }
 
   .ulug-brand-title {
@@ -162,6 +257,8 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
 
   .ulug-footer-quote {
     margin: 0;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid var(--border);
     font-size: 0.78rem;
     font-style: italic;
     color: var(--muted-foreground);
@@ -170,13 +267,14 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
   .ulug-footer-col {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.65rem;
   }
 
   .ulug-footer-col h3 {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
+    letter-spacing: 0.02em;
     color: var(--foreground);
   }
 
@@ -198,6 +296,98 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
 
   .ulug-footer-col a:hover {
     color: var(--foreground);
+  }
+
+  /* 5 Üst Bilim Alanı Row */
+  .ulug-footer-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .ulug-ftr-pillars-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .ulug-ftr-pillars-kicker {
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-ftr-pillars-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color 0.14s ease;
+  }
+
+  .ulug-ftr-pillars-all:hover {
+    color: var(--foreground);
+  }
+
+  .ulug-ftr-pillars-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .ulug-ftr-pillar-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--background);
+    text-decoration: none;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .ulug-ftr-pillar-link:hover {
+    border-color: var(--foreground);
+    background: var(--muted);
+  }
+
+  .ulug-ftr-pillar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .ulug-ftr-pillar-idx {
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-ftr-pillar-meta {
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ulug-ftr-pillar-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+    line-height: 1.3;
   }
 
   .ulug-footer-bottom {
@@ -228,22 +418,26 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
 
   .ulug-top-btn {
     cursor: pointer;
-    padding: 0.35rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.36rem 0.78rem;
     border-radius: var(--radius);
     border: 1px solid var(--border);
     background: var(--background);
     color: var(--muted-foreground);
     font-size: 0.78rem;
     font-weight: 500;
-    transition: color 0.14s ease, border-color 0.14s ease;
+    transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
   }
 
   .ulug-top-btn:hover {
     color: var(--foreground);
     border-color: var(--foreground);
+    background: var(--secondary);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1080px) {
     .ulug-footer-grid {
       grid-template-columns: 1fr 1fr;
     }
@@ -251,10 +445,24 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
     .ulug-footer-brand {
       grid-column: 1 / -1;
     }
+
+    .ulug-ftr-pillars-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 760px) {
+    .ulug-footer {
+      margin-top: 3rem;
+      padding: 2.25rem 0 1.5rem;
+    }
+
     .ulug-footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .ulug-ftr-pillars-row {
       grid-template-columns: 1fr;
     }
   }
