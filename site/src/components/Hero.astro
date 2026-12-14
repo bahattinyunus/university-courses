@@ -16,82 +16,81 @@ const telemetry = [
 ];
 ---
 
-<section class="uaos-hero hero not-content" aria-label="ULUĞ — Açık Bilim Gözlemevi Tanıtım">
-  <div class="uaos-hero-bg" aria-hidden="true">
-    <svg class="uaos-orbit-svg" viewBox="0 0 900 480" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="670" cy="230" r="190" stroke="url(#heroOrb1)" stroke-width="0.9" stroke-dasharray="4 7" />
-      <circle cx="670" cy="230" r="275" stroke="url(#heroOrb2)" stroke-width="0.7" stroke-opacity="0.6" />
-      <ellipse cx="670" cy="230" rx="340" ry="118" transform="rotate(-14 670 230)" stroke="url(#heroOrb1)" stroke-width="0.75" stroke-opacity="0.5" />
-      <circle cx="480" cy="230" r="2.5" fill="#16c2cf" />
-      <circle cx="848" cy="166" r="2.5" fill="#e0ba4c" />
-      <defs>
-        <linearGradient id="heroOrb1" x1="400" y1="60" x2="880" y2="420" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#16c2cf" stop-opacity="0.45" />
-          <stop offset="0.5" stop-color="#e0ba4c" stop-opacity="0.35" />
-          <stop offset="1" stop-color="#16c2cf" stop-opacity="0.05" />
-        </linearGradient>
-        <linearGradient id="heroOrb2" x1="420" y1="20" x2="900" y2="450" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#e0ba4c" stop-opacity="0.35" />
-          <stop offset="1" stop-color="#16c2cf" stop-opacity="0.08" />
-        </linearGradient>
-      </defs>
-    </svg>
-  </div>
+<section class="ulug-hero not-content" aria-label="ULUĞ — Açık Bilim Gözlemevi Tanıtım">
+  <div class="ulug-hero-stage">
+    <div class="ulug-hero-copy">
+      <a class="ulug-announcement" href={u('genel-bakis/')}>
+        <span>UAOS v5.5 · 21 Fakülte, 374 Bölüm, %100 Site İçi Arşiv</span>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
 
-  <div class="uaos-hero-stage">
-    <div class="uaos-hero-copy">
-      <div class="uaos-eyebrow-row">
-        <div class="uaos-eyebrow">
-          <span class="uaos-eyebrow-dot" aria-hidden="true"></span>
-          <span>ARAT DYNAMICS · AÇIK BİLİM GÖZLEMEVİ · UAOS v5.5</span>
-        </div>
-        <span class="uaos-coords-pill">39°40′N 67°00′E · SEMERKANT</span>
-      </div>
-
-      <h1 class="uaos-hero-title">
+      <h1 class="ulug-hero-title">
         ULUĞ
-        <span class="uaos-hero-serif">Açık Bilim Gözlemevi &amp; Evrensel Akademik Sistem</span>
+        <span class="ulug-hero-sub">Açık Bilim Gözlemevi ve Evrensel Akademik Sistem</span>
       </h1>
 
-      <p class="uaos-hero-lead">
-        Semerkant Rasathanesi’nin bilimsel ölçüm mirasından ilham alan; <strong>{data.stats.containers} fakülte</strong>,{' '}
-        <strong>{data.stats.disciplines} akademik bölüm</strong>, <strong>{data.stats.course_modules} ders modülü</strong>{' '}
-        ve <strong>{data.stats.monographs} sınır araştırma monografını</strong> tek 7-kademeli açık kaynak bilgi mimarisinde birleştiren evrensel akademik sistem.
+      <p class="ulug-hero-lead">
+        Semerkant Rasathanesi’nin bilimsel ölçüm ve tasnif mirasından ilham alarak{' '}
+        <strong>{data.stats.containers} fakülte</strong>, <strong>{data.stats.disciplines} bölüm</strong>,{' '}
+        <strong>{data.stats.course_modules} ders modülü</strong>, <strong>{data.stats.monographs} monograf</strong>{' '}
+        ve <strong>{data.stats.labs} kod laboratuvarını</strong> tek standart 7-kademeli mimaride toplar.
       </p>
 
-      <div class="uaos-hero-spotlight">
-        <label class="uaos-spotlight-field" for="uaos-hero-search">
-          <span class="uaos-spotlight-icon" aria-hidden="true">🔍</span>
+      <div class="ulug-hero-search-row">
+        <label class="ulug-spotlight-field" for="uaos-hero-search">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
           <input
             id="uaos-hero-search"
             type="search"
-            placeholder="374 bölüm içinde anında ara… (yazılım, tıp, kuantum, hukuk)"
+            placeholder="374 bölüm içinde ara… (yazılım, tıp, kuantum, hukuk)"
             autocomplete="off"
           />
         </label>
-        <button id="uaos-hero-cmd" class="uaos-spotlight-kbd" type="button" title="Tüm 666+ sayfada Pagefind araması">
+        <button id="uaos-hero-cmd" class="ulug-kbd-btn" type="button" title="Tüm sayfalarda Pagefind araması">
           Ctrl K
         </button>
       </div>
 
-      <div class="uaos-hero-actions">
-        <a class="uaos-btn primary" href="#tum-bolumler">
-          <span>21 Fakülte &amp; 374 Bölüm</span>
+      <div class="ulug-hero-actions">
+        <a class="ulug-btn primary" href="#tum-bolumler">
+          <span>374 Bölümü Keşfet</span>
           <span aria-hidden="true">↓</span>
         </a>
-        <a class="uaos-btn gold" href={u('monograflar/')}>
-          <span>50 Araştırma Monografı</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a class="uaos-btn ghost" href={u('genel-bakis/')}>
+        <a class="ulug-btn secondary" href={u('genel-bakis/')}>
           <span>ULUĞ Mimarisi</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
 
-    <div class="uaos-hero-visual">
-      <div class="uaos-visual-frame">
+    <div class="ulug-hero-visual">
+      <div class="ulug-visual-frame">
         <Image
           src={heroArt}
           alt="ULUĞ Açık Bilim Gözlemevi"
@@ -99,20 +98,16 @@ const telemetry = [
           loading="eager"
           fetchpriority="high"
         />
-        <div class="uaos-visual-hud">
-          <span class="uaos-hud-pill">✦ %100 Site İçi Arşiv · 0 Dış Yönlendirme</span>
-          <span class="uaos-hud-pill gold">ULUĞ · MIT Açık Kaynak</span>
-        </div>
       </div>
     </div>
   </div>
 
-  <div class="uaos-telemetry" role="navigation" aria-label="Akademik Kapsam Telemetrisi">
+  <div class="ulug-telemetry" role="navigation" aria-label="Akademik Kapsam Telemetrisi">
     {
       telemetry.map((t) => (
-        <a class="uaos-tel-item" href={u(t.href)}>
-          <span class="uaos-tel-val">{t.val.toLocaleString('tr-TR')}</span>
-          <span class="uaos-tel-lbl">{t.label}</span>
+        <a class="ulug-tel-item" href={u(t.href)}>
+          <span class="ulug-tel-val">{t.val.toLocaleString('tr-TR')}</span>
+          <span class="ulug-tel-lbl">{t.label}</span>
         </a>
       ))
     }
@@ -147,432 +142,277 @@ const telemetry = [
 </script>
 
 <style>
-  .uaos-hero {
-    position: relative;
-    margin: 0.25rem 0 2.75rem;
-    padding: clamp(1.75rem, 3.6vw, 3.1rem) clamp(1.25rem, 3vw, 2.75rem) 1.5rem;
-    border-radius: 1.35rem;
-    border: 1px solid var(--sl-color-hairline-light);
-    background:
-      radial-gradient(ellipse 65% 55% at 15% 0%, rgba(22, 194, 207, 0.14), transparent 62%),
-      radial-gradient(ellipse 55% 55% at 88% 15%, rgba(224, 186, 76, 0.13), transparent 62%),
-      linear-gradient(165deg, var(--uaos-surface-elevated) 0%, var(--uaos-surface) 58%, var(--sl-color-bg) 100%);
-    overflow: hidden;
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+  .ulug-hero {
+    padding: clamp(2rem, 4.2vw, 3.6rem) 0 2.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
   }
 
-  .uaos-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--sl-color-accent), var(--uaos-gold), transparent);
-  }
-
-  .uaos-hero-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  .uaos-orbit-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.78;
-    animation: uaosFloat 24s ease-in-out infinite alternate;
-  }
-
-  @keyframes uaosFloat {
-    from {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    to {
-      transform: translate3d(-12px, 8px, 0) scale(1.03);
-    }
-  }
-
-  .uaos-hero-stage {
-    position: relative;
+  .ulug-hero-stage {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-    gap: clamp(1.5rem, 3vw, 2.75rem);
+    gap: clamp(1.75rem, 3.5vw, 3.25rem);
     align-items: center;
   }
 
-  .uaos-hero-copy {
+  .ulug-hero-copy {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
+    gap: 1.15rem;
   }
 
-  .uaos-eyebrow-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.55rem;
-  }
-
-  .uaos-eyebrow {
+  .ulug-announcement {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     width: fit-content;
     padding: 0.3rem 0.78rem;
     border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--uaos-gold) 45%, transparent);
-    background: var(--uaos-gold-soft);
-    font-family: var(--sl-font-mono);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--uaos-gold);
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
-  .uaos-coords-pill {
-    font-family: var(--sl-font-mono);
-    font-size: 0.67rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    padding: 0.28rem 0.68rem;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 35%, transparent);
-    background: var(--uaos-cyan-soft);
-    color: var(--sl-color-accent-high);
+  .ulug-announcement:hover {
+    background: var(--accent);
+    border-color: var(--foreground);
   }
 
-  .uaos-eyebrow-dot {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 999px;
-    background: var(--sl-color-accent);
-    box-shadow: 0 0 10px var(--sl-color-accent);
-  }
-
-  .uaos-hero-title {
+  .ulug-hero-title {
     margin: 0;
-    font-size: clamp(2.15rem, 4.1vw, 3.45rem);
-    font-weight: 800;
-    line-height: 1.07;
-    letter-spacing: -0.03em;
-    color: var(--sl-color-white);
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .uaos-hero-serif {
-    font-family: var(--uaos-font-serif);
-    font-style: italic;
-    font-weight: 500;
-    font-size: clamp(1.65rem, 3vw, 2.55rem);
-    letter-spacing: -0.01em;
-    background: linear-gradient(115deg, var(--sl-color-accent-high) 0%, var(--uaos-gold) 78%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .uaos-hero-lead {
-    margin: 0;
-    font-size: clamp(0.95rem, 1.15vw, 1.05rem);
-    line-height: 1.65;
-    color: var(--sl-color-gray-2);
-    max-width: 58ch;
-  }
-
-  .uaos-hero-lead strong {
-    color: var(--sl-color-white);
+    gap: 0.35rem;
+    font-size: clamp(2.4rem, 4.6vw, 3.85rem);
     font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    color: var(--foreground);
   }
 
-  /* Inline Hero Spotlight Search */
-  .uaos-hero-spotlight {
+  .ulug-hero-sub {
+    font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--muted-foreground);
+  }
+
+  .ulug-hero-lead {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+    max-width: 56ch;
+  }
+
+  .ulug-hero-lead strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  .ulug-hero-search-row {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     max-width: 34rem;
-    padding: 0.38rem 0.45rem 0.38rem 0.85rem;
-    border-radius: 0.85rem;
-    border: 1px solid var(--sl-color-hairline-light);
-    background: color-mix(in srgb, var(--sl-color-bg) 82%, transparent);
-    backdrop-filter: blur(10px);
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    padding: 0.36rem 0.42rem 0.36rem 0.85rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--background);
+    transition: border-color 0.15s ease;
   }
 
-  .uaos-hero-spotlight:focus-within {
-    border-color: var(--sl-color-accent);
-    box-shadow: 0 0 0 3px var(--uaos-cyan-soft);
+  .ulug-hero-search-row:focus-within {
+    border-color: var(--foreground);
   }
 
-  .uaos-spotlight-field {
+  .ulug-spotlight-field {
     flex: 1;
     display: flex;
     align-items: center;
     gap: 0.55rem;
     min-width: 0;
+    color: var(--muted-foreground);
   }
 
-  .uaos-spotlight-icon {
-    font-size: 0.92rem;
-    opacity: 0.85;
-  }
-
-  .uaos-spotlight-field input {
+  .ulug-spotlight-field input {
     width: 100%;
     border: 0;
     background: transparent;
-    color: var(--sl-color-white);
-    font-size: 0.9rem;
+    color: var(--foreground);
+    font-size: 0.88rem;
     outline: none;
   }
 
-  .uaos-spotlight-field input::placeholder {
-    color: var(--sl-color-gray-3);
+  .ulug-spotlight-field input::placeholder {
+    color: var(--muted-foreground);
   }
 
-  .uaos-spotlight-kbd {
+  .ulug-kbd-btn {
     cursor: pointer;
     flex: 0 0 auto;
-    padding: 0.34rem 0.62rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--sl-color-hairline-light);
-    background: var(--uaos-surface-elevated);
-    color: var(--sl-color-gray-2);
+    padding: 0.32rem 0.6rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--muted-foreground);
     font-family: var(--sl-font-mono);
     font-size: 0.72rem;
-    font-weight: 700;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    font-weight: 600;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
 
-  .uaos-spotlight-kbd:hover {
-    border-color: var(--sl-color-accent);
-    color: var(--sl-color-accent-high);
+  .ulug-kbd-btn:hover {
+    color: var(--foreground);
+    border-color: var(--foreground);
   }
 
-  /* 3-Button Action Row */
-  .uaos-hero-actions {
+  .ulug-hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem;
-    padding-top: 0.15rem;
+    padding-top: 0.25rem;
   }
 
-  .uaos-btn {
+  .ulug-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.68rem 1.18rem;
-    border-radius: 999px;
+    height: 2.5rem;
+    padding: 0 1.15rem;
+    border-radius: var(--radius);
     font-size: 0.88rem;
-    font-weight: 700;
+    font-weight: 500;
     text-decoration: none;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   }
 
-  .uaos-btn:hover {
-    transform: translateY(-2px);
+  .ulug-btn.primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 
-  .uaos-btn.primary {
-    background: linear-gradient(125deg, var(--sl-color-accent) 0%, #2dd4bf 100%);
-    color: #041219;
-    box-shadow: 0 10px 28px rgba(22, 194, 207, 0.28);
+  .ulug-btn.primary:hover {
+    opacity: 0.9;
   }
 
-  .uaos-btn.primary:hover {
-    box-shadow: 0 14px 34px rgba(22, 194, 207, 0.42);
+  .ulug-btn.secondary {
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
   }
 
-  .uaos-btn.gold {
-    border: 1px solid color-mix(in srgb, var(--uaos-gold) 55%, transparent);
-    background: var(--uaos-gold-soft);
-    color: var(--uaos-gold);
+  .ulug-btn.secondary:hover {
+    background: var(--accent);
   }
 
-  .uaos-btn.gold:hover {
-    border-color: var(--uaos-gold);
-  }
-
-  .uaos-btn.ghost {
-    border: 1px solid var(--sl-color-hairline-light);
-    background: color-mix(in srgb, var(--sl-color-bg) 65%, transparent);
-    color: var(--sl-color-gray-1);
-  }
-
-  .uaos-btn.ghost:hover {
-    border-color: var(--sl-color-accent);
-    color: var(--sl-color-white);
-  }
-
-  /* Widescreen 16:9 Observatory Visual */
-  .uaos-visual-frame {
-    position: relative;
-    border-radius: 1.05rem;
+  .ulug-visual-frame {
+    border-radius: calc(var(--radius) + 4px);
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--uaos-gold) 38%, transparent);
-    box-shadow:
-      0 24px 60px rgba(0, 0, 0, 0.48),
-      0 0 0 1px rgba(22, 194, 207, 0.12);
+    border: 1px solid var(--border);
     aspect-ratio: 16 / 10;
-    background: var(--sl-color-black);
+    background: var(--secondary);
   }
 
-  .uaos-visual-frame :global(img) {
+  .ulug-visual-frame :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
 
-  .uaos-visual-hud {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: 1.75rem 0.9rem 0.75rem;
-    background: linear-gradient(to top, rgba(6, 10, 19, 0.88) 0%, rgba(6, 10, 19, 0.42) 55%, transparent 100%);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.45rem;
-  }
-
-  .uaos-hud-pill {
-    font-family: var(--sl-font-mono);
-    font-size: 0.69rem;
-    font-weight: 600;
-    padding: 0.24rem 0.58rem;
-    border-radius: 999px;
-    background: rgba(8, 13, 24, 0.78);
-    border: 1px solid rgba(158, 242, 248, 0.28);
-    color: #e2f8fb;
-    backdrop-filter: blur(8px);
-  }
-
-  .uaos-hud-pill.gold {
-    border-color: rgba(224, 186, 76, 0.45);
-    color: #f4d67c;
-  }
-
-  /* Symmetrical 6-column Telemetry Strip (zero orphan card!) */
-  .uaos-telemetry {
-    position: relative;
-    margin-top: 2rem;
+  .ulug-telemetry {
+    margin-top: 2.25rem;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    border-radius: 0.95rem;
-    border: 1px solid var(--sl-color-hairline-light);
-    background: color-mix(in srgb, var(--sl-color-bg) 76%, transparent);
-    backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--background);
     overflow: hidden;
   }
 
-  .uaos-tel-item {
+  .ulug-tel-item {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 0.22rem;
-    padding: 0.95rem 0.6rem;
+    gap: 0.2rem;
+    padding: 1rem 0.6rem;
     text-decoration: none;
-    border-right: 1px solid var(--sl-color-hairline-shade);
-    transition: background 0.16s ease;
+    border-right: 1px solid var(--border);
+    transition: background-color 0.15s ease;
   }
 
-  .uaos-tel-item:last-child {
+  .ulug-tel-item:last-child {
     border-right: 0;
   }
 
-  .uaos-tel-item:hover {
-    background: var(--uaos-cyan-soft);
+  .ulug-tel-item:hover {
+    background: var(--accent);
   }
 
-  .uaos-tel-val {
+  .ulug-tel-val {
     font-family: var(--sl-font-mono);
     font-variant-numeric: tabular-nums;
-    font-size: clamp(1.3rem, 2vw, 1.72rem);
-    font-weight: 800;
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    font-weight: 700;
     line-height: 1.1;
-    background: linear-gradient(125deg, var(--sl-color-white) 10%, var(--sl-color-accent-high) 65%, var(--uaos-gold) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--foreground);
   }
 
-  .uaos-tel-lbl {
+  .ulug-tel-lbl {
     font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--sl-color-gray-2);
-  }
-
-  /* Light theme refinements */
-  :global([data-theme='light']) .uaos-hero {
-    background:
-      radial-gradient(ellipse 65% 55% at 15% 0%, rgba(11, 114, 133, 0.1), transparent 62%),
-      radial-gradient(ellipse 55% 55% at 88% 15%, rgba(140, 100, 6, 0.1), transparent 62%),
-      linear-gradient(165deg, #ffffff 0%, #f7f5ed 100%);
-    box-shadow: 0 20px 55px rgba(15, 23, 42, 0.08);
-  }
-
-  :global([data-theme='light']) .uaos-btn.primary {
-    color: #ffffff;
-    background: linear-gradient(125deg, #0b7285 0%, #0e9aa7 100%);
+    font-weight: 500;
+    color: var(--muted-foreground);
   }
 
   @media (max-width: 1024px) {
-    .uaos-hero-stage {
+    .ulug-hero-stage {
       grid-template-columns: 1fr;
     }
 
-    .uaos-telemetry {
+    .ulug-telemetry {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .uaos-tel-item {
-      border-bottom: 1px solid var(--sl-color-hairline-shade);
+    .ulug-tel-item {
+      border-bottom: 1px solid var(--border);
     }
 
-    .uaos-tel-item:nth-child(3n) {
+    .ulug-tel-item:nth-child(3n) {
       border-right: 0;
     }
 
-    .uaos-tel-item:nth-last-child(-n + 3) {
+    .ulug-tel-item:nth-last-child(-n + 3) {
       border-bottom: 0;
     }
   }
 
   @media (max-width: 560px) {
-    .uaos-telemetry {
+    .ulug-telemetry {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .uaos-tel-item:nth-child(3n) {
-      border-right: 1px solid var(--sl-color-hairline-shade);
+    .ulug-tel-item:nth-child(3n) {
+      border-right: 1px solid var(--border);
     }
 
-    .uaos-tel-item:nth-child(2n) {
+    .ulug-tel-item:nth-child(2n) {
       border-right: 0;
     }
 
-    .uaos-tel-item:nth-last-child(-n + 3) {
-      border-bottom: 1px solid var(--sl-color-hairline-shade);
+    .ulug-tel-item:nth-last-child(-n + 3) {
+      border-bottom: 1px solid var(--border);
     }
 
-    .uaos-tel-item:nth-last-child(-n + 2) {
+    .ulug-tel-item:nth-last-child(-n + 2) {
       border-bottom: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .uaos-orbit-svg {
-      animation: none;
-    }
-
-    .uaos-btn {
-      transition: none;
     }
   }
 </style>

@@ -57,11 +57,12 @@ class TestStarlightInfrastructure(unittest.TestCase):
 
         pkg = json.loads((ROOT / "site" / "package.json").read_text(encoding="utf-8"))
         deps = pkg.get("dependencies", {})
-        for dep in ("astro", "@astrojs/starlight", "remark-math", "rehype-katex", "katex"):
+        for dep in ("astro", "@astrojs/starlight", "starlight-theme-black", "remark-math", "rehype-katex", "katex"):
             self.assertIn(dep, deps, f"site/package.json must declare {dep}")
 
         config_text = (ROOT / "site" / "astro.config.mjs").read_text(encoding="utf-8")
         self.assertIn("@astrojs/starlight", config_text)
+        self.assertIn("starlightThemeBlack", config_text)
         self.assertIn("title: 'ULUĞ'", config_text)
         self.assertIn("ulug-crest.svg", config_text)
         self.assertIn("Footer: './src/components/Footer.astro'", config_text)

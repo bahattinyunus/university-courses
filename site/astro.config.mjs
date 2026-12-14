@@ -1,10 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightThemeBlack from 'starlight-theme-black';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 const base = process.env.ASTRO_BASE || '/';
+const navBase = base === '/' ? '' : base.replace(/\/$/, '');
 
 export default defineConfig({
   site: 'https://bahattinyunus.github.io',
@@ -30,28 +32,27 @@ export default defineConfig({
           lang: 'tr',
         },
       },
+      plugins: [
+        starlightThemeBlack({
+          navLinks: [
+            { label: 'Genel Bakış', link: `${navBase}/genel-bakis/` },
+            { label: 'Fakülteler', link: `${navBase}/fakulteler/` },
+            { label: 'Bölümler', link: `${navBase}/bolumler/` },
+            { label: 'Modüller', link: `${navBase}/moduller/` },
+            { label: 'Monograflar', link: `${navBase}/monograflar/` },
+            { label: 'Rotalar', link: `${navBase}/rotalar/` },
+            { label: 'Laboratuvar', link: `${navBase}/laboratuvar/` },
+          ],
+          docs: {
+            showMarkdownActions: false,
+          },
+        }),
+      ],
       social: [
         {
           icon: 'github',
           label: 'GitHub',
           href: 'https://github.com/bahattinyunus/university-courses',
-        },
-      ],
-      head: [
-        {
-          tag: 'link',
-          attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        },
-        {
-          tag: 'link',
-          attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        },
-        {
-          tag: 'link',
-          attrs: {
-            rel: 'stylesheet',
-            href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
-          },
         },
       ],
       customCss: ['./src/styles/uaos-theme.css', 'katex/dist/katex.min.css'],
