@@ -41,7 +41,9 @@ jobs:
 
       - name: Build Quartz 4 portal
         working-directory: site
-        run: npx quartz build
+        run: |
+          npx quartz build
+          python3 -c "import json, pathlib; p = pathlib.Path('public/static/contentIndex.json'); d = json.loads(p.read_text()); assert pathlib.Path('public/index.html').is_file() and len(d) >= 600, f'Unexpected node count: {len(d)}'; print(f'Verified {len(d)} indexed Quartz nodes')"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
