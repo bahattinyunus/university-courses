@@ -56,6 +56,7 @@ logs/
 site/.astro/
 site/dist/
 site/src/content/docs/
+site/src/data/
 site/src/assets/
 site/public/assets/
 

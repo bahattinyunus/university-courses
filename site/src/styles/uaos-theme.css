@@ -39,6 +39,17 @@
   --uaos-gold: #8a6408;
 }
 
+[data-has-hero] {
+  --sl-content-width: 78rem;
+}
+
+.hero h1 {
+  background: linear-gradient(120deg, var(--sl-color-white) 0%, var(--sl-color-accent-high) 68%, var(--uaos-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .hero img {
   border-radius: 1rem;
   border: 1px solid rgba(212, 175, 55, 0.35);

@@ -35,6 +35,7 @@ class TestStarlightInfrastructure(unittest.TestCase):
             "site/src/content.config.ts",
             "site/src/styles/uaos-theme.css",
             "site/src/components/Footer.astro",
+            "site/src/components/UaosHome.astro",
             ".github/workflows/deploy-pages.yml",
         )
         for rel in required_files:
@@ -111,6 +112,22 @@ class TestStarlightArtworksAndSync(unittest.TestCase):
         self.assertEqual(count_pages("amiral"), 26)
         self.assertEqual(count_pages("moduller"), 156)
         self.assertEqual(count_pages("monograflar"), 50)
+        self.assertTrue((self.docs_dir / "bolumler" / "index.md").is_file(), "Missing bolumler/index.md")
+        self.assertEqual(count_pages("bolumler"), 374)
+
+        index_mdx_text = (self.docs_dir / "index.mdx").read_text(encoding="utf-8")
+        self.assertIn("UaosHome", index_mdx_text, "index.mdx must render UaosHome showcase component")
+
+        home_json_path = ROOT / "site" / "src" / "data" / "uaos-home.json"
+        self.assertTrue(home_json_path.is_file(), "Missing site/src/data/uaos-home.json")
+        home_data = json.loads(home_json_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(home_data.get("faculties", [])), 21)
+        all_home_depts = [d for fac in home_data["faculties"] for d in fac.get("disciplines", [])]
+        self.assertEqual(len(all_home_depts), 374)
+        self.assertEqual(sum(1 for d in all_home_depts if d.get("flagship")), 26)
+        self.assertEqual(len(home_data.get("tracks", [])), 6)
+        self.assertEqual(len(home_data.get("monographs", [])), 50)
+        self.assertEqual(len(home_data.get("mental_models", [])), 16)
 
         for md_file in self.docs_dir.rglob("*.md"):
             txt = md_file.read_text(encoding="utf-8")
