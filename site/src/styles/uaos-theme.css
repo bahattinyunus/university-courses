@@ -110,3 +110,34 @@ nav.sidebar a[aria-current='page'] {
   font-weight: 700;
   box-shadow: inset 2px 0 0 var(--uaos-gold);
 }
+
+/* Editorial Observatory documentation polish */
+html {
+  scroll-behavior: smooth;
+}
+
+.sl-markdown-content [id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.sl-markdown-content > p > img {
+  border-radius: 1rem;
+  border: 1px solid var(--sl-color-hairline-light);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: cover;
+}
+
+.sl-markdown-content blockquote {
+  border-inline-start: 3px solid var(--uaos-gold);
+  background: color-mix(in srgb, var(--uaos-gold-soft) 45%, var(--uaos-surface));
+  padding: 0.9rem 1.15rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  font-family: var(--uaos-font-serif);
+  font-size: 1.03rem;
+}
+
+.sl-markdown-content tbody tr:hover {
+  background: color-mix(in srgb, var(--uaos-cyan-soft) 35%, transparent);
+}

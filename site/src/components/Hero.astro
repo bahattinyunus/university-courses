@@ -40,9 +40,12 @@ const telemetry = [
 
   <div class="uaos-hero-stage">
     <div class="uaos-hero-copy">
-      <div class="uaos-eyebrow">
-        <span class="uaos-eyebrow-dot" aria-hidden="true"></span>
-        <span>ARAT DYNAMICS · AÇIK BİLİM GÖZLEMEVİ · UAOS v5.5</span>
+      <div class="uaos-eyebrow-row">
+        <div class="uaos-eyebrow">
+          <span class="uaos-eyebrow-dot" aria-hidden="true"></span>
+          <span>ARAT DYNAMICS · AÇIK BİLİM GÖZLEMEVİ · UAOS v5.5</span>
+        </div>
+        <span class="uaos-coords-pill">39°40′N 67°00′E · SEMERKANT</span>
       </div>
 
       <h1 class="uaos-hero-title">
@@ -66,7 +69,7 @@ const telemetry = [
             autocomplete="off"
           />
         </label>
-        <button id="uaos-hero-cmd" class="uaos-spotlight-kbd" type="button" title="Tüm 646 sayfada Pagefind araması">
+        <button id="uaos-hero-cmd" class="uaos-spotlight-kbd" type="button" title="Tüm 666+ sayfada Pagefind araması">
           Ctrl K
         </button>
       </div>
@@ -97,7 +100,7 @@ const telemetry = [
           fetchpriority="high"
         />
         <div class="uaos-visual-hud">
-          <span class="uaos-hud-pill">✦ 21/21 Fakültede 7/7 Tam Kapsam</span>
+          <span class="uaos-hud-pill">✦ %100 Site İçi Arşiv · 0 Dış Yönlendirme</span>
           <span class="uaos-hud-pill gold">ULUĞ · MIT Açık Kaynak</span>
         </div>
       </div>
@@ -205,6 +208,13 @@ const telemetry = [
     gap: 1.1rem;
   }
 
+  .uaos-eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
   .uaos-eyebrow {
     display: inline-flex;
     align-items: center;
@@ -219,6 +229,18 @@ const telemetry = [
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--uaos-gold);
+  }
+
+  .uaos-coords-pill {
+    font-family: var(--sl-font-mono);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 35%, transparent);
+    background: var(--uaos-cyan-soft);
+    color: var(--sl-color-accent-high);
   }
 
   .uaos-eyebrow-dot {
@@ -470,6 +492,7 @@ const telemetry = [
 
   .uaos-tel-val {
     font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: clamp(1.3rem, 2vw, 1.72rem);
     font-weight: 800;
     line-height: 1.1;

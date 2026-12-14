@@ -20,6 +20,14 @@ STARLIGHT_ARTWORKS = (
     "uaos_study_sanctuary.png",
     "uaos_constellation_nebula.png",
     "uaos_research_library.png",
+    "ulug_track_ai.png",
+    "ulug_track_space.png",
+    "ulug_track_cyber.png",
+    "ulug_track_biotech.png",
+    "ulug_track_fintech.png",
+    "ulug_track_civilization.png",
+    "ulug_samarkand_banner.png",
+    "ulug_code_lab.png",
 )
 
 
@@ -109,7 +117,7 @@ class TestStarlightArtworksAndSync(unittest.TestCase):
         self.assertEqual(crest_src.read_bytes(), crest_dst.read_bytes())
 
     def test_generated_starlight_content_counts_and_frontmatter(self):
-        """Verify synced counts (21 faculties, 26 flagships, 156 modules, 50 monographs, 6 tracks)."""
+        """Verify synced counts (21 faculties, 26 flagships, 156 modules, 50 monographs, 6 tracks, 5 labs, 12 extras)."""
         for top in (
             "index.mdx",
             "genel-bakis.md",
@@ -118,6 +126,9 @@ class TestStarlightArtworksAndSync(unittest.TestCase):
             "ders-sablonu.md",
             "katki-rehberi.md",
             "lisans.md",
+            "sozluk.md",
+            "davranis-kurallari.md",
+            "git-rehberi.md",
         ):
             self.assertTrue((self.docs_dir / top).is_file(), f"Missing synced page: {top}")
 
@@ -130,6 +141,8 @@ class TestStarlightArtworksAndSync(unittest.TestCase):
         self.assertEqual(count_pages("amiral"), 26)
         self.assertEqual(count_pages("moduller"), 156)
         self.assertEqual(count_pages("monograflar"), 50)
+        self.assertEqual(count_pages("laboratuvar"), 5)
+        self.assertEqual(count_pages("ek-kaynaklar"), 12)
         self.assertTrue((self.docs_dir / "bolumler" / "index.md").is_file(), "Missing bolumler/index.md")
         self.assertEqual(count_pages("bolumler"), 374)
 

@@ -5,6 +5,23 @@ import heroArt from '../assets/uaos_portal_hero_v6.png';
 import constellationArt from '../assets/uaos_constellation_nebula.png';
 import libraryArt from '../assets/uaos_research_library.png';
 import sanctuaryArt from '../assets/uaos_study_sanctuary.png';
+import trackAiArt from '../assets/ulug_track_ai.png';
+import trackSpaceArt from '../assets/ulug_track_space.png';
+import trackCyberArt from '../assets/ulug_track_cyber.png';
+import trackBiotechArt from '../assets/ulug_track_biotech.png';
+import trackFintechArt from '../assets/ulug_track_fintech.png';
+import trackCivArt from '../assets/ulug_track_civilization.png';
+import samarkandArt from '../assets/ulug_samarkand_banner.png';
+import codeLabArt from '../assets/ulug_code_lab.png';
+
+const trackBannerMap: Record<string, typeof heroArt> = {
+  'track-ai-cognitive': trackAiArt,
+  'track-space-energy': trackSpaceArt,
+  'track-cyber-defense': trackCyberArt,
+  'track-biotech-longevity': trackBiotechArt,
+  'track-solopreneur-fintech': trackFintechArt,
+  'track-civilization-aesthetics': trackCivArt,
+};
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const u = (route: string) => `${base}${route.replace(/^\//, '')}`;
@@ -61,6 +78,22 @@ const galleryItems = [
     title: '50 Sınır Araştırma Monografı',
     desc: '21/21 fakülteden kuantum, füzyon, CRISPR ve biçimsel doğrulama monografları.',
     route: 'monograflar/',
+  },
+  {
+    img: samarkandArt,
+    tag: 'AMİRAL · 26 BÖLÜM',
+    alt: 'ULUĞ Semerkant Rasathanesi Amiral Salonları',
+    title: '26 Amiral Bölüm (7/7 Tam Müfredat)',
+    desc: 'Tüm 00–06 kademeleri tamamlanmış bayrak gemisi bölümlerin derinlikli rehberleri.',
+    route: 'amiral/',
+  },
+  {
+    img: codeLabArt,
+    tag: 'UYGULAMA · 5 LAB',
+    alt: 'ULUĞ Kod ve Uygulama Laboratuvarı',
+    title: '5 Kod Laboratuvarı (Python · Bash · SQL)',
+    desc: 'Algoritmalar, görüntü işleme, otomasyon betikleri ve veritabanı sorguları tam metin site içinde.',
+    route: 'laboratuvar/',
   },
 ];
 ---
@@ -205,29 +238,93 @@ const galleryItems = [
 
     <div class="uaos-tracks-grid">
       {
-        data.tracks.map((tr) => (
-          <article class="uaos-track-card" style={`--track-accent: ${tr.accent};`}>
-            <div class="uaos-track-top">
-              <span class="uaos-track-num">ROTA {String(tr.order).padStart(2, '0')}</span>
-              <span class="uaos-badge">{tr.members.length} Durak</span>
-            </div>
-            <h3>
-              <a href={u(tr.route)}>{tr.title}</a>
-            </h3>
-            <p class="uaos-track-sub">{tr.subtitle}</p>
-            <ol class="uaos-track-path">
-              {tr.members.map((m, idx) => (
-                <li>
-                  <a class="uaos-track-chip" href={u(m.route)}>
-                    <span class="uaos-step-idx">{String(idx + 1).padStart(2, '0')}</span>
-                    <span>{m.name}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </article>
-        ))
+        data.tracks.map((tr) => {
+          const banner = trackBannerMap[tr.id] || constellationArt;
+          return (
+            <article class="uaos-track-card" style={`--track-accent: ${tr.accent};`}>
+              <a class="uaos-track-media" href={u(tr.route)} tabindex="-1" aria-hidden="true">
+                <Image src={banner} alt={tr.title} width={720} loading="lazy" />
+                <div class="uaos-track-scrim" />
+                <div class="uaos-track-badges-float">
+                  <span class="uaos-track-num">ROTA {String(tr.order).padStart(2, '0')}</span>
+                  <span class="uaos-track-stops">{tr.members.length} Durak</span>
+                </div>
+              </a>
+              <div class="uaos-track-body">
+                <h3>
+                  <a href={u(tr.route)}>{tr.title}</a>
+                </h3>
+                <p class="uaos-track-sub">{tr.subtitle}</p>
+                <ol class="uaos-track-path">
+                  {tr.members.map((m, idx) => (
+                    <li>
+                      <a class="uaos-track-chip" href={u(m.route)}>
+                        <span class="uaos-step-idx">{String(idx + 1).padStart(2, '0')}</span>
+                        <span>{m.name}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </article>
+          );
+        })
       }
+    </div>
+  </section>
+
+  <!-- 2B. WIDESCREEN DUAL SPOTLIGHT: OBSERVATORY FLAGSHIPS & CODE LABS -->
+  <section class="uaos-section">
+    <div class="uaos-sec-head">
+      <div>
+        <span class="uaos-kicker">TAM KAPSAM &amp; UYGULAMA</span>
+        <h2>Gözlemevi Salonları &amp; <span class="uaos-serif-accent">Kod Laboratuvarları</span></h2>
+        <p class="uaos-sec-sub">
+          Depodaki tüm Python, Bash, SQL uygulama kodları ve mimarlık/iktisat ek rehberleri %100 site içinde yayında.
+        </p>
+      </div>
+    </div>
+
+    <div class="uaos-spotlight-grid">
+      <div class="uaos-spot-card">
+        <a class="uaos-spot-media" href={u('amiral/')}>
+          <Image src={samarkandArt} alt="ULUĞ Semerkant Gözlemevi Amiral Bölümler" width={900} loading="lazy" />
+          <div class="uaos-spot-scrim" aria-hidden="true" />
+          <span class="uaos-spot-tag gold">✦ 26 AMİRAL BÖLÜM · 7/7 TAM KAPSAMA</span>
+          <div class="uaos-spot-caption">
+            <h3>Semerkant Amiral Salonları</h3>
+            <p>21 fakültenin tamamında 00’dan 06’ya eksiksiz ders modülleri ve teknik monograflar.</p>
+          </div>
+        </a>
+        <div class="uaos-spot-links">
+          <a href={u('amiral/bilgisayar-muhendisligi/')}>Bilgisayar Müh.</a>
+          <a href={u('amiral/yapay-zeka-ve-veri-muhendisligi/')}>Yapay Zeka Müh.</a>
+          <a href={u('amiral/kuantum-muhendisligi/')}>Kuantum Müh.</a>
+          <a href={u('amiral/mimarlik/')}>Mimarlık</a>
+          <a href={u('amiral/tip/')}>Tıp</a>
+          <a class="is-all" href={u('amiral/')}>Tüm 26 Amiral →</a>
+        </div>
+      </div>
+
+      <div class="uaos-spot-card">
+        <a class="uaos-spot-media" href={u('laboratuvar/')}>
+          <Image src={codeLabArt} alt="ULUĞ Kod ve Uygulama Laboratuvarı" width={900} loading="lazy" />
+          <div class="uaos-spot-scrim" aria-hidden="true" />
+          <span class="uaos-spot-tag">⚡ 5 KOD LABORATUVARI · 12 EK REHBER</span>
+          <div class="uaos-spot-caption">
+            <h3>Algoritma, Görüntü İşleme &amp; SQL Lab</h3>
+            <p>Repodaki tüm Python, Bash ve SQL kaynak dosyaları ile yardımcı bölüm rehberleri doğrudan burada.</p>
+          </div>
+        </a>
+        <div class="uaos-spot-links">
+          {
+            data.labs.map((lab) => (
+              <a href={u(lab.route)}>{lab.title.split(' Laboratuvarı')[0]}</a>
+            ))
+          }
+          <a class="is-all" href={u('ek-kaynaklar/')}>12 Ek Rehber →</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -796,44 +893,240 @@ const galleryItems = [
     line-height: 1;
   }
 
-  /* 6 Polymath Tracks (Constellation Pathways) */
+  /* 6 Polymath Tracks (Illustrated Constellation Pathways) */
   .uaos-tracks-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-    gap: 1.15rem;
+    grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
+    gap: 1.25rem;
   }
 
   .uaos-track-card {
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
-    padding: 1.25rem;
-    border-radius: 1.05rem;
+    overflow: hidden;
+    border-radius: 1.1rem;
     border: 1px solid var(--sl-color-hairline-light);
     border-top: 3px solid var(--track-accent, var(--sl-color-accent));
-    background:
-      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--track-accent, var(--sl-color-accent)) 11%, transparent), transparent 55%),
-      var(--uaos-surface);
+    background: var(--uaos-surface);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .uaos-track-top {
+  .uaos-track-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--track-accent, var(--sl-color-accent)) 68%, transparent);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+  }
+
+  .uaos-track-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--sl-color-black);
+  }
+
+  .uaos-track-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .uaos-track-card:hover .uaos-track-media :global(img) {
+    transform: scale(1.05);
+  }
+
+  .uaos-track-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(6, 10, 19, 0.9) 0%,
+      rgba(6, 10, 19, 0.25) 55%,
+      rgba(6, 10, 19, 0.1) 100%
+    );
+  }
+
+  .uaos-track-badges-float {
+    position: absolute;
+    inset: auto 0.85rem 0.75rem 0.85rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem;
   }
 
   .uaos-track-num {
     font-family: var(--sl-font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 0.1em;
+    padding: 0.22rem 0.58rem;
+    border-radius: 999px;
+    background: rgba(6, 10, 19, 0.78);
+    border: 1px solid color-mix(in srgb, var(--track-accent, var(--sl-color-accent)) 55%, transparent);
     color: var(--track-accent, var(--sl-color-accent-high));
+    backdrop-filter: blur(8px);
+  }
+
+  .uaos-track-stops {
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(6, 10, 19, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e2e8f0;
+    backdrop-filter: blur(8px);
+  }
+
+  .uaos-track-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.65rem;
+    padding: 1.15rem 1.25rem 1.25rem;
+    background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--track-accent, var(--sl-color-accent)) 10%, transparent), transparent 60%);
   }
 
   .uaos-track-card h3 {
     margin: 0;
     font-size: 1.08rem;
     font-weight: 700;
+  }
+
+  /* Widescreen Dual Spotlight (Flagships & Code Labs) */
+  .uaos-spotlight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .uaos-spot-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.15rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background: var(--uaos-surface);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .uaos-spot-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--uaos-gold);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.34);
+  }
+
+  .uaos-spot-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--sl-color-black);
+    text-decoration: none;
+  }
+
+  .uaos-spot-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+  }
+
+  .uaos-spot-card:hover .uaos-spot-media :global(img) {
+    transform: scale(1.04);
+  }
+
+  .uaos-spot-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(6, 10, 19, 0.94) 0%,
+      rgba(6, 10, 19, 0.48) 52%,
+      rgba(6, 10, 19, 0.15) 100%
+    );
+  }
+
+  .uaos-spot-tag {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.26rem 0.64rem;
+    border-radius: 999px;
+    background: rgba(6, 10, 19, 0.8);
+    border: 1px solid rgba(22, 194, 207, 0.45);
+    color: #9ef2f8;
+    backdrop-filter: blur(8px);
+  }
+
+  .uaos-spot-tag.gold {
+    border-color: rgba(224, 186, 76, 0.5);
+    color: #f4d67c;
+  }
+
+  .uaos-spot-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 1.15rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .uaos-spot-caption h3 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+
+  .uaos-spot-caption p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+
+  .uaos-spot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    padding: 0.95rem 1.15rem;
+    border-top: 1px solid var(--sl-color-hairline-shade);
+  }
+
+  .uaos-spot-links a {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.26rem 0.62rem;
+    border-radius: 0.48rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-1);
+    text-decoration: none;
+    transition: border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+  }
+
+  .uaos-spot-links a:hover {
+    transform: translateY(-1px);
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+
+  .uaos-spot-links a.is-all {
+    margin-inline-start: auto;
+    border-color: color-mix(in srgb, var(--uaos-gold) 50%, transparent);
+    color: var(--uaos-gold);
   }
 
   .uaos-track-card h3 a {
@@ -985,11 +1278,11 @@ const galleryItems = [
     transform: translateX(3px);
   }
 
-  /* 4 Editorial Overlay Gallery Cards */
+  /* 6 Editorial Overlay Gallery Cards */
   .uaos-gallery-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
   }
 
   .uaos-gallery-card {
@@ -1165,8 +1458,15 @@ const galleryItems = [
     color: var(--uaos-gold);
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1024px) {
     .uaos-gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .uaos-gallery-grid,
+    .uaos-spotlight-grid {
       grid-template-columns: 1fr;
     }
   }

@@ -71,8 +71,10 @@ export default defineConfig({
             { label: 'ULUĞ Mimarisi & 7 Kademe', slug: 'genel-bakis' },
             { label: '374 Disiplin Kataloğu', slug: 'disiplinler' },
             { label: '16 Zihinsel Model & Panteon', slug: 'zihinsel-modeller' },
+            { label: 'Evrensel Akademik Sözlük', slug: 'sozluk' },
             { label: 'Ders Modülü Şablonu', slug: 'ders-sablonu' },
             { label: 'Katkı Rehberi', slug: 'katki-rehberi' },
+            { label: 'Git & Depo Rehberi', slug: 'git-rehberi' },
           ],
         },
         {
@@ -99,6 +101,16 @@ export default defineConfig({
           label: 'Araştırma Monografları (50)',
           collapsed: true,
           items: [{ autogenerate: { directory: 'monograflar' } }],
+        },
+        {
+          label: 'Kod Laboratuvarları (5)',
+          collapsed: true,
+          items: [{ autogenerate: { directory: 'laboratuvar' } }],
+        },
+        {
+          label: 'Ek Alan Rehberleri (12)',
+          collapsed: true,
+          items: [{ autogenerate: { directory: 'ek-kaynaklar' } }],
         },
       ],
     }),

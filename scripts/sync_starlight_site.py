@@ -41,6 +41,14 @@ SRC_ARTWORKS = (
     "uaos_constellation_nebula.png",
     "uaos_research_library.png",
     "ulug-crest.svg",
+    "ulug_track_ai.png",
+    "ulug_track_space.png",
+    "ulug_track_cyber.png",
+    "ulug_track_biotech.png",
+    "ulug_track_fintech.png",
+    "ulug_track_civilization.png",
+    "ulug_samarkand_banner.png",
+    "ulug_code_lab.png",
 )
 
 PUBLIC_ASSETS = (
@@ -152,6 +160,84 @@ POLYMATH_TRACKS = [
             "endustriyel_tasarim", "sanat_tarihi",
         ],
     },
+]
+
+TRACK_BANNER_BY_ID = {
+    "track-ai-cognitive": ("ulug_track_ai.png", "Yapay Zeka ve Bilişsel Sistemler Takımyıldızı"),
+    "track-space-energy": ("ulug_track_space.png", "Uzay, Havacılık ve İleri Enerji Yörüngesi"),
+    "track-cyber-defense": ("ulug_track_cyber.png", "Siber Egemenlik ve Stratejik Savunma Kalkanı"),
+    "track-biotech-longevity": ("ulug_track_biotech.png", "Biyoteknoloji ve Uzun Ömür Laboratuvarı"),
+    "track-solopreneur-fintech": ("ulug_track_fintech.png", "Solopreneur Kaldıraç ve Fintek Usturlabı"),
+    "track-civilization-aesthetics": ("ulug_track_civilization.png", "Semerkant Medeniyet ve Mekân Gözlemevi"),
+}
+
+EXTRA_GUIDES = [
+    ("genel/sozluk.md", "sozluk", "Evrensel Akademik Sözlük", "ULUĞ ve UAOS v5.5 temel İngilizce–Türkçe teknik kavramlar sözlüğü."),
+    ("CODE_OF_CONDUCT.md", "davranis-kurallari", "Topluluk Davranış Kuralları", "ULUĞ açık kaynak akademik topluluğu etik ve işbirliği ilkeleri."),
+    ("GIT_KOMUTLARI.md", "git-rehberi", "Git & Depo Yönetimi Rehberi", "Git iş akışları ve UAOS derleme/doğrulama komutları başvuru kılavuzu."),
+]
+
+CODE_LAB_SPECS = [
+    {
+        "slug": "algoritma-ornekleri",
+        "title": "Algoritma & Arama Laboratuvarı",
+        "dir": "meta_muhendislik/yazilim_muhendisligi/01_Temel_Bilimler_ve_Giris/algoritma/examples",
+        "container": "meta_muhendislik",
+        "discipline_slug": "yazilim_muhendisligi",
+        "lang_badge": "Python",
+        "files": ["binary_search.py", "bubble_sort.py", "factorial.py"],
+    },
+    {
+        "slug": "betik-diller-otomasyon",
+        "title": "Betik Diller, Bash & Otomasyon Laboratuvarı",
+        "dir": "meta_muhendislik/yazilim_muhendisligi/02_Alan_Dersleri/betik_diller/examples",
+        "container": "meta_muhendislik",
+        "discipline_slug": "yazilim_muhendisligi",
+        "lang_badge": "Python · Bash",
+        "files": ["otomasyon_ornekleri.py", "bash_ornekleri.sh", "web_scraping_ornegi.py"],
+    },
+    {
+        "slug": "veri-tabani-sql",
+        "title": "Veri Tabanı & SQL Sorgu Laboratuvarı",
+        "dir": "meta_muhendislik/yazilim_muhendisligi/02_Alan_Dersleri/veri_tabani_yonetimi/examples",
+        "container": "meta_muhendislik",
+        "discipline_slug": "yazilim_muhendisligi",
+        "lang_badge": "SQL",
+        "files": ["ornek_veritabani.sql"],
+    },
+    {
+        "slug": "goruntu-isleme",
+        "title": "Görüntü İşleme & Bilgisayarlı Görü Laboratuvarı",
+        "dir": "meta_muhendislik/elektronik_ve_haberlesme_muhendisligi/02_Alan_Dersleri/goruntu_isleme/examples",
+        "container": "meta_muhendislik",
+        "discipline_slug": "elektronik_ve_haberlesme_muhendisligi",
+        "lang_badge": "Python · OpenCV",
+        "files": ["renk_filtreleme.py", "yuz_algilama.py"],
+    },
+    {
+        "slug": "fizik-hesaplamalari",
+        "title": "Fizik Hesaplamaları Kod Laboratuvarı",
+        "dir": "ozel_arastirma_alanlari/muhendislik_ortak/01_Temel_Bilimler_ve_Giris/fizik/examples",
+        "container": "ozel_arastirma_alanlari",
+        "discipline_slug": "muhendislik_ortak",
+        "lang_badge": "Python",
+        "files": ["fizik_hesaplamalari.py"],
+    },
+]
+
+EXTRA_CURRICULUM_DOCS = [
+    ("ozel_arastirma_alanlari/hukuk_ve_ai_etigi/ai_hukuki_kisilik.md", "ai-hukuki-kisilik", "Yapay Zekanın Hukuki Kişiliği", "ozel_arastirma_alanlari", "hukuk_ve_ai_etigi"),
+    ("ozel_arastirma_alanlari/hukuk_ve_ai_etigi/verilerin_korunmasi.md", "yapay-zeka-veri-koruma", "Yapay Zeka Çağında Veri Koruma: KVKK ve GDPR", "ozel_arastirma_alanlari", "hukuk_ve_ai_etigi"),
+    ("meta_muhendislik/yazilim_muhendisligi/01_Temel_Bilimler_ve_Giris/iktisat/ek.md", "iktisat-derin-anlatim", "İktisat Dersi — Derin Anlatım", "meta_muhendislik", "yazilim_muhendisligi"),
+    ("meta_muhendislik/yazilim_muhendisligi/01_Temel_Bilimler_ve_Giris/iktisat/grafik.md", "iktisat-grafikleri", "Grafiklerle İktisat", "meta_muhendislik", "yazilim_muhendisligi"),
+    ("meta_muhendislik/yazilim_muhendisligi/01_Temel_Bilimler_ve_Giris/iktisat/sozluk.md", "iktisat-terimleri-sozlugu", "İktisat Terimleri Sözlüğü", "meta_muhendislik", "yazilim_muhendisligi"),
+    ("ozel_arastirma_alanlari/muhendislik_ortak/01_Temel_Bilimler_ve_Giris/biyoloji/README.md", "muhendislik-icin-biyoloji", "Mühendislik için Biyoloji Rehberi", "ozel_arastirma_alanlari", "muhendislik_ortak"),
+    ("mimarlik_ve_tasarim/mimarlik/02_Alan_Dersleri/tasarim_studyolari/README.md", "mimarlik-tasarim-studyolari", "Mimari Tasarım Stüdyoları", "mimarlik_ve_tasarim", "mimarlik"),
+    ("mimarlik_ve_tasarim/mimarlik/02_Alan_Dersleri/mimarlik_tarihi_ve_teorisi/README.md", "mimarlik-tarihi-teorisi", "Mimarlık Tarihi ve Teorisi", "mimarlik_ve_tasarim", "mimarlik"),
+    ("mimarlik_ve_tasarim/mimarlik/02_Alan_Dersleri/yapi_teknolojisi_ve_malzeme/README.md", "mimarlik-yapi-teknolojisi", "Yapı Teknolojisi ve Malzeme", "mimarlik_ve_tasarim", "mimarlik"),
+    ("mimarlik_ve_tasarim/mimarlik/02_Alan_Dersleri/gorsel_iletisim_ve_anlatim/README.md", "mimarlik-gorsel-iletisim", "Görsel İletişim ve Anlatım", "mimarlik_ve_tasarim", "mimarlik"),
+    ("mimarlik_ve_tasarim/mimarlik/02_Alan_Dersleri/yapi_fizigi_ve_cevre/README.md", "mimarlik-yapi-fizigi", "Yapı Fiziği ve Çevre", "mimarlik_ve_tasarim", "mimarlik"),
+    ("mimarlik_ve_tasarim/mimarlik/02_Alan_Dersleri/bilgisayar_destekli_tasarim/README.md", "mimarlik-bilgisayar-destekli-tasarim", "Bilgisayar Destekli Tasarım (CAD)", "mimarlik_ve_tasarim", "mimarlik"),
 ]
 
 MENTAL_MODELS = [
@@ -774,6 +860,13 @@ def _read_source_md(rel_path: str) -> str:
         return fh.read()
 
 
+def _fence_code(content: str, lang: str, filename: str) -> str:
+    """Wrap raw source code safely inside an Expressive Code fence without collision."""
+    fence = "````" if "```" in content else "```"
+    body = content.rstrip("\n")
+    return f'{fence}{lang} title="{filename}"\n{body}\n{fence}\n\n'
+
+
 def sync_starlight_site() -> dict:
     """Generate all Astro Starlight pages and mirror required visual assets."""
     raw_index = load_curriculum_data()
@@ -799,6 +892,28 @@ def sync_starlight_site() -> dict:
         "CONTRIBUTING.md": "katki-rehberi",
         "LICENSE": "lisans",
     }
+    for g_src, g_slug, _g_title, _g_desc in EXTRA_GUIDES:
+        route_by_rel_path[g_src] = g_slug
+
+    labs_by_dept = {}
+    for lab in CODE_LAB_SPECS:
+        lab_route = f"laboratuvar/{lab['slug']}"
+        lab_dir = lab["dir"]
+        route_by_rel_path[lab_dir] = lab_route
+        route_by_rel_path[f"{lab_dir}/README.md"] = lab_route
+        route_by_rel_path[f"{lab_dir}/readme.md"] = lab_route
+        for code_fn in lab["files"]:
+            route_by_rel_path[f"{lab_dir}/{code_fn}"] = lab_route
+        labs_by_dept.setdefault((lab["container"], lab["discipline_slug"]), []).append(lab)
+
+    extras_by_dept = {}
+    for ex_path, ex_slug, ex_title, ex_cont, ex_dept in EXTRA_CURRICULUM_DOCS:
+        ex_route = f"ek-kaynaklar/{ex_slug}"
+        route_by_rel_path[ex_path] = ex_route
+        if ex_path.endswith("/README.md"):
+            parent_d = posixpath.dirname(ex_path)
+            route_by_rel_path[parent_d] = ex_route
+        extras_by_dept.setdefault((ex_cont, ex_dept), []).append((ex_slug, ex_title))
     faculty_slug_by_key = {}
     used_fac_slugs = {"index"}
     for c in containers:
@@ -975,6 +1090,7 @@ def sync_starlight_site() -> dict:
         home_tracks.append(
             {
                 "accent": t["accent"],
+                "id": t["id"],
                 "members": members,
                 "order": t["order"],
                 "route": f"rotalar/{t_slug}/",
@@ -995,8 +1111,23 @@ def sync_starlight_site() -> dict:
         for m in monographs
     ]
 
+    stats["labs"] = len(CODE_LAB_SPECS)
+    stats["code_files"] = sum(len(x["files"]) for x in CODE_LAB_SPECS)
+    stats["extra_docs"] = len(EXTRA_CURRICULUM_DOCS)
+
+    home_labs = [
+        {
+            "badge": lab["lang_badge"],
+            "file_count": len(lab["files"]),
+            "route": f"laboratuvar/{lab['slug']}/",
+            "title": lab["title"],
+        }
+        for lab in CODE_LAB_SPECS
+    ]
+
     home_payload = {
         "faculties": home_faculties,
+        "labs": home_labs,
         "mental_models": [
             {"desc": m["desc"], "id": m["id"], "name": m["name"], "thinker": m["thinker"]}
             for m in MENTAL_MODELS
@@ -1087,6 +1218,7 @@ def sync_starlight_site() -> dict:
                 "description": "Birinci ilkeler, Bayesci güncelleme, sistem düşüncesi ve düşünürler panteonu.",
             }
         )
+        + "![ULUĞ Semerkant Rasathanesi](../../assets/ulug_samarkand_banner.png)\n\n"
         + "## 🧠 16 Temel Zihinsel Model\n\n"
         + "| # | Model | Açıklama | Düşünür |\n| :---: | :--- | :--- | :--- |\n"
     ]
@@ -1136,6 +1268,97 @@ def sync_starlight_site() -> dict:
         + "\n```\n"
     )
 
+    for g_src, g_slug, g_title, g_desc in EXTRA_GUIDES:
+        raw_g = _read_source_md(g_src)
+        san_g = sanitize_markdown_body(raw_g, g_src, g_slug, route_by_rel_path) if raw_g else ""
+        generated_files[f"{g_slug}.md"] = frontmatter({"title": g_title, "description": g_desc}) + san_g
+
+    # 4c. Etkileşimli Kod Laboratuvarları (`laboratuvar/index.md` + 5 pages covering all 10 source files)
+    lab_idx_lines = [
+        frontmatter(
+            {
+                "title": f"{len(CODE_LAB_SPECS)} Kod Laboratuvarı",
+                "description": "Depodaki tüm Python, Bash ve SQL uygulama dosyalarının tam metin çalışma laboratuvarları.",
+            }
+        )
+        + "![ULUĞ Kod Laboratuvarı](../../../assets/ulug_code_lab.png)\n\n"
+        + f"Repoda yer alan tüm **{stats['code_files']}** örnek kaynak kod dosyası (**Python**, **Bash**, **SQL**), doğrudan okunabilir biçimde bu **{len(CODE_LAB_SPECS)}** laboratuvar sayfasına entegre edilmiştir.\n\n"
+        + "| Laboratuvar | Dil / Teknoloji | Dosya Sayısı | Bağlı Bölüm |\n| :--- | :---: | :---: | :--- |\n"
+    ]
+    lang_map = {".py": "python", ".sh": "bash", ".sql": "sql"}
+    for idx_lab, lab in enumerate(CODE_LAB_SPECS, 1):
+        l_slug = lab["slug"]
+        l_route = f"laboratuvar/{l_slug}"
+        c_obj_l = container_by_key[lab["container"]]
+        d_obj_l = discipline_by_slug.get(lab["discipline_slug"])
+        dept_cell = _dept_link(d_obj_l, "laboratuvar") if d_obj_l else lab["discipline_slug"]
+        lab_idx_lines.append(
+            f"| [{lab['title']}]({rel_route('laboratuvar', l_route)}) | `{lab['lang_badge']}` | {len(lab['files'])} | {dept_cell} |\n"
+        )
+        readme_rel = f"{lab['dir']}/README.md"
+        raw_l = _read_source_md(readme_rel)
+        san_l = sanitize_markdown_body(raw_l, readme_rel, l_route, route_by_rel_path) if raw_l else ""
+        f_route_l = f"fakulteler/{faculty_slug_by_key[lab['container']]}"
+        dept_in_lab = _dept_link(d_obj_l, l_route) if d_obj_l else lab["discipline_slug"]
+        l_fm = (
+            f"---\ntitle: {yaml_str(lab['title'])}\n"
+            f"description: {yaml_str(c_obj_l['title'] + ' — ' + lab['lang_badge'] + ' uygulama kodları')}\n"
+            f"sidebar:\n  order: {idx_lab}\n---\n\n"
+        )
+        l_parts = [
+            l_fm,
+            f"**Fakülte:** [{c_obj_l['title']}]({rel_route(l_route, f_route_l)}) · "
+            f"**Bölüm:** {dept_in_lab} · **Teknoloji:** `{lab['lang_badge']}` · **Dosya:** `{len(lab['files'])}`\n\n---\n\n",
+        ]
+        if san_l:
+            l_parts.append(san_l + "\n\n---\n\n")
+        l_parts.append("## Kaynak Kod Dosyaları\n\n")
+        for code_fn in lab["files"]:
+            code_rel = f"{lab['dir']}/{code_fn}"
+            code_txt = _read_source_md(code_rel)
+            ext = posixpath.splitext(code_fn)[1].lower()
+            code_lang = lang_map.get(ext, "text")
+            l_parts.append(f"### `{code_fn}`\n\n")
+            l_parts.append(_fence_code(code_txt, code_lang, code_fn))
+        generated_files[f"laboratuvar/{l_slug}.md"] = "".join(l_parts)
+    generated_files["laboratuvar/index.md"] = "".join(lab_idx_lines)
+
+    # 4d. Ek Alan Rehberleri & Ders Kaynakları (`ek-kaynaklar/index.md` + 12 pages)
+    extra_idx_lines = [
+        frontmatter(
+            {
+                "title": f"{len(EXTRA_CURRICULUM_DOCS)} Ek Alan Rehberi & Ders Kaynağı",
+                "description": "Mimarlık stüdyo rehberleri, AI hukuku metinleri, iktisat derin anlatım/grafik/sözlük ve mühendislik biyolojisi.",
+            }
+        )
+        + "Ana ders modülleri ve monograflara ek olarak hazırlanan tüm yardımcı rehberler, grafiksel iktisat anlatımları ve stüdyo kılavuzları:\n\n"
+        + "| Kaynak | Fakülte | Bağlı Bölüm |\n| :--- | :--- | :--- |\n"
+    ]
+    for idx_ex, (ex_path, ex_slug, ex_title, ex_cont, ex_dept) in enumerate(EXTRA_CURRICULUM_DOCS, 1):
+        ex_route = f"ek-kaynaklar/{ex_slug}"
+        c_obj_ex = container_by_key[ex_cont]
+        d_obj_ex = discipline_by_slug.get(ex_dept)
+        dept_idx_cell = _dept_link(d_obj_ex, "ek-kaynaklar") if d_obj_ex else ex_dept
+        fac_idx_cell = f"[{c_obj_ex['title']}]({rel_route('ek-kaynaklar', f'fakulteler/{faculty_slug_by_key[ex_cont]}')})"
+        extra_idx_lines.append(
+            f"| [{ex_title}]({rel_route('ek-kaynaklar', ex_route)}) | {fac_idx_cell} | {dept_idx_cell} |\n"
+        )
+        raw_ex = _read_source_md(ex_path)
+        san_ex = sanitize_markdown_body(raw_ex, ex_path, ex_route, route_by_rel_path) if raw_ex else ""
+        ex_fm = (
+            f"---\ntitle: {yaml_str(ex_title)}\n"
+            f"description: {yaml_str(c_obj_ex['title'] + ' — yardımcı müfredat ve alan rehberi')}\n"
+            f"sidebar:\n  order: {idx_ex}\n---\n\n"
+        )
+        dept_ex_link = _dept_link(d_obj_ex, ex_route) if d_obj_ex else ex_dept
+        fac_ex_link = f"[{c_obj_ex['title']}]({rel_route(ex_route, f'fakulteler/{faculty_slug_by_key[ex_cont]}')})"
+        generated_files[f"ek-kaynaklar/{ex_slug}.md"] = (
+            ex_fm
+            + f"**Fakülte:** {fac_ex_link} · **Bölüm:** {dept_ex_link}\n\n---\n\n"
+            + san_ex
+        )
+    generated_files["ek-kaynaklar/index.md"] = "".join(extra_idx_lines)
+
     # 5. Polimatik Rotalar (`rotalar/index.md` + 6 tracks)
     track_idx_lines = [
         frontmatter(
@@ -1170,7 +1393,9 @@ def sync_starlight_site() -> dict:
             f"---\ntitle: {yaml_str(t['title'])}\ndescription: {yaml_str(t['subtitle'])}\n"
             f"sidebar:\n  order: {t['order']}\n---\n\n"
         )
-        t_body = [f"{t['subtitle']}\n\n## Rota Üyesi Disiplinler\n\n| Sıra | Disiplin | Fakülte | Ders Modülü | Monograf |\n| :---: | :--- | :--- | :---: | :---: |\n"]
+        t_banner = TRACK_BANNER_BY_ID.get(t["id"])
+        t_banner_md = f"![{t_banner[1]}](../../../assets/{t_banner[0]})\n\n" if t_banner else ""
+        t_body = [f"{t_banner_md}{t['subtitle']}\n\n## Rota Üyesi Disiplinler\n\n| Sıra | Disiplin | Fakülte | Ders Modülü | Monograf |\n| :---: | :--- | :--- | :---: | :---: |\n"]
         for step_idx, d_slug in enumerate(t["slugs"], 1):
             d = discipline_by_slug.get(d_slug)
             if not d:
@@ -1188,9 +1413,10 @@ def sync_starlight_site() -> dict:
         frontmatter(
             {
                 "title": "21 Tematik Fakülte",
-                "description": f"UAOS çatısı altındaki {stats['containers']} ana fakülte konteyneri.",
+                "description": f"ULUĞ çatısı altındaki {stats['containers']} ana fakülte konteyneri.",
             }
         )
+        + "![Takımyıldız Atlası](../../../assets/uaos_constellation_nebula.png)\n\n"
         + "| # | Fakülte | Disiplin | Ders Modülü | Monograf |\n| :---: | :--- | :---: | :---: | :---: |\n"
     ]
     for c_idx, c in enumerate(containers, 1):
@@ -1240,6 +1466,7 @@ def sync_starlight_site() -> dict:
                 "description": "21/21 fakültede tüm 00–06 kademeleri modüllerle doldurulmuş tam kapsamlı bölümler.",
             }
         )
+        + "![ULUĞ Semerkant Gözlemevi](../../../assets/ulug_samarkand_banner.png)\n\n"
         + "| # | Bölüm | Fakülte | Ders Modülü | Monograf |\n| :---: | :--- | :--- | :---: | :---: |\n"
     ]
     for a_idx, d in enumerate(flagships, 1):
@@ -1271,11 +1498,19 @@ def sync_starlight_site() -> dict:
             f"**Fakülte:** [{d['container_title']}]({rel_route(a_route, f_route)}) · "
             f"**7 Kademe Görünümü:** [Bölüm Kademe Rehberi]({rel_route(a_route, b_route)})\n\n"
         )
+        a_extras = extras_by_dept.get((d["container"], d["slug"]), [])
+        a_labs = labs_by_dept.get((d["container"], d["slug"]), [])
         extra = ""
         if mod_links:
             extra += f"\n## 00–06 Kademe Ders Modülleri\n\n{mod_links}"
         if mono_links:
             extra += f"\n## Bağlı Araştırma Monografları\n\n{mono_links}"
+        if a_extras or a_labs:
+            extra += "\n## Ek Alan Rehberleri & Kod Laboratuvarları\n\n"
+            for ex_s, ex_t in a_extras:
+                extra += f"- **Ek Rehber:** [{ex_t}]({rel_route(a_route, 'ek-kaynaklar/' + ex_s)})\n"
+            for lab in a_labs:
+                extra += f"- **Kod Laboratuvarı:** [{lab['title']}]({rel_route(a_route, 'laboratuvar/' + lab['slug'])}) (`{lab['lang_badge']}`)\n"
         generated_files[f"amiral/{a_slug}.md"] = a_fm + nav_box + extra + ("\n---\n\n" + sanitized_dept if sanitized_dept else "")
     generated_files["amiral/index.md"] = "".join(amiral_idx_lines)
 
@@ -1500,6 +1735,19 @@ def sync_starlight_site() -> dict:
                     f"ve [Katkı Rehberi]({contrib_link}) sayfalarından yararlanabilirsiniz.\n\n"
                 )
 
+        dept_extras = extras_by_dept.get((d["container"], d["slug"]), [])
+        dept_labs = labs_by_dept.get((d["container"], d["slug"]), [])
+        extra_section_md = ""
+        if dept_extras or dept_labs:
+            ex_bullets = []
+            for ex_s, ex_t in dept_extras:
+                ex_bullets.append(f"- **Ek Rehber:** [{ex_t}]({rel_route(b_route, 'ek-kaynaklar/' + ex_s)})\n")
+            for lab in dept_labs:
+                ex_bullets.append(
+                    f"- **Kod Laboratuvarı:** [{lab['title']}]({rel_route(b_route, 'laboratuvar/' + lab['slug'])}) (`{lab['lang_badge']}`)\n"
+                )
+            extra_section_md = "\n## Ek Alan Rehberleri & Kod Laboratuvarları\n\n" + "".join(ex_bullets)
+
         member_tracks = [t for t in tracks if d["slug"] in t["slugs"]]
         tracks_md = ""
         if member_tracks:
@@ -1521,7 +1769,7 @@ def sync_starlight_site() -> dict:
             siblings_md = f"\n## Aynı Fakültedeki Bölümler ({c_obj['title']})\n\n{sib_links}\n"
 
         generated_files[f"bolumler/{b_slug}.md"] = (
-            b_fm + meta + intro_md + aside + "".join(table_lines) + "".join(detail_lines) + tracks_md + siblings_md
+            b_fm + meta + intro_md + aside + "".join(table_lines) + "".join(detail_lines) + extra_section_md + tracks_md + siblings_md
         )
 
     os.makedirs(SITE_DOCS_DIR, exist_ok=True)
