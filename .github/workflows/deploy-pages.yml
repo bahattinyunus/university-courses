@@ -1,4 +1,4 @@
-name: Deploy Astro Starlight Portal
+name: Deploy ULUG Quartz 4 Portal
 
 on:
   push:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Sync & Build Starlight Site
+    name: Sync & Build Quartz 4 Knowledge Vault
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -27,23 +27,21 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Sync curriculum into Starlight content
-        run: python scripts/sync_starlight_site.py
+      - name: Sync ULUĞ curriculum into Quartz 4 content vault
+        run: python scripts/sync_quartz_site.py
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Install Starlight dependencies
+      - name: Install Quartz 4 dependencies
         working-directory: site
         run: npm install --no-audit --no-fund
 
-      - name: Build static Starlight portal
+      - name: Build Quartz 4 portal
         working-directory: site
-        env:
-          ASTRO_BASE: /university-courses
-        run: npm run build
+        run: npx quartz build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -51,7 +49,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site/dist
+          path: site/public
 
   deploy:
     name: Deploy to GitHub Pages

@@ -20,7 +20,8 @@ if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 
 from common_metadata import ROOT_DIR
-from sync_starlight_site import PAGES_URL, REPO_URL, sync_starlight_site
+from sync_quartz_site import sync_quartz_site
+from sync_starlight_site import PAGES_URL, REPO_URL
 
 DOCS_DIR = os.path.join(ROOT_DIR, "docs")
 OUTPUT_PATH = os.path.join(DOCS_DIR, "index.html")
@@ -96,10 +97,10 @@ def _build_fallback_index_html(stats: dict) -> str:
 <body>
   <main>
     <h1>UAOS v5.5 — Evrensel Akademik İşletim Sistemi</h1>
-    <p>Bu portal artık resmi <strong>Astro Starlight</strong> altyapısı ile <code>site/</code> altından yayınlanmaktadır.</p>
+    <p>Bu portal artık resmi <strong>Quartz 4</strong> bilgi grafiği altyapısı ile <code>site/</code> altından yayınlanmaktadır.</p>
     <p class="meta">{stats['containers']} Fakülte · {stats['disciplines']} Disiplin · {stats['modules']} Kademe · {stats['course_modules']} Ders Modülü · {stats['monographs']} Araştırma Monografı</p>
     <div class="actions">
-      <a class="primary" href="{PAGES_URL}">Starlight Portalına Git →</a>
+      <a class="primary" href="{PAGES_URL}">ULUĞ Portalına Git →</a>
       <a class="secondary" href="{REPO_URL}">GitHub Deposu</a>
     </div>
   </main>
@@ -109,10 +110,10 @@ def _build_fallback_index_html(stats: dict) -> str:
 
 
 def generate_knowledge_explorer() -> str:
-    """Sync Astro Starlight portal content and write deterministic docs/ fallback."""
+    """Sync Quartz 4 portal content and write deterministic docs/ fallback."""
     os.makedirs(DOCS_DIR, exist_ok=True)
     _cleanup_legacy_mashup()
-    sync_result = sync_starlight_site()
+    sync_result = sync_quartz_site()
     stats = sync_result["stats"]
 
     nojekyll_path = os.path.join(DOCS_DIR, ".nojekyll")

@@ -1,0 +1,41 @@
+@use "./base.scss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+article [id] {
+  scroll-margin-top: 2rem;
+}
+
+article img {
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: cover;
+}
+
+article table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+article th {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

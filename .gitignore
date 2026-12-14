@@ -52,9 +52,15 @@ logs/
 *.bak
 *.cache
 
-# Astro Starlight generated build & synced docs
+# Open-source reference repository clones (local only)
+open_source_refs/
+
+# Quartz 4 / Astro generated build & synced docs
 site/.astro/
+site/.quartz-cache/
 site/dist/
+site/content/
+site/public/
 site/src/content/docs/
 site/src/data/
 site/src/assets/
