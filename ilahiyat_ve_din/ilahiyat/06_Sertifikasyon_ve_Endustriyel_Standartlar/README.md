@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Mesleki yeterlilik sınavları, uluslararası sertifikalar ve endüstri standartları dokümantasyonu.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**İlahiyat Akademik Standartları, Rehberlik ve Kültürel Miras Kariyeri**](./ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

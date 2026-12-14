@@ -89,6 +89,8 @@ def final_sanity_check() -> bool:
     dept_count = 0
     tier_count = 0
     tier_readme_count = 0
+    course_module_count = 0
+    full_tier_dept_count = 0
 
     for container in CANONICAL_CONTAINERS:
         c_path = os.path.join(ROOT_DIR, container)
@@ -113,6 +115,7 @@ def final_sanity_check() -> bool:
                 _check_relative_links(dept_readme, d_path, f"{container}/{dept}/README.md", errors)
 
             dept_entries = os.listdir(d_path)
+            covered_tier_codes = set()
             for i in range(7):
                 matching_tiers = [
                     t_dir for t_dir in sorted(dept_entries)
@@ -135,6 +138,28 @@ def final_sanity_check() -> bool:
                             f"{container}/{dept}/{t_dir}/README.md",
                             errors,
                         )
+                    for fname in sorted(os.listdir(t_path)):
+                        if not fname.endswith('.md') or fname.lower() == 'readme.md':
+                            continue
+                        f_full = os.path.join(t_path, fname)
+                        if not os.path.isfile(f_full):
+                            continue
+                        covered_tier_codes.add(f"0{i}")
+                        if not fname.startswith('arastirma_'):
+                            course_module_count += 1
+                            rel_label = f"{container}/{dept}/{t_dir}/{fname}"
+                            if os.path.getsize(f_full) < 1200:
+                                errors.append(f"Course module too small ({os.path.getsize(f_full)} bytes < 1200): {rel_label}")
+                            try:
+                                with open(f_full, 'r', encoding='utf-8') as mf:
+                                    has_h1 = any(line.strip().startswith('# ') and len(line.strip()) > 2 for line in mf)
+                                if not has_h1:
+                                    errors.append(f"Course module missing valid '# ' title: {rel_label}")
+                            except OSError as exc:
+                                errors.append(f"Unreadable course module {rel_label}: {exc}")
+                            _check_relative_links(f_full, t_path, rel_label, errors)
+            if len(covered_tier_codes) == 7:
+                full_tier_dept_count += 1
 
     monographs = discover_all_monographs(ROOT_DIR)
     monograph_count = len(monographs)
@@ -167,8 +192,9 @@ def final_sanity_check() -> bool:
     print("           REPOSITORY INTEGRITY REPORT            ")
     print("==================================================")
     print(f"Containers Verified   : {container_count}")
-    print(f"Departments Verified  : {dept_count}")
+    print(f"Departments Verified  : {dept_count} ({full_tier_dept_count} full 7/7 tier)")
     print(f"Tiers (00-06) Verified: {tier_count} ({tier_readme_count} READMEs)")
+    print(f"Course Modules Verified: {course_module_count}")
     print(f"Monographs Verified   : {monograph_count}")
     print(f"README Images Verified: {image_count}")
     print(f"Bilingual/Pages Ready : README.en.md={os.path.isfile(en_readme)}, .nojekyll={os.path.isfile(nojekyll_path)}")

@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Hazırlık sınıfı müfredatı, yabancı dil yeterlilik çalışmaları ve akademik oryantasyon.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Mimarlık Terminolojisi, Tasarı Geometri Dili ve Stüdyo Hazırlığı**](./ders_00_terminoloji_ve_akademik_hazirlik.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

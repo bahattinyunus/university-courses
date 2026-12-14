@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-UAOS v5.0 — Interactive Knowledge Graph & Curriculum Explorer Generator
-Faz 6: Generates a zero-dependency, offline-ready, 100% deterministic
+UAOS v5.5 — Interactive Knowledge Graph & Curriculum Explorer Generator
+Faz 6-7: Generates a zero-dependency, offline-ready, 100% deterministic
 dark-academia HTML5/CSS3/JS explorer at docs/index.html.
 """
 
@@ -219,8 +219,10 @@ def build_explorer_payload(raw_index: list) -> dict:
     containers_map = {}
     disciplines = []
     monographs = []
+    course_modules = []
 
     total_tiers = 0
+    full_tier_disciplines = 0
     for item in sorted_raw:
         c_key = item.get("container", "")
         c_title = item.get("container_title", c_key)
@@ -232,26 +234,55 @@ def build_explorer_payload(raw_index: list) -> dict:
         total_tiers += tier_count
 
         clean_tiers = []
+        dept_course_modules = 0
+        covered_tier_codes = set()
         for t in tiers:
+            t_code = t.get("code", "")
+            t_label = t.get("label", "")
+            raw_files = t.get("files", [])
             clean_files = sorted(
                 [
                     {
                         "filename": f.get("filename", ""),
                         "path": f.get("path", ""),
+                        "title": f.get("title", f.get("filename", "")),
                     }
-                    for f in t.get("files", [])
+                    for f in raw_files
                 ],
                 key=lambda f: f["filename"],
             )
+            for f in clean_files:
+                fname = f["filename"]
+                if fname.endswith(".md") and fname.lower() != "readme.md":
+                    covered_tier_codes.add(t_code)
+                    if not fname.startswith("arastirma_"):
+                        dept_course_modules += 1
+                        course_modules.append(
+                            {
+                                "container": c_key,
+                                "container_title": c_title,
+                                "discipline_name": name,
+                                "discipline_slug": slug,
+                                "filename": fname,
+                                "path": f["path"],
+                                "tier": t_code,
+                                "tier_label": t_label,
+                                "title": f["title"],
+                            }
+                        )
             clean_tiers.append(
                 {
-                    "code": t.get("code", ""),
+                    "code": t_code,
                     "dir": t.get("dir", ""),
                     "files": clean_files,
-                    "label": t.get("label", ""),
+                    "label": t_label,
                     "path": t.get("path", ""),
                 }
             )
+
+        is_full_tier = bool(item.get("is_full_tier")) or (len(covered_tier_codes) == 7)
+        if is_full_tier:
+            full_tier_disciplines += 1
 
         raw_papers = sorted(
             item.get("research_papers", []),
@@ -280,6 +311,7 @@ def build_explorer_payload(raw_index: list) -> dict:
 
         if c_key not in containers_map:
             containers_map[c_key] = {
+                "course_module_count": 0,
                 "dept_count": 0,
                 "key": c_key,
                 "monograph_count": 0,
@@ -289,11 +321,14 @@ def build_explorer_payload(raw_index: list) -> dict:
         containers_map[c_key]["dept_count"] += 1
         containers_map[c_key]["tier_count"] += tier_count
         containers_map[c_key]["monograph_count"] += len(clean_papers)
+        containers_map[c_key]["course_module_count"] += dept_course_modules
 
         disciplines.append(
             {
                 "container": c_key,
                 "container_title": c_title,
+                "course_module_count": dept_course_modules,
+                "is_full_tier": is_full_tier,
                 "name": name,
                 "path": path,
                 "research_papers": clean_papers,
@@ -315,6 +350,12 @@ def build_explorer_payload(raw_index: list) -> dict:
     for idx, m in enumerate(monographs, 1):
         m["id"] = f"M{idx:02d}"
 
+    course_modules.sort(
+        key=lambda cm: (cm["container"], cm["discipline_slug"], cm["tier"], cm["filename"])
+    )
+    for idx, cm in enumerate(course_modules, 1):
+        cm["id"] = f"D{idx:03d}"
+
     slug_lookup = {d["slug"] for d in disciplines}
     tracks = []
     for t in POLYMATH_TRACKS:
@@ -332,12 +373,15 @@ def build_explorer_payload(raw_index: list) -> dict:
 
     return {
         "containers": containers,
+        "course_modules": course_modules,
         "disciplines": disciplines,
         "monographs": monographs,
         "repo_url": REPO_URL,
         "stats": {
             "containers": len(containers),
+            "course_modules": len(course_modules),
             "disciplines": len(disciplines),
+            "full_tier_disciplines": full_tier_disciplines,
             "modules": total_tiers,
             "monographs": len(monographs),
             "tracks": len(tracks),
@@ -361,7 +405,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UAOS v5.0 — İnteraktif Bilgi Grafiği &amp; Müfredat Gezgini</title>
+  <title>UAOS v5.5 — İnteraktif Bilgi Grafiği &amp; Müfredat Gezgini</title>
   <style>
     :root {
       --bg-void: #070b14;
@@ -1290,6 +1334,40 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       box-shadow: 0 10px 30px rgba(212, 175, 55, 0.12);
     }
 
+    .module-card {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-cyan);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .module-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(18, 214, 223, 0.12);
+    }
+
+    .tier-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tier-file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tier-file-link.module-link {
+      color: #a5f3fc;
+    }
+
     .monograph-title {
       font-family: var(--font-serif);
       font-size: 1.02rem;
@@ -1432,7 +1510,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="brand">
         <div class="brand-emblem" aria-hidden="true">🌌</div>
         <div>
-          <h1 class="brand-title"><span>UAOS v5.0</span> — İnteraktif Bilgi Grafiği &amp; Müfredat Gezgini</h1>
+          <h1 class="brand-title"><span>UAOS v5.5</span> — İnteraktif Bilgi Grafiği &amp; Müfredat Gezgini</h1>
           <p class="brand-subtitle">Evrensel Akademik İşletim Sistemi • Çevrimdışı Takımyıldız Atlası &amp; 00–06 Kademe Matrisi</p>
         </div>
       </div>
@@ -1445,6 +1523,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <button class="tab-btn active" data-tab="graph" role="tab" aria-selected="true">🌌 Bilgi Grafiği</button>
           <button class="tab-btn" data-tab="matrix" role="tab" aria-selected="false">📚 Disiplin Matrisi</button>
           <button class="tab-btn" data-tab="monographs" role="tab" aria-selected="false">🔬 Araştırma Monografları</button>
+          <button class="tab-btn" data-tab="modules" role="tab" aria-selected="false">📘 Ders Modülleri</button>
           <button class="tab-btn" data-tab="tracks" role="tab" aria-selected="false">🛤️ Polimatik Rotalar</button>
         </nav>
 
@@ -1484,6 +1563,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <span class="legend-item"><span class="legend-dot" style="background:#12d6df"></span> Fakülte Merkezi (21)</span>
               <span class="legend-item"><span class="legend-dot" style="background:#6e7fa0"></span> Disiplin Yıldızı</span>
               <span class="legend-item"><span class="legend-dot" style="background:#d4af37; box-shadow:0 0 8px #d4af37"></span> Monograflı Disiplin</span>
+              <span class="legend-item"><span class="legend-dot" style="background:transparent; border:2px solid #12d6df"></span> 7/7 Tam Müfredat</span>
               <span class="legend-item"><span style="color:#d4af37;font-weight:700">━━</span> Polimatik Rota</span>
             </div>
             <div id="track-banner" class="track-banner"></div>
@@ -1496,7 +1576,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <!-- TAB 3: RESEARCH MONOGRAPHS -->
         <section id="panel-monographs" class="view-panel"></section>
 
-        <!-- TAB 4: POLYMATH TRACKS -->
+        <!-- TAB 4: COURSE MODULES -->
+        <section id="panel-modules" class="view-panel"></section>
+
+        <!-- TAB 5: POLYMATH TRACKS -->
         <section id="panel-tracks" class="view-panel"></section>
       </div>
 
@@ -1570,6 +1653,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             d.container_title,
             ...(d.tokens || []),
             ...(d.research_papers || []).map((p) => p.title + " " + (p.focus_tags || []).join(" ")),
+            ...(d.tiers || []).flatMap((t) => (t.files || []).map((f) => f.title || f.filename)),
           ].join(" ")
         );
         disciplineBySlug[d.slug] = d;
@@ -1591,12 +1675,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         );
       });
 
+      (DATA.course_modules || []).forEach((cm) => {
+        cm._norm = normalizeTR(
+          [cm.id, cm.title, cm.filename, cm.tier, cm.tier_label, cm.discipline_name, cm.discipline_slug, cm.container_title].join(" ")
+        );
+      });
+
       // Application State
       const state = {
         activeTab: "graph",
         searchQuery: "",
         searchNorm: "",
         selectedFaculty: "all",
+        selectedTier: "all",
+        onlyFullTier: false,
         activeTrackId: null,
         selectedNodeId: "core",
         highlightMonographs: true,
@@ -1630,7 +1722,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const items = [
           { value: DATA.stats.containers, label: "Konteyner", cls: "cyan" },
           { value: DATA.stats.disciplines, label: "Disiplin", cls: "cyan" },
-          { value: DATA.stats.modules, label: "Kademe Modülü", cls: "" },
+          { value: DATA.stats.modules, label: "Kademe", cls: "" },
+          { value: DATA.stats.course_modules || 0, label: "Ders Modülü", cls: "cyan" },
           { value: DATA.stats.monographs, label: "Monograf", cls: "gold" },
           { value: DATA.stats.tracks, label: "Polimatik Rota", cls: "gold" },
         ];
@@ -1682,6 +1775,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (!state.searchNorm) return true;
         const terms = state.searchNorm.split(/\s+/).filter(Boolean);
         return terms.every((t) => m._norm.includes(t));
+      }
+
+      function matchesCourseModule(cm) {
+        if (state.selectedFaculty !== "all" && cm.container !== state.selectedFaculty) {
+          return false;
+        }
+        if (state.selectedTier !== "all" && cm.tier !== state.selectedTier) {
+          return false;
+        }
+        if (!state.searchNorm) return true;
+        const terms = state.searchNorm.split(/\s+/).filter(Boolean);
+        return terms.every((t) => cm._norm.includes(t));
       }
 
       function getFilteredDisciplines() {
@@ -1803,6 +1908,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               radius: hasMono ? 8.2 : 5.2,
               color: c.color,
               hasMonograph: hasMono,
+              isFullTier: Boolean(d.is_full_tier),
               label: d.name,
             };
             graphNodes.push(dNode);
@@ -2058,6 +2164,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             ctx.stroke();
           }
 
+          // Subtle cyan outer ring for 7/7 full-tier flagship stars
+          if (n.isFullTier) {
+            ctx.strokeStyle = "rgba(18, 214, 223, 0.72)";
+            ctx.lineWidth = 1.2 / Math.max(0.65, camera.scale);
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.radius + 5.8, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
           // Selection / Hover Ring
           if (isSelected || isHovered) {
             ctx.strokeStyle = isSelected ? "#12d6df" : "#eef2ff";
@@ -2179,13 +2294,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           canvas.style.cursor = "pointer";
           let tipHtml = "";
           if (hit.type === "core") {
-            tipHtml = `<strong>UAOS Core v5.0</strong><br><span style="color:#a5b4d0">${DATA.stats.containers} Fakülte • ${DATA.stats.disciplines} Disiplin</span>`;
+            tipHtml = `<strong>UAOS Core v5.5</strong><br><span style="color:#a5b4d0">${DATA.stats.containers} Fakülte • ${DATA.stats.disciplines} Disiplin • ${DATA.stats.course_modules || 0} Ders Modülü</span>`;
           } else if (hit.type === "container") {
-            tipHtml = `<strong>${escapeHtml(hit.container.title)}</strong><br><span style="color:#a5b4d0">${hit.container.dept_count} Disiplin • ${hit.container.monograph_count} Monograf</span>`;
+            tipHtml = `<strong>${escapeHtml(hit.container.title)}</strong><br><span style="color:#a5b4d0">${hit.container.dept_count} Disiplin • ${hit.container.monograph_count} Monograf • ${hit.container.course_module_count || 0} Ders</span>`;
           } else {
             const d = hit.discipline;
             const mc = (d.research_papers || []).length;
-            tipHtml = `<strong>${escapeHtml(d.name)}</strong><br><span style="color:#a5b4d0">${escapeHtml(d.container_title)}</span><br><span style="color:${mc ? "#d4af37" : "#12d6df"}">${d.tier_count} Kademe${mc ? ` • 🔬 ${mc} Monograf` : ""}</span>`;
+            const dc = d.course_module_count || 0;
+            tipHtml = `<strong>${escapeHtml(d.name)}</strong><br><span style="color:#a5b4d0">${escapeHtml(d.container_title)}</span><br><span style="color:${mc ? "#d4af37" : "#12d6df"}">${d.tier_count} Kademe${dc ? ` • 📘 ${dc} Ders` : ""}${mc ? ` • 🔬 ${mc} Monograf` : ""}</span>`;
           }
           tooltipEl.innerHTML = tipHtml;
           tooltipEl.style.display = "block";
@@ -2294,7 +2410,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       // ------------------------------------------------------------------
       function renderMatrixView() {
         const panel = document.getElementById("panel-matrix");
-        const filtered = getFilteredDisciplines();
+        const filtered = getFilteredDisciplines().filter((d) => !state.onlyFullTier || d.is_full_tier);
         const grouped = Object.create(null);
         filtered.forEach((d) => {
           if (!grouped[d.container]) grouped[d.container] = [];
@@ -2302,14 +2418,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
 
         const visibleContainers = DATA.containers.filter((c) => grouped[c.key] && grouped[c.key].length > 0);
+        const fullBtnActive = state.onlyFullTier ? "active" : "";
 
         let html = `
           <div class="matrix-toolbar">
             <div>
               <h2 style="margin:0; font-family:var(--font-serif); font-size:1.25rem;">📚 Disiplin Matrisi</h2>
-              <div style="font-size:0.8rem; color:var(--text-secondary)">${visibleContainers.length} Fakülte içinde ${filtered.length} akademik disiplin listeleniyor.</div>
+              <div style="font-size:0.8rem; color:var(--text-secondary)">${visibleContainers.length} Fakülte içinde ${filtered.length} akademik disiplin listeleniyor (${DATA.stats.full_tier_disciplines || 0} adet 7/7 Tam Müfredat).</div>
             </div>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="icon-btn ${fullBtnActive}" id="btn-only-full-tier" type="button">✦ Yalnızca 7/7 Tam Müfredat</button>
               <button class="icon-btn" id="btn-expand-all" type="button">Tümünü Aç</button>
               <button class="icon-btn" id="btn-collapse-all" type="button">Tümünü Kapat</button>
             </div>
@@ -2325,8 +2443,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         html += `<div class="matrix-grid">`;
         visibleContainers.forEach((c) => {
           const depts = grouped[c.key];
-          const isOpen = Boolean(state.searchNorm) || state.selectedFaculty !== "all" || Boolean(state.openAccordions[c.key]);
+          const isOpen = Boolean(state.searchNorm) || state.selectedFaculty !== "all" || state.onlyFullTier || Boolean(state.openAccordions[c.key]);
           const monoTotal = depts.reduce((acc, d) => acc + (d.research_papers || []).length, 0);
+          const modTotal = depts.reduce((acc, d) => acc + (d.course_module_count || 0), 0);
 
           html += `
             <div class="faculty-accordion">
@@ -2337,6 +2456,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 </span>
                 <span class="faculty-acc-meta">
                   <span>${depts.length} Disiplin</span>
+                  ${modTotal ? `<span class="badge-cyan">📘 ${modTotal}</span>` : ""}
                   ${monoTotal ? `<span class="badge-gold">🔬 ${monoTotal}</span>` : ""}
                   <span>${isOpen ? "▾" : "▸"}</span>
                 </span>
@@ -2347,13 +2467,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             html += `<div class="dept-card-grid">`;
             depts.forEach((d) => {
               const mc = (d.research_papers || []).length;
+              const dc = d.course_module_count || 0;
               const isSelected = state.selectedNodeId === `dept:${d.slug}` ? "selected" : "";
+              const badges = [
+                dc ? `<span class="badge-cyan">📘 ${dc} Ders</span>` : "",
+                mc ? `<span class="badge-gold">🔬 ${mc}</span>` : "",
+              ].filter(Boolean).join(" ");
               html += `
                 <div class="dept-card ${mc ? "has-monograph" : ""} ${isSelected}" data-select-node="dept:${escapeHtml(d.slug)}">
                   <div class="dept-card-name">${escapeHtml(d.name)}</div>
                   <div class="dept-card-foot">
-                    <span>${d.tier_count} Kademe</span>
-                    ${mc ? `<span class="badge-gold">🔬 ${mc} Monograf</span>` : `<span style="color:var(--text-muted)">00–06</span>`}
+                    <span>${d.is_full_tier ? "✦ 7/7 Tam" : `${d.tier_count} Kademe`}</span>
+                    <span>${badges || `<span style="color:var(--text-muted)">00–06</span>`}</span>
                   </div>
                 </div>
               `;
@@ -2422,7 +2547,76 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
 
       // ------------------------------------------------------------------
-      // TAB 4: POLYMATHIC TRACKS
+      // TAB 4: COURSE MODULES
+      // ------------------------------------------------------------------
+      function renderModulesView() {
+        const panel = document.getElementById("panel-modules");
+        const allModules = DATA.course_modules || [];
+        const filtered = allModules.filter(matchesCourseModule);
+        const tierButtons = [
+          { code: "all", label: "Tümü" },
+          { code: "00", label: "00 Hazırlık" },
+          { code: "01", label: "01 Temel" },
+          { code: "02", label: "02 Alan" },
+          { code: "03", label: "03 İleri" },
+          { code: "05", label: "05 Lisansüstü" },
+          { code: "06", label: "06 Sertifikasyon" },
+        ];
+
+        let html = `
+          <div class="matrix-toolbar">
+            <div>
+              <h2 style="margin:0; font-family:var(--font-serif); font-size:1.25rem;">📘 Kademe Ders ve Uygulama Modülleri</h2>
+              <div style="font-size:0.8rem; color:var(--text-secondary)">${DATA.stats.full_tier_disciplines || 0} amiral disiplinde 00–06 kademeleri kapsayan ${filtered.length} / ${allModules.length} ders modülü.</div>
+            </div>
+          </div>
+          <div class="tier-filter-bar" aria-label="Kademe Filtresi">
+            ${tierButtons
+              .map(
+                (tb) => `<button class="faculty-pill ${state.selectedTier === tb.code ? "active" : ""}" data-tier-filter="${escapeHtml(tb.code)}" type="button">${escapeHtml(tb.label)}</button>`
+              )
+              .join("")}
+          </div>
+        `;
+
+        if (!filtered.length) {
+          html += `<div class="empty-state">Seçili kriterlere uygun ders modülü bulunamadı.</div>`;
+          panel.innerHTML = html;
+          return;
+        }
+
+        html += `<div class="monograph-grid">`;
+        filtered.forEach((cm) => {
+          const cont = containerByKey[cm.container];
+          const color = cont ? cont.color : "#12d6df";
+          const localHref = `../${cm.path}`;
+          const ghHref = `${DATA.repo_url}/blob/main/${cm.path}`;
+
+          html += `
+            <article class="module-card">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="badge-cyan">${escapeHtml(cm.id)} • Kademe ${escapeHtml(cm.tier)}</span>
+                  <span style="font-size:0.74rem; color:${escapeHtml(color)}; font-weight:600;">${escapeHtml(cm.discipline_name)}</span>
+                </div>
+                <h3 class="monograph-title">${escapeHtml(cm.title)}</h3>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">${escapeHtml(cm.tier_label)} • ${escapeHtml(cm.container_title)}</div>
+              </div>
+              <div class="action-row">
+                <a class="btn-link gold" href="${escapeHtml(localHref)}" target="_blank" rel="noopener">📄 Yerel Oku</a>
+                <a class="btn-link" href="${escapeHtml(ghHref)}" target="_blank" rel="noopener">🔗 GitHub</a>
+                <button class="btn-link" type="button" data-select-node="dept:${escapeHtml(cm.discipline_slug)}">🧭 Disiplini İncele</button>
+              </div>
+            </article>
+          `;
+        });
+        html += `</div>`;
+
+        panel.innerHTML = html;
+      }
+
+      // ------------------------------------------------------------------
+      // TAB 5: POLYMATHIC TRACKS
       // ------------------------------------------------------------------
       function renderTracksView() {
         const panel = document.getElementById("panel-tracks");
@@ -2499,7 +2693,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                   <span>${escapeHtml(d.container_title)}</span>
                 </button>
                 <h2 class="inspector-title">${escapeHtml(d.name)}</h2>
-                <span class="inspector-slug">${escapeHtml(d.path)}</span>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px;">
+                  <span class="inspector-slug" style="margin-top:0;">${escapeHtml(d.path)}</span>
+                  ${d.is_full_tier ? `<span class="badge-cyan">✦ 7/7 Tam Müfredat</span>` : ""}
+                </div>
               </div>
 
               <div class="action-row">
@@ -2561,9 +2758,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                       const filesHtml = (t.files || []).length
                         ? `<div class="tier-files">
                             ${t.files
-                              .map(
-                                (f) => `<a class="tier-file-link" href="../${escapeHtml(f.path)}" target="_blank" rel="noopener">📄 ${escapeHtml(f.filename)}</a>`
-                              )
+                              .map((f) => {
+                                const isMono = String(f.filename || "").startsWith("arastirma_");
+                                const icon = isMono ? "🔬" : "📘";
+                                const cls = isMono ? "tier-file-link" : "tier-file-link module-link";
+                                const label = f.title || f.filename;
+                                return `<div class="tier-file-row">
+                                  <a class="${cls}" href="../${escapeHtml(f.path)}" target="_blank" rel="noopener">${icon} ${escapeHtml(label)}</a>
+                                  <a class="badge-cyan" href="${escapeHtml(DATA.repo_url)}/blob/main/${escapeHtml(f.path)}" target="_blank" rel="noopener" title="GitHub">GH</a>
+                                </div>`;
+                              })
                               .join("")}
                            </div>`
                         : "";
@@ -2612,9 +2816,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
               <div class="section-card">
                 <h4>Özet Metrikler</h4>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; text-align:center;">
                   <div class="tier-item"><div class="kpi-value">${c.dept_count}</div><div class="kpi-label">Disiplin</div></div>
                   <div class="tier-item"><div class="kpi-value">${c.tier_count}</div><div class="kpi-label">Kademe</div></div>
+                  <div class="tier-item"><div class="kpi-value">${c.course_module_count || 0}</div><div class="kpi-label">Ders</div></div>
                   <div class="tier-item"><div class="kpi-value" style="color:var(--gold)">${c.monograph_count}</div><div class="kpi-label">Monograf</div></div>
                 </div>
               </div>
@@ -2643,14 +2848,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         inspectorBody.innerHTML = `
           <div>
             <span class="badge-gold">Merkez Çekirdek</span>
-            <h2 class="inspector-title" style="margin-top:8px;">UAOS Core v5.0</h2>
+            <h2 class="inspector-title" style="margin-top:8px;">UAOS Core v5.5</h2>
             <p style="font-size:0.83rem; color:var(--text-secondary); margin:6px 0 0;">
-              ${DATA.stats.containers} tematik fakülte konteyneri, ${DATA.stats.disciplines} akademik disiplin, ${DATA.stats.modules} yapılandırılmış modül ve ${DATA.stats.monographs} ileri araştırma monografından oluşan evrensel bilgi mimarisi.
+              ${DATA.stats.containers} tematik fakülte konteyneri, ${DATA.stats.disciplines} akademik disiplin, ${DATA.stats.modules} yapılandırılmış kademe, ${DATA.stats.course_modules || 0} ders modülü ve ${DATA.stats.monographs} ileri araştırma monografından oluşan evrensel bilgi mimarisi.
             </p>
           </div>
 
           <div class="action-row">
-            <a class="btn-link gold" href="../README.md" target="_blank" rel="noopener">📖 Ana README.md</a>
+            <a class="btn-link gold" href="../readme.md" target="_blank" rel="noopener">📖 Ana readme.md</a>
             <a class="btn-link" href="${escapeHtml(DATA.repo_url)}" target="_blank" rel="noopener">🌐 GitHub Deposu</a>
           </div>
 
@@ -2698,6 +2903,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           renderMatrixView();
         } else if (tabName === "monographs") {
           renderMonographsView();
+        } else if (tabName === "modules") {
+          renderModulesView();
         } else if (tabName === "tracks") {
           renderTracksView();
         }
@@ -2731,6 +2938,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (state.activeTab === "graph") drawGraph();
         if (state.activeTab === "matrix") renderMatrixView();
         if (state.activeTab === "monographs") renderMonographsView();
+        if (state.activeTab === "modules") renderModulesView();
       }
 
       // ------------------------------------------------------------------
@@ -2777,6 +2985,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           return;
         }
 
+        if (ev.target.closest("#btn-only-full-tier")) {
+          state.onlyFullTier = !state.onlyFullTier;
+          renderMatrixView();
+          return;
+        }
+        const tierBtn = ev.target.closest("[data-tier-filter]");
+        if (tierBtn) {
+          state.selectedTier = tierBtn.dataset.tierFilter;
+          renderModulesView();
+          return;
+        }
         if (ev.target.closest("#btn-expand-all")) {
           DATA.containers.forEach((c) => {
             state.openAccordions[c.key] = true;

@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Mesleki yeterlilik sınavları, uluslararası sertifikalar ve endüstri standartları dokümantasyonu.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**LEED, BREEAM, Passive House, ISO 19650 (BIM) ve Ruhsat Standartları**](./ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

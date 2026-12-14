@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Hazırlık sınıfı müfredatı, yabancı dil yeterlilik çalışmaları ve akademik oryantasyon.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Fotoğraf Terminolojisi, Optik Dili ve Görsel Okuryazarlık Hazırlığı**](./ders_00_terminoloji_ve_akademik_hazirlik.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

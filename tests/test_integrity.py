@@ -1,4 +1,4 @@
-"""Repository-wide structural, content, and artifact integrity tests for UAOS v5.0."""
+"""Repository-wide structural, content, and artifact integrity tests for UAOS v5.5."""
 
 import os
 import re
@@ -171,11 +171,22 @@ class TestRepositoryIntegrity(unittest.TestCase):
         has_embedded_json = (
             '"slug"' in html_content
             and '"container"' in html_content
+            and '"course_modules"' in html_content
             and ('"research_papers"' in html_content or '"tiers"' in html_content)
         )
         self.assertTrue(
             has_embedded_json,
-            "docs/index.html does not appear to embed curriculum JSON data.",
+            "docs/index.html does not appear to embed enriched v5.5 curriculum JSON data.",
+        )
+        self.assertIn(
+            'id="panel-modules"',
+            html_content,
+            "docs/index.html must include the Course Modules explorer tab (#panel-modules).",
+        )
+        self.assertNotIn(
+            "../README.md",
+            html_content,
+            "docs/index.html must link to lowercase ../readme.md (case-sensitive GitHub Pages fix).",
         )
 
         missing_in_html = [c for c in CANONICAL_CONTAINERS if c not in html_content]
@@ -186,7 +197,7 @@ class TestRepositoryIntegrity(unittest.TestCase):
         )
 
     def test_citation_metadata(self):
-        """Verify CITATION.cff reflects UAOS v5.0.0 and 50 research monographs."""
+        """Verify CITATION.cff reflects UAOS v5.5.0, 50 monographs, and 156 course modules."""
         citation_path = os.path.join(ROOT_DIR, "CITATION.cff")
         self.assertTrue(os.path.isfile(citation_path), "CITATION.cff does not exist.")
 
@@ -195,13 +206,18 @@ class TestRepositoryIntegrity(unittest.TestCase):
 
         self.assertRegex(
             content,
-            r"(?m)^version:\s*['\"]?5\.0\.0['\"]?\s*$",
-            "CITATION.cff must declare version: 5.0.0",
+            r"(?m)^version:\s*['\"]?5\.5\.0['\"]?\s*$",
+            "CITATION.cff must declare version: 5.5.0",
         )
         self.assertIn(
             "50",
             content,
             "CITATION.cff abstract/metadata must mention 50 research monographs.",
+        )
+        self.assertIn(
+            "156",
+            content,
+            "CITATION.cff abstract/metadata must mention 156 course modules.",
         )
 
     def test_no_legacy_template_refs_in_tiers(self):
@@ -291,12 +307,16 @@ class TestRepositoryIntegrity(unittest.TestCase):
         )
 
     def test_all_seven_tiers_have_course_content(self):
-        """Verify all 7 tier codes (00-06) have content, >= 72 course modules, and >= 122 total sub-content files."""
+        """Verify all 21 containers have 7/7 full-tier coverage, >= 156 course modules, and >= 206 total sub-content files."""
         expected_tiers = tuple(f"0{i}" for i in range(7))
         expected_prefixes = tuple(f"{code}_" for code in expected_tiers)
         tier_counts = {code: 0 for code in expected_tiers}
         course_module_count = 0
         monograph_count = 0
+        full_tier_depts = 0
+        containers_with_full_tier = set()
+        undersized_modules = []
+        untitled_modules = []
 
         for container in CANONICAL_CONTAINERS:
             c_path = os.path.join(ROOT_DIR, container)
@@ -306,6 +326,7 @@ class TestRepositoryIntegrity(unittest.TestCase):
                 d_path = os.path.join(c_path, dept)
                 if not os.path.isdir(d_path) or dept.startswith("."):
                     continue
+                dept_covered_tiers = set()
                 for tier_dir in sorted(os.listdir(d_path)):
                     if not tier_dir.startswith(expected_prefixes):
                         continue
@@ -316,13 +337,27 @@ class TestRepositoryIntegrity(unittest.TestCase):
                     for fname in sorted(os.listdir(t_path)):
                         if not fname.endswith(".md") or fname.lower() == "readme.md":
                             continue
-                        if not os.path.isfile(os.path.join(t_path, fname)):
+                        full_path = os.path.join(t_path, fname)
+                        if not os.path.isfile(full_path):
                             continue
+                        dept_covered_tiers.add(tier_code)
                         tier_counts[tier_code] += 1
                         if fname.startswith("arastirma_"):
                             monograph_count += 1
                         else:
                             course_module_count += 1
+                            if os.path.getsize(full_path) < 1200:
+                                undersized_modules.append(f"{container}/{dept}/{tier_dir}/{fname}")
+                            with open(full_path, "r", encoding="utf-8", errors="replace") as mf:
+                                has_h1 = any(
+                                    line.strip().startswith("# ") and len(line.strip()) > 2
+                                    for line in mf
+                                )
+                            if not has_h1:
+                                untitled_modules.append(f"{container}/{dept}/{tier_dir}/{fname}")
+                if len(dept_covered_tiers) == 7:
+                    full_tier_depts += 1
+                    containers_with_full_tier.add(container)
 
         empty_tiers = [code for code in expected_tiers if tier_counts[code] < 1]
         self.assertEqual(
@@ -330,16 +365,37 @@ class TestRepositoryIntegrity(unittest.TestCase):
             [],
             f"Tier codes with zero non-README .md files across the repo: {empty_tiers} (counts={tier_counts})",
         )
+        missing_full_containers = sorted(set(CANONICAL_CONTAINERS) - containers_with_full_tier)
+        self.assertEqual(
+            missing_full_containers,
+            [],
+            f"Containers lacking a full 7/7 tier (00-06) flagship discipline: {missing_full_containers}",
+        )
+        self.assertGreaterEqual(
+            full_tier_depts,
+            26,
+            f"Expected at least 26 full 7/7 tier disciplines, found {full_tier_depts}",
+        )
+        self.assertEqual(
+            undersized_modules,
+            [],
+            f"Course modules smaller than 1200 bytes: {undersized_modules[:10]}",
+        )
+        self.assertEqual(
+            untitled_modules,
+            [],
+            f"Course modules missing a valid '# ' H1 heading: {untitled_modules[:10]}",
+        )
         self.assertGreaterEqual(
             course_module_count,
-            72,
-            f"Expected at least 72 non-monograph course modules across tiers 00-06, found {course_module_count}",
+            156,
+            f"Expected at least 156 non-monograph course modules across tiers 00-06, found {course_module_count}",
         )
         total_sub_content = monograph_count + course_module_count
         self.assertGreaterEqual(
             total_sub_content,
-            122,
-            f"Expected at least 122 total sub-content files (monographs + course modules), found {total_sub_content}",
+            206,
+            f"Expected at least 206 total sub-content files (monographs + course modules), found {total_sub_content}",
         )
 
 

@@ -1,16 +1,24 @@
-"""Unit tests for UAOS v5.0 metadata, normalization, formatting, and search tooling."""
+"""Unit tests for UAOS v5.5 metadata, normalization, formatting, and search tooling."""
 
+import io
+import json
 import os
 import sys
 import unittest
+from contextlib import redirect_stdout
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS_DIR = os.path.join(ROOT_DIR, "scripts")
 if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 
-from common_metadata import discover_all_monographs, format_dept_name, normalize_text
-from search_curriculum import search_curriculum
+from common_metadata import CANONICAL_CONTAINERS, discover_all_monographs, format_dept_name, normalize_text
+from search_curriculum import (
+    get_all_course_modules,
+    get_flagship_disciplines,
+    search_curriculum,
+    search_modules,
+)
 
 
 class TestTooling(unittest.TestCase):
@@ -147,6 +155,54 @@ class TestTooling(unittest.TestCase):
                 "meta_muhendislik",
                 f"container_filter leaked item from {item.get('container')}",
             )
+
+    def test_course_module_discovery_and_search(self):
+        """Verify get_all_course_modules, search_modules, and get_flagship_disciplines."""
+        modules = get_all_course_modules()
+        self.assertGreaterEqual(
+            len(modules),
+            156,
+            f"Expected >= 156 course modules, found {len(modules)}",
+        )
+
+        with redirect_stdout(io.StringIO()):
+            leed_hits = search_modules("LEED")
+        self.assertGreater(len(leed_hits), 0, "Expected search_modules('LEED') to return matches.")
+        self.assertTrue(
+            any("mimarlik" in m.get("slug", "") for m in leed_hits),
+            "Expected 'mimarlik' in search_modules('LEED') results.",
+        )
+
+        with redirect_stdout(io.StringIO()):
+            uefa_hits = search_modules("UEFA", tier_filter="06")
+        self.assertGreater(len(uefa_hits), 0, "Expected search_modules('UEFA', tier_filter='06') to return matches.")
+        for m in uefa_hits:
+            self.assertEqual(m.get("tier"), "06")
+
+        flagships = get_flagship_disciplines()
+        self.assertGreaterEqual(len(flagships), 26, f"Expected >= 26 flagship disciplines, found {len(flagships)}")
+        covered = {f.get("container") for f in flagships}
+        self.assertEqual(
+            sorted(set(CANONICAL_CONTAINERS) - covered),
+            [],
+            "Every one of the 21 canonical containers must be covered by get_flagship_disciplines().",
+        )
+
+    def test_index_enrichment_fields(self):
+        """Verify assets/curriculum_index.json contains course_module_count and is_full_tier."""
+        index_path = os.path.join(ROOT_DIR, "assets", "curriculum_index.json")
+        self.assertTrue(os.path.isfile(index_path), "assets/curriculum_index.json missing.")
+        with open(index_path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+
+        self.assertEqual(len(data), 374)
+        full_count = 0
+        for item in data:
+            self.assertIn("course_module_count", item)
+            self.assertIn("is_full_tier", item)
+            if item["is_full_tier"]:
+                full_count += 1
+        self.assertGreaterEqual(full_count, 26, f"Expected >= 26 full_tier entries in index, found {full_count}")
 
 
 if __name__ == "__main__":

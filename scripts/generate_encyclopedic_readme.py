@@ -28,6 +28,8 @@ def generate_encyclopedic_readme():
     total_containers = 0
     total_depts = 0
     total_tiers = 0
+    total_course_modules = 0
+    full_tier_depts = 0
 
     # Pre-calculate container, department, and tier counts deterministically
     for folder in CANONICAL_CONTAINERS:
@@ -47,6 +49,20 @@ def generate_encyclopedic_readme():
                     and t.startswith(('00_', '01_', '02_', '03_', '04_', '05_', '06_'))
                 ]
                 total_tiers += len(tiers)
+                covered_codes = set()
+                for t in tiers:
+                    tp = os.path.join(dp, t)
+                    for fname in os.listdir(tp):
+                        if (
+                            fname.endswith('.md')
+                            and fname.lower() != 'readme.md'
+                            and os.path.isfile(os.path.join(tp, fname))
+                        ):
+                            covered_codes.add(t[:2])
+                            if not fname.startswith('arastirma_'):
+                                total_course_modules += 1
+                if len(covered_codes) == 7:
+                    full_tier_depts += 1
 
     monographs = discover_all_monographs()
     total_monographs = len(monographs)
@@ -67,19 +83,20 @@ def generate_encyclopedic_readme():
 
 🇹🇷 **Türkçe** · [🇬🇧 English Overview](./README.en.md) · [🌌 Etkileşimli Bilgi Grafiği](./docs/index.html)
 
-[![Versiyon](https://img.shields.io/badge/%C3%87EK%C4%B0RDEK-v5.0--POLYMATH-00A9E0?style=for-the-badge&logo=target)](./)
+[![Versiyon](https://img.shields.io/badge/%C3%87EK%C4%B0RDEK-v5.5--POLYMATH-00A9E0?style=for-the-badge&logo=target)](./)
 [![Mimar](https://img.shields.io/badge/M%C4%B0MAR-Yunus_%C3%87etin-D4AF37?style=for-the-badge&logo=codeforces&logoColor=white)](https://github.com/arch-yunus)
 [![Repo](https://img.shields.io/badge/REPO-university--courses-black?style=for-the-badge&logo=github)](https://github.com/bahattinyunus/university-courses)
 [![Kapsam](https://img.shields.io/badge/KAPSAM-{total_depts}_Disiplin-18453B?style=for-the-badge&logo=rocket)](./SUMMARY.md)
 [![Kademeler](https://img.shields.io/badge/KADEMELER-{total_tiers}_Mod%C3%BCl-6f42c1?style=for-the-badge&logo=diagram)](./SUMMARY.md)
+[![Ders Modülleri](https://img.shields.io/badge/DERS_MOD%C3%9CLLER%C4%B0-{total_course_modules}_Ders_Mod%C3%BCl%C3%BC-0e7490?style=for-the-badge&logo=bookstack&logoColor=white)](./docs/index.html)
 [![Monograflar](https://img.shields.io/badge/MONOGRAFLAR-{total_monographs}_Derin_Arastirma-ff69b4?style=for-the-badge&logo=googlescholar&logoColor=white)](./assets/curriculum_index.json)
 [![Lisans](https://img.shields.io/badge/L%C4%B0SANS-MIT-2ea44f?style=for-the-badge&logo=open-source-initiative&logoColor=white)](./LICENSE)
 
 <br/>
 
-| 🏛️ Tematik Fakülte | 📚 Akademik Disiplin | ⚙️ Modüler Kademe | 🔬 Araştırma Monografı |
-| :---: | :---: | :---: | :---: |
-| **`{total_containers}` Konteyner** | **`{total_depts}` Bölüm** | **`{total_tiers}` Modül (`00–06`)** | **`{total_monographs}` Master Eser** |
+| 🏛️ Tematik Fakülte | 📚 Akademik Disiplin | ⚙️ Modüler Kademe | 📘 Ders Modülü | 🔬 Araştırma Monografı |
+| :---: | :---: | :---: | :---: | :---: |
+| **`{total_containers}` Konteyner** | **`{total_depts}` Bölüm** | **`{total_tiers}` Kademe (`00–06`)** | **`{total_course_modules}` Modül (`21/21` Fakülte)** | **`{total_monographs}` Master Eser** |
 
 ---
 
@@ -464,7 +481,8 @@ Bu kütüphanedeki verimi en üst düzeye çıkarmak için kanıtlanmış biliş
 - [x] **Faz 4:** Polimatik zihinsel modeller, düşünürler panteonu ve felsefi aksiyomların mimariye kazandırılması.
 - [x] **Faz 5:** İnteraktif CLI arama ve ağaç görselleştirme motoru (`scripts/search_curriculum.py`) ve {total_monographs} derin akademik araştırma monografı (`assets/curriculum_index.json`).
 - [x] **Faz 6:** Etkileşimli Bilgi Grafiği ve Müfredat Gezgini ([docs/index.html](./docs/index.html)), 21/21 fakülte kapsayan {total_monographs} Master Araştırma Monografı ve otomatik konteyner portalları.
-- [ ] **Faz 7:** Uluslararası çok dilli (EN/TR) akademik genişleme — İngilizce genel bakış ([README.en.md](./README.en.md)) yayında; uluslararası seminer serileri ve bölüm çevirileri devam ediyor.
+- [x] **Faz 7:** 21/21 fakültede 7/7 tam kademeli (`00–06`) {full_tier_depts} amiral portal, {total_course_modules} ders modülü, v5.5 Bilgi Gezgini ve gelişmiş CLI modül arama motoru.
+- [ ] **Faz 8:** Uluslararası çok dilli (EN/TR) akademik genişleme — İngilizce genel bakış ([README.en.md](./README.en.md)) yayında; uluslararası seminer serileri ve bölüm çevirileri devam ediyor.
 
 ---
 
@@ -523,7 +541,7 @@ Bu akademik işletim sistemini, müfredat mimarisini veya araştırma monografla
   author       = {{Çetin, Bahattin Yunus}},
   title        = {{University Courses (UC): Evrensel Akademik İşletim Sistemi \\& Solopreneur Bilgi Mimarisi}},
   year         = {{2026}},
-  version      = {{5.0.0}},
+  version      = {{5.5.0}},
   publisher    = {{GitHub}},
   url          = {{https://github.com/bahattinyunus/university-courses}},
   license      = {{MIT}}
@@ -560,7 +578,7 @@ Bu proje **MIT Lisansı** altında lisanslanmıştır. Bilgi insanlığın ortak
     with open(os.path.join(ROOT_DIR, 'readme.md'), 'w', encoding='utf-8') as f:
         f.write(full_content)
 
-    print(f"readme.md generated successfully. Total: {total_containers} containers, {total_depts} depts, {total_tiers} tiers, {total_monographs} monographs.")
+    print(f"readme.md generated successfully. Total: {total_containers} containers, {total_depts} depts, {total_tiers} tiers, {total_course_modules} modules, {total_monographs} monographs.")
 
 if __name__ == "__main__":
     generate_encyclopedic_readme()

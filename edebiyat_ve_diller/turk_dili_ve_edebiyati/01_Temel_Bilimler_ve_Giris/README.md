@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Bölüme giriş niteliğindeki temel ders notları, genel kavramlar ve başlangıç kaynakları.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Türkçenin Ses ve Biçim Aksiyomları, Tarihsel Gramer ve Edebiyat Kuramı**](./ders_01_temel_aksiyomlar_ve_giris.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

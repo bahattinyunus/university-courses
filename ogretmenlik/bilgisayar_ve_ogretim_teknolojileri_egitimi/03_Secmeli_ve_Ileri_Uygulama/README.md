@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Seçmeli dersler, derinlemesine uygulama projeleri ve uzmanlaşma çalışmaları.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Uyarlamalı Öğrenme Sistemleri, AI Pedagojik Ajanlar ve Capstone Tasarımı**](./ders_03_ileri_uzmanlik_ve_proje_tasarimi.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Seçmeli dersler, derinlemesine uygulama projeleri ve uzmanlaşma çalışmaları.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Bilişsel Elektronik Harp, RF-Siber Füzyon ve İleri Proje Tasarımı**](./ders_03_ileri_uzmanlik_ve_proje_tasarimi.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

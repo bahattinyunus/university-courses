@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Hazırlık sınıfı müfredatı, yabancı dil yeterlilik çalışmaları ve akademik oryantasyon.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Programlama Terminolojisi, Komut Satırı ve Teknik İngilizce Hazırlığı**](./ders_00_terminoloji_ve_akademik_hazirlik.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

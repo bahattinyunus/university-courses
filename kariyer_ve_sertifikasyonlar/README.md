@@ -6,9 +6,9 @@ Bulut mimarisi (AWS/Azure/GCP), siber güvenlik, finans (CFA), proje yönetimi (
 
 > *“Şans, yalnızca hazırlıklı ve yetkin zihinlere güler; profesyonel ustalık kesintisiz inşa edilir.” — **Louis Pasteur***
 
-| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 🔬 Master Araştırma Monografı |
-| :--- | :---: | :---: | :---: |
-| `kariyer_ve_sertifikasyonlar` | **12** | **84** | **2** |
+| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 📘 Ders Modülü | 🔬 Master Araştırma Monografı |
+| :--- | :---: | :---: | :---: | :---: |
+| `kariyer_ve_sertifikasyonlar` | **12** | **84** | **6** | **2** |
 
 ---
 
@@ -18,6 +18,19 @@ Bulut mimarisi (AWS/Azure/GCP), siber güvenlik, finans (CFA), proje yönetimi (
 | :---: | :--- | :--- | :--- |
 | **01** | [Çok Bölgeli Bulut Mimarisi, Dağıtık Konsensüs ve Kaos Mühendisliği](./aws_certified_architect/04_Arastirma_ve_Bitirme/arastirma_cok_bolgeli_bulut_mimarisi_ve_kaos_muhendisligi.md) | [AWS Certified Architect](./aws_certified_architect/) | Aktif-Aktif Çok Bölgeli Mimari, RPO/RTO Markov Modelleri, Quorum Tutarlılığı, Hücresel İzolasyon (Cell-Based), Kaos Mühendisliği |
 | **02** | [Kantitatif Portföy Optimizasyonu, Faktör Modelleri ve Risk Ayrıştırması](./cfa_chartered_financial_analyst/04_Arastirma_ve_Bitirme/arastirma_kantitatif_portfoy_optimizasyonu_ve_faktor_modelleri.md) | [CFA (Chartered Financial Analyst)](./cfa_chartered_financial_analyst/) | Black-Litterman Modeli, Fama-French Çoklu Faktör, Ledoit-Wolf Kovaryans Daraltma, Risk Eşitliği, RMT |
+
+---
+
+## 📘 Öne Çıkan Ders ve Uygulama Modülleri (6 Modül)
+
+| Kademe | Ders Modülü | Disiplin |
+| :---: | :--- | :--- |
+| **`00`** | [AWS Bulut Terminolojisi, Well-Architected Dili ve Hazırlık](./aws_certified_architect/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md) | [AWS Certified Architect](./aws_certified_architect/) |
+| **`01`** | [VPC Ağ Mimarisi, IAM Güvenlik Aksiyomları ve Dağıtık Güvenilirlik](./aws_certified_architect/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md) | [AWS Certified Architect](./aws_certified_architect/) |
+| **`02`** | [Çok Bölgeli Mimari, Veri Katmanları ve Olay-Güdümlü Sistemler](./aws_certified_architect/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md) | [AWS Certified Architect](./aws_certified_architect/) |
+| **`03`** | [Terraform/CDK ile Kod Olarak Altyapı, FinOps ve Kaos Mühendisliği](./aws_certified_architect/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md) | [AWS Certified Architect](./aws_certified_architect/) |
+| **`05`** | [Dağıtık Bulut Sistemleri Literatürü, Konsensüs ve Araştırma Metodolojisi](./aws_certified_architect/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md) | [AWS Certified Architect](./aws_certified_architect/) |
+| **`06`** | [AWS Sertifikasyon Yol Haritası, Kurumsal Uyum ve Kariyer Rehberi](./aws_certified_architect/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md) | [AWS Certified Architect](./aws_certified_architect/) |
 
 ---
 

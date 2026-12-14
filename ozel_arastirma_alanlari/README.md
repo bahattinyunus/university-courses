@@ -6,9 +6,9 @@ Kuantum mühendisliği, BCI, longevity, Web3/zk-SNARKs, fintek AI, uzay madencil
 
 > *“Geleceği tahmin etmenin en emin yolu, onu bizzat icat etmektir.” — **Alan Kay***
 
-| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 🔬 Master Araştırma Monografı |
-| :--- | :---: | :---: | :---: |
-| `ozel_arastirma_alanlari` | **39** | **273** | **8** |
+| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 📘 Ders Modülü | 🔬 Master Araştırma Monografı |
+| :--- | :---: | :---: | :---: | :---: |
+| `ozel_arastirma_alanlari` | **39** | **273** | **6** | **8** |
 
 ---
 
@@ -24,6 +24,19 @@ Kuantum mühendisliği, BCI, longevity, Web3/zk-SNARKs, fintek AI, uzay madencil
 | **06** | [Algoritmik Piyasa Yapıcılığı (Market Making), Limit Emir Defteri Dinamiği ve Yüksek Frekanslı İşlemler (HFT)](./fintek_ai/04_Arastirma_ve_Bitirme/arastirma_algoritmik_piyasa_yapiciligi_ve_yuksek_frekansli_hft.md) | [Fintek AI](./fintek_ai/) | Avellaneda-Stoikov HJB Çözümü, LOB Mikroyapısı, FPGA/Bypass |
 | **07** | [Kuantum Hesaplama, Süperiletken Kübit Mimarileri ve Kuantum Hata Düzeltme (QEC)](./kuantum_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_kuantum_hesaplama_ve_kubit_mimarileri.md) | [Kuantum Mühendisliği](./kuantum_muhendisligi/) | Transmon Hamiltonyeni, Yüzey Kodları (Surface Code), QEC |
 | **08** | [Asteroit Madenciliği, Yerinde Kaynak Kullanımı (ISRU) ve Yörüngesel Yakıt Depoları](./uzay_madenciligi_ve_lojistigi/04_Arastirma_ve_Bitirme/arastirma_asteroit_madenciligi_ve_in_situ_kaynak_kullanimi.md) | [Uzay Madenciliği ve Lojistiği](./uzay_madenciligi_ve_lojistigi/) | Tsiolkovsky Roket Denklemi, Güneş Termal Ayrıştırma, Lojistik |
+
+---
+
+## 📘 Öne Çıkan Ders ve Uygulama Modülleri (6 Modül)
+
+| Kademe | Ders Modülü | Disiplin |
+| :---: | :--- | :--- |
+| **`00`** | [Kuantum Mühendisliği Terminolojisi, Dirac Notasyonu ve Akademik Hazırlık](./kuantum_muhendisligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md) | [Kuantum Mühendisliği](./kuantum_muhendisligi/) |
+| **`01`** | [Kuantum Mekaniğinin Postulatları, Bloch Küresi ve Üniter Evrim](./kuantum_muhendisligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md) | [Kuantum Mühendisliği](./kuantum_muhendisligi/) |
+| **`02`** | [Çekirdek Kuram ve Uygulama: Kuantum Kapıları, Bell Durumları ve Temel Algoritmalar](./kuantum_muhendisligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md) | [Kuantum Mühendisliği](./kuantum_muhendisligi/) |
+| **`03`** | [İleri Uzmanlık ve Proje Tasarımı: Yüzey Kodları (QEC), Varyasyonel Algoritmalar ve Kriyojenik Kontrol](./kuantum_muhendisligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md) | [Kuantum Mühendisliği](./kuantum_muhendisligi/) |
+| **`05`** | [Lisansüstü Literatür, Seminal Makaleler ve Kuantum Araştırma Metodolojisi](./kuantum_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md) | [Kuantum Mühendisliği](./kuantum_muhendisligi/) |
+| **`06`** | [Endüstriyel Standartlar, Post-Kuantum Kriptografi ve Kuantum Sertifikasyon Rehberi](./kuantum_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md) | [Kuantum Mühendisliği](./kuantum_muhendisligi/) |
 
 ---
 

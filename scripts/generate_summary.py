@@ -32,6 +32,7 @@ def generate_summary() -> None:
     """Generate SUMMARY.md deterministically across all canonical containers and monographs."""
     total_count = 0
     total_tiers = 0
+    total_course_modules = 0
 
     monographs = discover_all_monographs(ROOT_DIR)
     monographs_by_container: dict[str, int] = {}
@@ -62,10 +63,8 @@ def generate_summary() -> None:
             continue
 
         c_monographs = monographs_by_container.get(folder, 0)
-        container_section = f"## {title} ({len(depts)} Alan · {c_monographs} Monograf)\n\n"
-        container_section += f"> {quote}\n\n"
-        container_section += "| Bölüm / Alan | Konum | Standart Kademeler |\n"
-        container_section += "| :--- | :--- | :---: |\n"
+        c_modules = 0
+        dept_rows = []
 
         for d in depts:
             dept_name = format_dept_name(d)
@@ -76,18 +75,34 @@ def generate_summary() -> None:
                 if os.path.isdir(os.path.join(dept_path, t))
                 and t.startswith(('00_', '01_', '02_', '03_', '04_', '05_', '06_'))
             ]
+            for t in tiers:
+                tp = os.path.join(dept_path, t)
+                for fname in os.listdir(tp):
+                    if (
+                        fname.endswith('.md')
+                        and fname.lower() != 'readme.md'
+                        and not fname.startswith('arastirma_')
+                        and os.path.isfile(os.path.join(tp, fname))
+                    ):
+                        c_modules += 1
             tier_badge = f"`00-06 ({len(tiers)} Kademe)`"
-            container_section += f"| **{dept_name}** | {link} | {tier_badge} |\n"
+            dept_rows.append(f"| **{dept_name}** | {link} | {tier_badge} |\n")
             total_count += 1
             total_tiers += len(tiers)
 
+        total_course_modules += c_modules
+        container_section = f"## {title} ({len(depts)} Alan · {c_monographs} Monograf · {c_modules} Ders Modülü)\n\n"
+        container_section += f"> {quote}\n\n"
+        container_section += "| Bölüm / Alan | Konum | Standart Kademeler |\n"
+        container_section += "| :--- | :--- | :---: |\n"
+        container_section += "".join(dept_rows)
         container_section += "\n"
         body_content += container_section
 
     summary_md += (
         f"**Toplam Kapsam:** {total_count} Akademik ve Profesyonel Alan "
         f"({total_tiers} Standartlaştırılmış Kademe / 7-Kademeli Elit Yapı) "
-        f"· {len(monographs)} Araştırma Monografı\n\n"
+        f"· {total_course_modules} Ders Modülü · {len(monographs)} Araştırma Monografı\n\n"
     )
     summary_md += body_content
 
@@ -106,7 +121,7 @@ def generate_summary() -> None:
         f.write(summary_md)
     print(
         f"SUMMARY.md updated successfully with {total_count} areas, "
-        f"{total_tiers} tiers, and {len(monographs)} monographs."
+        f"{total_tiers} tiers, {total_course_modules} course modules, and {len(monographs)} monographs."
     )
 
 

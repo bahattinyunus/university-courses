@@ -7,18 +7,19 @@
 
 🇬🇧 **English** · [🇹🇷 Türkçe (Ana Sürüm)](./readme.md) · [🌌 Interactive Knowledge Graph](./docs/index.html)
 
-[![Version](https://img.shields.io/badge/CORE-v5.0--POLYMATH-00A9E0?style=for-the-badge&logo=target)](./)
+[![Version](https://img.shields.io/badge/CORE-v5.5--POLYMATH-00A9E0?style=for-the-badge&logo=target)](./)
 [![Architect](https://img.shields.io/badge/ARCHITECT-Bahattin_Yunus_%C3%87etin-D4AF37?style=for-the-badge&logo=codeforces&logoColor=white)](https://github.com/bahattinyunus)
 [![Scope](https://img.shields.io/badge/SCOPE-374_Disciplines-18453B?style=for-the-badge&logo=rocket)](./SUMMARY.md)
-[![Modules](https://img.shields.io/badge/MODULES-2618_Modules-6f42c1?style=for-the-badge&logo=diagram)](./SUMMARY.md)
+[![Modules](https://img.shields.io/badge/TIERS-2618_Tiers-6f42c1?style=for-the-badge&logo=diagram)](./SUMMARY.md)
+[![Course Modules](https://img.shields.io/badge/COURSE_MODULES-156_Modules-0e7490?style=for-the-badge&logo=bookstack&logoColor=white)](./docs/index.html)
 [![Monographs](https://img.shields.io/badge/MONOGRAPHS-50_Research_Papers-ff69b4?style=for-the-badge&logo=googlescholar&logoColor=white)](./assets/curriculum_index.json)
 [![License](https://img.shields.io/badge/LICENSE-MIT-2ea44f?style=for-the-badge&logo=open-source-initiative&logoColor=white)](./LICENSE)
 
 <br/>
 
-| 🏛️ Faculty Containers | 📚 Academic Disciplines | ⚙️ Modular Tiers | 🔬 Research Monographs |
-| :---: | :---: | :---: | :---: |
-| **`21` Containers** | **`374` Disciplines** | **`2618` Modules (`00-06`)** | **`50` Master Monographs** |
+| 🏛️ Faculty Containers | 📚 Academic Disciplines | ⚙️ Modular Tiers | 📘 Course Modules | 🔬 Research Monographs |
+| :---: | :---: | :---: | :---: | :---: |
+| **`21` Containers** | **`374` Disciplines** | **`2618` Tiers (`00-06`)** | **`156` Modules (`21/21`)** | **`50` Master Monographs** |
 
 </div>
 
@@ -69,6 +70,10 @@ python scripts/manage_repo.py --build-all
 # Launch the interactive zero-dependency CLI curriculum & monograph navigator
 python scripts/search_curriculum.py --interactive
 
+# List all 7/7 full-tier flagship portals and search course modules
+python scripts/search_curriculum.py --flagships
+python scripts/search_curriculum.py --modules --tier 02
+
 # Run the complete repository integrity test suite
 python -m unittest discover -s tests -v
 ```
@@ -79,29 +84,29 @@ python -m unittest discover -s tests -v
 
 Each container below links to its dedicated faculty hub (`<container>/README.md`) with curated scholar quotes, department tables, and localized research monographs:
 
-| # | Faculty Container | Focus & Scope | Disciplines | Monographs |
-| :---: | :--- | :--- | :---: | :---: |
-| **01** | [⚔️ Defense Industry, Military Doctrine & Strategy](./askeri_bilimler_ve_savunma_teknolojileri/README.md) | War doctrine, electronic warfare, cyber defense, intelligence analysis, and strategic command & control | **6** | **1** |
-| **02** | [📚 Philology, Linguistics & World Literature](./edebiyat_ve_diller/README.md) | World languages, comparative literature, classical philology, translation studies, and linguistic analysis | **17** | **2** |
-| **03** | [👁️ Epistemic Vision & Philosophy of Knowledge](./epistemik/README.md) | Knowledge ontology, philosophical inquiry, mind architecture, and Personal Knowledge Management (PKM) | **3** | **1** |
-| **04** | [📂 General Methodology, Archive & Shared Foundations](./genel/README.md) | Disaster management, international academic exchange, and professional transition methodology | **3** | **1** |
-| **05** | [🖼️ Fine Arts, Aesthetics & Visual Culture](./guzel_sanatlar/README.md) | Philosophy of aesthetics, visual arts, traditional crafts, photography, and digital performing arts | **8** | **2** |
-| **06** | [⚖️ Justice, Legal Theory & Regulatory Architecture](./hukuk_bilimi/README.md) | Constitutional, public, and private law, maritime law, AI regulation, and algorithmic liability | **2** | **1** |
-| **07** | [📚 Theology, History of Religions & Comparative Philosophy](./ilahiyat_ve_din/README.md) | Comparative religion, kalam, philosophical theology, and classical wisdom traditions | **1** | **1** |
-| **08** | [📡 Communication, Media Ecology & Digital Narrative](./iletisim/README.md) | Media ecology, journalism, digital storytelling, public relations, and audiovisual broadcasting | **4** | **1** |
-| **09** | [🚀 Career, Portfolio, Standards & Certifications](./kariyer_ve_sertifikasyonlar/README.md) | Cloud architecture (AWS/Azure/GCP), cybersecurity, finance (CFA), project management (PMP), and language credentials | **12** | **2** |
-| **10** | [🛠️ Engineering & Advanced Technology Sciences](./meta_muhendislik/README.md) | Computer science, AI, aerospace, nuclear, biomedical, mechatronics, and frontier engineering disciplines | **64** | **9** |
-| **11** | [🧠 Meta-Mind, Autonomous Will & Cognitive Discipline](./meta_yetkinlikler_ve_gelisim/README.md) | Stoicism, Monk Mode discipline, accelerated learning, financial literacy, and strategic negotiation | **8** | **2** |
-| **12** | [🏛️ Architecture, Design & Spatial Urbanism](./mimarlik_ve_tasarim/README.md) | Spatial design, urban planning, industrial design, visual communication, and computational architecture | **15** | **1** |
-| **13** | [🎓 Faculty of Education, Pedagogy & Didactics](./ogretmenlik/README.md) | Pedagogy, educational technology, didactics, special education, and psychological counseling | **16** | **2** |
-| **14** | [📋 Vocational College & Applied Technical Disciplines](./on_lisans_programlari/README.md) | Applied technical specialization, clinical technology, industrial production, and field engineering skills | **72** | **2** |
-| **15** | [🔬 Special Research, Fusion & Frontier Disciplines](./ozel_arastirma_alanlari/README.md) | Quantum engineering, BCI, longevity, Web3/zk-SNARKs, fintech AI, space mining, and climate tech | **39** | **8** |
-| **16** | [🩺 Health Sciences, Clinical Medicine & Life Sciences](./saglik/README.md) | Clinical medicine, pharmacy, molecular genetics, biomedical safety, rehabilitation, and precision medicine | **30** | **1** |
-| **17** | [⚖️ Social, Human, Administrative & Behavioral Sciences](./sosyal_ve_beseri_bilimler/README.md) | Economics, psychology, sociology, history, philosophy, international relations, and MIS | **39** | **3** |
-| **18** | [🏅 Sports Sciences, Kinetics & Physical Performance](./spor_bilimleri/README.md) | Kinetic performance, training science, biomechanics, recreation, and sports management | **8** | **2** |
-| **19** | [🌱 Agriculture, Agronomy, Biosystems & Natural Sciences](./tarim_ve_ziraat_bilimleri/README.md) | Soil science, plant protection, biological breeding, animal science, and sustainable agro-ecosystems | **8** | **2** |
-| **20** | [🧪 Fundamental Natural Sciences (Physics, Chemistry, Mathematics)](./temel_bilimler/README.md) | Mathematics, theoretical physics, quantum chemistry, structural biology, astronomy, and statistics | **12** | **5** |
-| **21** | [🏨 Tourism, Hospitality & Culinary Arts](./turizm_ve_gastronomi/README.md) | Culinary science, coffee engineering, hospitality management, and international tourism strategy | **7** | **1** |
+| # | Faculty Container | Focus & Scope | Disciplines | Course Modules | Monographs |
+| :---: | :--- | :--- | :---: | :---: | :---: |
+| **01** | [⚔️ Defense Industry, Military Doctrine & Strategy](./askeri_bilimler_ve_savunma_teknolojileri/README.md) | War doctrine, electronic warfare, cyber defense, intelligence analysis, and strategic command & control | **6** | **6** | **1** |
+| **02** | [📚 Philology, Linguistics & World Literature](./edebiyat_ve_diller/README.md) | World languages, comparative literature, classical philology, translation studies, and linguistic analysis | **17** | **6** | **2** |
+| **03** | [👁️ Epistemic Vision & Philosophy of Knowledge](./epistemik/README.md) | Knowledge ontology, philosophical inquiry, mind architecture, and Personal Knowledge Management (PKM) | **3** | **6** | **1** |
+| **04** | [📂 General Methodology, Archive & Shared Foundations](./genel/README.md) | Disaster management, international academic exchange, and professional transition methodology | **3** | **6** | **1** |
+| **05** | [🖼️ Fine Arts, Aesthetics & Visual Culture](./guzel_sanatlar/README.md) | Philosophy of aesthetics, visual arts, traditional crafts, photography, and digital performing arts | **8** | **6** | **2** |
+| **06** | [⚖️ Justice, Legal Theory & Regulatory Architecture](./hukuk_bilimi/README.md) | Constitutional, public, and private law, maritime law, AI regulation, and algorithmic liability | **2** | **6** | **1** |
+| **07** | [📚 Theology, History of Religions & Comparative Philosophy](./ilahiyat_ve_din/README.md) | Comparative religion, kalam, philosophical theology, and classical wisdom traditions | **1** | **6** | **1** |
+| **08** | [📡 Communication, Media Ecology & Digital Narrative](./iletisim/README.md) | Media ecology, journalism, digital storytelling, public relations, and audiovisual broadcasting | **4** | **6** | **1** |
+| **09** | [🚀 Career, Portfolio, Standards & Certifications](./kariyer_ve_sertifikasyonlar/README.md) | Cloud architecture (AWS/Azure/GCP), cybersecurity, finance (CFA), project management (PMP), and language credentials | **12** | **6** | **2** |
+| **10** | [🛠️ Engineering & Advanced Technology Sciences](./meta_muhendislik/README.md) | Computer science, AI, aerospace, nuclear, biomedical, mechatronics, and frontier engineering disciplines | **64** | **24** | **9** |
+| **11** | [🧠 Meta-Mind, Autonomous Will & Cognitive Discipline](./meta_yetkinlikler_ve_gelisim/README.md) | Stoicism, Monk Mode discipline, accelerated learning, financial literacy, and strategic negotiation | **8** | **6** | **2** |
+| **12** | [🏛️ Architecture, Design & Spatial Urbanism](./mimarlik_ve_tasarim/README.md) | Spatial design, urban planning, industrial design, visual communication, and computational architecture | **15** | **6** | **1** |
+| **13** | [🎓 Faculty of Education, Pedagogy & Didactics](./ogretmenlik/README.md) | Pedagogy, educational technology, didactics, special education, and psychological counseling | **16** | **6** | **2** |
+| **14** | [📋 Vocational College & Applied Technical Disciplines](./on_lisans_programlari/README.md) | Applied technical specialization, clinical technology, industrial production, and field engineering skills | **72** | **6** | **2** |
+| **15** | [🔬 Special Research, Fusion & Frontier Disciplines](./ozel_arastirma_alanlari/README.md) | Quantum engineering, BCI, longevity, Web3/zk-SNARKs, fintech AI, space mining, and climate tech | **39** | **6** | **8** |
+| **16** | [🩺 Health Sciences, Clinical Medicine & Life Sciences](./saglik/README.md) | Clinical medicine, pharmacy, molecular genetics, biomedical safety, rehabilitation, and precision medicine | **30** | **6** | **1** |
+| **17** | [⚖️ Social, Human, Administrative & Behavioral Sciences](./sosyal_ve_beseri_bilimler/README.md) | Economics, psychology, sociology, history, philosophy, international relations, and MIS | **39** | **12** | **3** |
+| **18** | [🏅 Sports Sciences, Kinetics & Physical Performance](./spor_bilimleri/README.md) | Kinetic performance, training science, biomechanics, recreation, and sports management | **8** | **6** | **2** |
+| **19** | [🌱 Agriculture, Agronomy, Biosystems & Natural Sciences](./tarim_ve_ziraat_bilimleri/README.md) | Soil science, plant protection, biological breeding, animal science, and sustainable agro-ecosystems | **8** | **6** | **2** |
+| **20** | [🧪 Fundamental Natural Sciences (Physics, Chemistry, Mathematics)](./temel_bilimler/README.md) | Mathematics, theoretical physics, quantum chemistry, structural biology, astronomy, and statistics | **12** | **12** | **5** |
+| **21** | [🏨 Tourism, Hospitality & Culinary Arts](./turizm_ve_gastronomi/README.md) | Culinary science, coffee engineering, hospitality management, and international tourism strategy | **7** | **6** | **1** |
 
 ---
 
@@ -188,7 +193,7 @@ If you reference this academic operating system, curriculum architecture, or res
   author       = {Çetin, Bahattin Yunus},
   title        = {University Courses (UC): Universal Academic Operating System \& Solopreneur Knowledge Architecture},
   year         = {2026},
-  version      = {5.0.0},
+  version      = {5.5.0},
   publisher    = {GitHub},
   url          = {https://github.com/bahattinyunus/university-courses},
   license      = {MIT}

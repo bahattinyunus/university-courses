@@ -4,9 +4,9 @@
 
 Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akademik standartlara ve küresel profesyonel gerekliliklere göre gruplandırılmıştır.
 
-**Toplam Kapsam:** 374 Akademik ve Profesyonel Alan (2618 Standartlaştırılmış Kademe / 7-Kademeli Elit Yapı) · 50 Araştırma Monografı
+**Toplam Kapsam:** 374 Akademik ve Profesyonel Alan (2618 Standartlaştırılmış Kademe / 7-Kademeli Elit Yapı) · 156 Ders Modülü · 50 Araştırma Monografı
 
-## ⚔️ Savunma Sanayii, Harp Doktrini & Askeri Strateji (6 Alan · 1 Monograf)
+## ⚔️ Savunma Sanayii, Harp Doktrini & Askeri Strateji (6 Alan · 1 Monograf · 6 Ders Modülü)
 
 > “En büyük zafer, savaşmadan kazanılan zaferdir; strateji kuvvetten, akıl silahtan üstündür.” — **Sun Tzu**
 
@@ -19,7 +19,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Savunma Yönetimi ve Lojistik** | [savunma_yonetimi_ve_lojistik](askeri_bilimler_ve_savunma_teknolojileri/savunma_yonetimi_ve_lojistik/) | `00-06 (7 Kademe)` |
 | **Siber Savunma ve Elektronik Harp** | [siber_savunma_ve_elektronik_harp](askeri_bilimler_ve_savunma_teknolojileri/siber_savunma_ve_elektronik_harp/) | `00-06 (7 Kademe)` |
 
-## 📚 Filoloji, Dilbilim & Dünya Edebiyatı (17 Alan · 2 Monograf)
+## 📚 Filoloji, Dilbilim & Dünya Edebiyatı (17 Alan · 2 Monograf · 6 Ders Modülü)
 
 > “Dilimin sınırları, dünyamın sınırlarıdır; kelimeler düşüncenin yaşayan heykelleridir.” — **Ludwig Wittgenstein**
 
@@ -43,7 +43,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Sümeroloji** | [sumeroloji](edebiyat_ve_diller/sumeroloji/) | `00-06 (7 Kademe)` |
 | **Türk Dili ve Edebiyatı** | [turk_dili_ve_edebiyati](edebiyat_ve_diller/turk_dili_ve_edebiyati/) | `00-06 (7 Kademe)` |
 
-## 👁️ Epistemik Vizyon & Bilgi Felsefesi (3 Alan · 1 Monograf)
+## 👁️ Epistemik Vizyon & Bilgi Felsefesi (3 Alan · 1 Monograf · 6 Ders Modülü)
 
 > “Bilgi bir ışıktır; onu samimiyetle arayan zihin karanlıkta kalmaz. Hakikatin peşinde olmak en yüce insanlık görevidir.” — **El-Bîrûnî**
 
@@ -53,7 +53,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Felsefi Sorgulama** | [felsefi_sorgulama](epistemik/felsefi_sorgulama/) | `00-06 (7 Kademe)` |
 | **Zihin Mimarisi** | [zihin_mimarisi](epistemik/zihin_mimarisi/) | `00-06 (7 Kademe)` |
 
-## 📂 Genel Metodoloji, Arşiv & Ortak Alanlar (3 Alan · 1 Monograf)
+## 📂 Genel Metodoloji, Arşiv & Ortak Alanlar (3 Alan · 1 Monograf · 6 Ders Modülü)
 
 > “Bütün büyük işler, küçük ve disiplinli adımların kararlılıkla bir araya gelmesiyle gerçekleşir.” — **Vincent van Gogh**
 
@@ -63,7 +63,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Erasmus ve Global Değişim Programları** | [erasmus_ve_global_degisim_programlari](genel/erasmus_ve_global_degisim_programlari/) | `00-06 (7 Kademe)` |
 | **Staj ve Profesyonel İş Hayatı Giriş** | [staj_ve_profesyonel_is_hayati_giris](genel/staj_ve_profesyonel_is_hayati_giris/) | `00-06 (7 Kademe)` |
 
-## 🖼️ Güzel Sanatlar, Estetik & Görsel Kültür (8 Alan · 2 Monograf)
+## 🖼️ Güzel Sanatlar, Estetik & Görsel Kültür (8 Alan · 2 Monograf · 6 Ders Modülü)
 
 > “Sanat, doğanın gizemlerini keşfetme ve görünmeyeni görünür kılma çabasıdır.” — **Leonardo da Vinci**
 
@@ -78,7 +78,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Heykel** | [heykel](guzel_sanatlar/heykel/) | `00-06 (7 Kademe)` |
 | **Resim** | [resim](guzel_sanatlar/resim/) | `00-06 (7 Kademe)` |
 
-## ⚖️ Adalet, Hukuk Kuramı & Yasal Düzen (2 Alan · 1 Monograf)
+## ⚖️ Adalet, Hukuk Kuramı & Yasal Düzen (2 Alan · 1 Monograf · 6 Ders Modülü)
 
 > “Adalet mülkün temelidir; hukukun bittiği yerde tiranlık, karmaşa ve haksızlık başlar.” — **John Locke**
 
@@ -87,7 +87,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Deniz Hukuku ve Stratejisi** | [deniz_hukuku_ve_stratejisi](hukuk_bilimi/deniz_hukuku_ve_stratejisi/) | `00-06 (7 Kademe)` |
 | **Hukuk** | [hukuk](hukuk_bilimi/hukuk/) | `00-06 (7 Kademe)` |
 
-## 📚 İlahiyat, Dinler Tarihi & Karşılaştırmalı Felsefe (1 Alan · 1 Monograf)
+## 📚 İlahiyat, Dinler Tarihi & Karşılaştırmalı Felsefe (1 Alan · 1 Monograf · 6 Ders Modülü)
 
 > “İlim ilim bilmektir, ilim kendin bilmektir; sen kendini bilmezsin, ya nice okumaktır.” — **Yunus Emre**
 
@@ -95,7 +95,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | :--- | :--- | :---: |
 | **İlahiyat** | [ilahiyat](ilahiyat_ve_din/ilahiyat/) | `00-06 (7 Kademe)` |
 
-## 📡 İletişim, Medya Ekolojisi & Dijital Anlatı (4 Alan · 1 Monograf)
+## 📡 İletişim, Medya Ekolojisi & Dijital Anlatı (4 Alan · 1 Monograf · 6 Ders Modülü)
 
 > “Ortam, mesajın ta kendisidir; insan iletişim kurduğu ve anlam ürettiği ölçüde var olur.” — **Marshall McLuhan**
 
@@ -106,7 +106,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Radyo Televizyon ve Sinema** | [radyo_televizyon_ve_sinema](iletisim/radyo_televizyon_ve_sinema/) | `00-06 (7 Kademe)` |
 | **Yeni Medya ve İletişim** | [yeni_medya_ve_iletisim](iletisim/yeni_medya_ve_iletisim/) | `00-06 (7 Kademe)` |
 
-## 🚀 Kariyer, Portfolyo, Standartlar & Sertifikasyon (12 Alan · 2 Monograf)
+## 🚀 Kariyer, Portfolyo, Standartlar & Sertifikasyon (12 Alan · 2 Monograf · 6 Ders Modülü)
 
 > “Şans, yalnızca hazırlıklı ve yetkin zihinlere güler; profesyonel ustalık kesintisiz inşa edilir.” — **Louis Pasteur**
 
@@ -125,7 +125,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Six Sigma (Green / Black Belt)** | [six_sigma_green_black_belt](kariyer_ve_sertifikasyonlar/six_sigma_green_black_belt/) | `00-06 (7 Kademe)` |
 | **TOEFL & IELTS İngilizce** | [toefl_ielts_ingilizce](kariyer_ve_sertifikasyonlar/toefl_ielts_ingilizce/) | `00-06 (7 Kademe)` |
 
-## 🛠️ Mühendislik & İleri Teknoloji Bilimleri (64 Alan · 9 Monograf)
+## 🛠️ Mühendislik & İleri Teknoloji Bilimleri (64 Alan · 9 Monograf · 24 Ders Modülü)
 
 > “Bilim insanları var olan dünyayı inceler; mühendisler ise daha önce hiç var olmamış dünyaları yaratır.” — **Theodore von Kármán**
 
@@ -196,7 +196,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Yüksek Güçlü Yarıiletken Bilimi ve Mühendisliği** | [yuksek_guclu_yariiletken_bilimi_ve_muhendisligi](meta_muhendislik/yuksek_guclu_yariiletken_bilimi_ve_muhendisligi/) | `00-06 (7 Kademe)` |
 | **Ziraat Mühendisliği** | [ziraat_muhendisligi](meta_muhendislik/ziraat_muhendisligi/) | `00-06 (7 Kademe)` |
 
-## 🧠 Meta-Zihin, Otonom İrade & Bilişsel Disiplin (8 Alan · 2 Monograf)
+## 🧠 Meta-Zihin, Otonom İrade & Bilişsel Disiplin (8 Alan · 2 Monograf · 6 Ders Modülü)
 
 > “Düşünceleriniz ne ise hayatınız da odur; kendi zihnini yöneten, tüm dünyaya yön verir.” — **Marcus Aurelius**
 
@@ -211,7 +211,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Sun Tzu Stratejik Düşünce** | [sun_tzu_stratejik_dusunce](meta_yetkinlikler_ve_gelisim/sun_tzu_stratejik_dusunce/) | `00-06 (7 Kademe)` |
 | **Zaman Yönetimi ve Üretkenlik Uygulamaları** | [zaman_yonetimi_ve_u_u](meta_yetkinlikler_ve_gelisim/zaman_yonetimi_ve_u_u/) | `00-06 (7 Kademe)` |
 
-## 🏛️ Mimarlık, Tasarım & Mekânsal Şehircilik (15 Alan · 1 Monograf)
+## 🏛️ Mimarlık, Tasarım & Mekânsal Şehircilik (15 Alan · 1 Monograf · 6 Ders Modülü)
 
 > “Mimarlık, taşın ve ışığın sessiz şiiridir; mekân ise insan ruhunun biçim bulmuş halidir.” — **Mimar Sinan**
 
@@ -233,7 +233,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Tekstil ve Moda Tasarımı** | [tekstil_ve_moda_tasarimi](mimarlik_ve_tasarim/tekstil_ve_moda_tasarimi/) | `00-06 (7 Kademe)` |
 | **Tiyatro ve Oyunculuk** | [tiyatro_oyunculuk](mimarlik_ve_tasarim/tiyatro_oyunculuk/) | `00-06 (7 Kademe)` |
 
-## 🎓 Eğitim Fakültesi, Pedagoji & Didaktik (16 Alan · 2 Monograf)
+## 🎓 Eğitim Fakültesi, Pedagoji & Didaktik (16 Alan · 2 Monograf · 6 Ders Modülü)
 
 > “Bana bir harf öğretenin kırk yıl kölesi olurum; zira akılları inşa edenler medeniyetin hakiki mimarlarıdır.” — **Hz. Ali**
 
@@ -256,7 +256,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Sosyal Bilgiler Öğretmenliği** | [sosyal_bilgiler_ogretmenligi](ogretmenlik/sosyal_bilgiler_ogretmenligi/) | `00-06 (7 Kademe)` |
 | **Türkçe Öğretmenliği** | [turkce_ogretmenligi](ogretmenlik/turkce_ogretmenligi/) | `00-06 (7 Kademe)` |
 
-## 📋 Mesleki Yüksekokul & Uygulamalı Teknik Disiplinler (72 Alan · 2 Monograf)
+## 📋 Mesleki Yüksekokul & Uygulamalı Teknik Disiplinler (72 Alan · 2 Monograf · 6 Ders Modülü)
 
 > “Uygulamaya dökülmeyen bilgi bir yüktür; maharet ve teknik ustalık teorinin can damarıdır.” — **El-Cezerî**
 
@@ -335,7 +335,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Yat İşletme ve Yönetimi** | [yat_isletme_ve_yonetimi](on_lisans_programlari/yat_isletme_ve_yonetimi/) | `00-06 (7 Kademe)` |
 | **Yerel Yönetimler** | [yerel_yonetimler](on_lisans_programlari/yerel_yonetimler/) | `00-06 (7 Kademe)` |
 
-## 🔬 Özel Araştırma, Füzyon & Sınır Disiplinler (39 Alan · 8 Monograf)
+## 🔬 Özel Araştırma, Füzyon & Sınır Disiplinler (39 Alan · 8 Monograf · 6 Ders Modülü)
 
 > “Geleceği tahmin etmenin en emin yolu, onu bizzat icat etmektir.” — **Alan Kay**
 
@@ -381,7 +381,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Uzay Madenciliği ve Lojistiği** | [uzay_madenciligi_ve_lojistigi](ozel_arastirma_alanlari/uzay_madenciligi_ve_lojistigi/) | `00-06 (7 Kademe)` |
 | **Yurtdışı Çıkarların Güvenliği ve Korunması** | [yurtdisi_cikarlarin_guvenligi_ve_korunmasi](ozel_arastirma_alanlari/yurtdisi_cikarlarin_guvenligi_ve_korunmasi/) | `00-06 (7 Kademe)` |
 
-## 🩺 Sağlık Bilimleri, Klinik Tıp & Yaşam (30 Alan · 1 Monograf)
+## 🩺 Sağlık Bilimleri, Klinik Tıp & Yaşam (30 Alan · 1 Monograf · 6 Ders Modülü)
 
 > “Şifanın esası bedenin ve ruhun ahengini kavramaktır; tıp, insanın doğayla uyum sanatıdır.” — **İbn-i Sînâ (Avicenna)**
 
@@ -418,7 +418,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Tıp** | [tip](saglik/tip/) | `00-06 (7 Kademe)` |
 | **Veterinerlik** | [veterinerlik](saglik/veterinerlik/) | `00-06 (7 Kademe)` |
 
-## ⚖️ Sosyal, Beşeri, İdari & Davranışsal Bilimler (39 Alan · 3 Monograf)
+## ⚖️ Sosyal, Beşeri, İdari & Davranışsal Bilimler (39 Alan · 3 Monograf · 12 Ders Modülü)
 
 > “Coğrafya kaderdir; lakin toplumların yükselişi ve çöküşü adalet, asabiyet ve üretim dengesine bağlıdır.” — **İbn-i Haldun**
 
@@ -464,7 +464,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Yenilik Yönetimi** | [yenilik_yonetimi](sosyal_ve_beseri_bilimler/yenilik_yonetimi/) | `00-06 (7 Kademe)` |
 | **Yönetim Bilişim Sistemleri** | [yonetim_bilisim_sistemleri](sosyal_ve_beseri_bilimler/yonetim_bilisim_sistemleri/) | `00-06 (7 Kademe)` |
 
-## 🏅 Spor Bilimleri, Kinetik & Fiziksel Performans (8 Alan · 2 Monograf)
+## 🏅 Spor Bilimleri, Kinetik & Fiziksel Performans (8 Alan · 2 Monograf · 6 Ders Modülü)
 
 > “Bedenin terbiyesi zihnin keskinliğidir; disiplin, arzu ile başarı arasındaki köprüdür.” — **Platon**
 
@@ -479,7 +479,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Rekreasyon** | [rekreasyon](spor_bilimleri/rekreasyon/) | `00-06 (7 Kademe)` |
 | **Spor Yöneticiliği** | [spor_yoneticiligi](spor_bilimleri/spor_yoneticiligi/) | `00-06 (7 Kademe)` |
 
-## 🌱 Tarım, Ziraat, Biyosistem & Doğa Bilimleri (8 Alan · 2 Monograf)
+## 🌱 Tarım, Ziraat, Biyosistem & Doğa Bilimleri (8 Alan · 2 Monograf · 6 Ders Modülü)
 
 > “Toprak berekettir; tohumu sabır, emek ve ilimle işleyen milletin hakiki efendisidir.” — **Mustafa Kemal Atatürk**
 
@@ -494,7 +494,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Tütün Bilimi** | [tutun_bilimi](tarim_ve_ziraat_bilimleri/tutun_bilimi/) | `00-06 (7 Kademe)` |
 | **Zootekni** | [zootekni](tarim_ve_ziraat_bilimleri/zootekni/) | `00-06 (7 Kademe)` |
 
-## 🧪 Temel Fen Bilimleri (Fizik, Kimya, Matematik) (12 Alan · 5 Monograf)
+## 🧪 Temel Fen Bilimleri (Fizik, Kimya, Matematik) (12 Alan · 5 Monograf · 12 Ders Modülü)
 
 > “Evrenin kitabı matematik dilinde yazılmıştır; onun harfleri üçgenler, daireler ve geometrik formlardır.” — **Galileo Galilei**
 
@@ -513,7 +513,7 @@ Bu dosya otomatik olarak oluşturulmuştur. Tüm sektörler uluslararası akadem
 | **Sulak Alan Bilimi ve Yönetimi** | [sulak_alan_bilimi_ve_yonetimi](temel_bilimler/sulak_alan_bilimi_ve_yonetimi/) | `00-06 (7 Kademe)` |
 | **Yer Bilimleri** | [yer_bilimleri](temel_bilimler/yer_bilimleri/) | `00-06 (7 Kademe)` |
 
-## 🏨 Turizm, Ağırlama & Gastronomi Sanatı (7 Alan · 1 Monograf)
+## 🏨 Turizm, Ağırlama & Gastronomi Sanatı (7 Alan · 1 Monograf · 6 Ders Modülü)
 
 > “Dünyayı gezmek zihindeki önyargıları kaldırır; lezzet ve misafirperverlik ise insanlığın ortak lisanıdır.” — **Evliya Çelebi**
 

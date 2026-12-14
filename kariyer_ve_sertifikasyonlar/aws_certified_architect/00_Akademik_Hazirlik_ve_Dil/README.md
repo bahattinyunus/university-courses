@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Hazırlık sınıfı müfredatı, yabancı dil yeterlilik çalışmaları ve akademik oryantasyon.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**AWS Bulut Terminolojisi, Well-Architected Dili ve Hazırlık**](./ders_00_terminoloji_ve_akademik_hazirlik.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

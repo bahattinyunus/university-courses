@@ -6,9 +6,9 @@ Uygulamalı teknik uzmanlık, klinik teknikerlik, endüstriyel üretim ve meslek
 
 > *“Uygulamaya dökülmeyen bilgi bir yüktür; maharet ve teknik ustalık teorinin can damarıdır.” — **El-Cezerî***
 
-| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 🔬 Master Araştırma Monografı |
-| :--- | :---: | :---: | :---: |
-| `on_lisans_programlari` | **72** | **504** | **2** |
+| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 📘 Ders Modülü | 🔬 Master Araştırma Monografı |
+| :--- | :---: | :---: | :---: | :---: |
+| `on_lisans_programlari` | **72** | **504** | **6** | **2** |
 
 ---
 
@@ -18,6 +18,19 @@ Uygulamalı teknik uzmanlık, klinik teknikerlik, endüstriyel üretim ve meslek
 | :---: | :--- | :--- | :--- |
 | **01** | [Yüksek Verimli Sistem Programlama, Bellek Güvenliği ve Donanım Uyumlu Mimariler](./bilgisayar_programciligi/04_Arastirma_ve_Bitirme/arastirma_yuksek_verimli_sistem_programlama_ve_bellek_guvenligi.md) | [Bilgisayar Programcılığı](./bilgisayar_programciligi/) | Afin Sahiplik (Ownership), Ömür Analizi, Kilitsiz (Lock-Free) Yapılar, Önbellek Hizalaması, io_uring |
 | **02** | [Endüstriyel PLC Gerçek Zamanlı Kontrol, Deterministik Ağlar ve Kestirimci Bakım](./mekatronik_onlisans/04_Arastirma_ve_Bitirme/arastirma_endustriyel_plc_gercek_zamanli_kontrol_ve_kestirimci_bakim.md) | [Mekatronik Ön Lisans](./mekatronik_onlisans/) | Ayrık Zamanlı PID, Tarama Çevrimi Jitter Analizi, EtherCAT/PROFINET IRT, FFT Titreşim Analizi, Weibull RUL |
+
+---
+
+## 📘 Öne Çıkan Ders ve Uygulama Modülleri (6 Modül)
+
+| Kademe | Ders Modülü | Disiplin |
+| :---: | :--- | :--- |
+| **`00`** | [Programlama Terminolojisi, Komut Satırı ve Teknik İngilizce Hazırlığı](./bilgisayar_programciligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md) | [Bilgisayar Programcılığı](./bilgisayar_programciligi/) |
+| **`01`** | [Algoritma Analizi, Bellek Modeli ve Programlamanın Temel Aksiyomları](./bilgisayar_programciligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md) | [Bilgisayar Programcılığı](./bilgisayar_programciligi/) |
+| **`02`** | [Veri Yapıları, Veritabanı, Web API ve Nesne Yönelimli Programlama](./bilgisayar_programciligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md) | [Bilgisayar Programcılığı](./bilgisayar_programciligi/) |
+| **`03`** | [Sistem Programlama, Bulut-Yerel Uygulamalar ve Bitirme Projesi Tasarımı](./bilgisayar_programciligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md) | [Bilgisayar Programcılığı](./bilgisayar_programciligi/) |
+| **`05`** | [DGS ile Lisansa Geçiş, Yazılım Mühendisliği Literatürü ve Araştırma Yöntemleri](./bilgisayar_programciligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md) | [Bilgisayar Programcılığı](./bilgisayar_programciligi/) |
+| **`06`** | [Linux, Bulut ve Geliştirici Sertifikasyonları ile Profesyonel Kariyer Rehberi](./bilgisayar_programciligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md) | [Bilgisayar Programcılığı](./bilgisayar_programciligi/) |
 
 ---
 

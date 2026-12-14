@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Hazırlık sınıfı müfredatı, yabancı dil yeterlilik çalışmaları ve akademik oryantasyon.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**İlahiyat Terminolojisi, Klasik Arapça ve Usûl Hazırlığı**](./ders_00_terminoloji_ve_akademik_hazirlik.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

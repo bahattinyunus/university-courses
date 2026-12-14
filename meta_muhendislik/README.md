@@ -6,9 +6,9 @@ Bilgisayar, yapay zeka, havacılık, nükleer, biyomedikal, mekatronik ve ileri 
 
 > *“Bilim insanları var olan dünyayı inceler; mühendisler ise daha önce hiç var olmamış dünyaları yaratır.” — **Theodore von Kármán***
 
-| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 🔬 Master Araştırma Monografı |
-| :--- | :---: | :---: | :---: |
-| `meta_muhendislik` | **64** | **448** | **9** |
+| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 📘 Ders Modülü | 🔬 Master Araştırma Monografı |
+| :--- | :---: | :---: | :---: | :---: |
+| `meta_muhendislik` | **64** | **448** | **24** | **9** |
 
 ---
 
@@ -25,6 +25,37 @@ Bilgisayar, yapay zeka, havacılık, nükleer, biyomedikal, mekatronik ve ileri 
 | **07** | [Post-Kuantum Kriptografi (PQC), Sıfır Güven Mimarisi (Zero Trust) ve Çekirdek Güvenliği (eBPF)](./siber_guvenlik_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_post_kuantum_kriptografi_ve_sifir_guven.md) | [Siber Güvenlik Mühendisliği](./siber_guvenlik_muhendisligi/) | ML-KEM/Kyber Kafes Kriptosu, eBPF Çekirdek Koruması |
 | **08** | [Modern Büyük Dil Modelleri (LLM), Akıl Yürütme Mimarileri ve Otonom Ajan Sistemleri](./yapay_zeka_ve_veri_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_modern_llm_mimarileri_ve_akil_yurutme.md) | [Yapay Zeka ve Veri Mühendisliği](./yapay_zeka_ve_veri_muhendisligi/) | RoPE, FlashAttention-3, Mixture-of-Experts, Test-Time Compute |
 | **09** | [Formal Doğrulama (Formal Verification), TLA+, Model Checking ve Görev-Kritik Dağıtık Yazılım Güvenilirliği](./yazilim_muhendisligi/04_Arastirma_ve_Bitirme/arastirma_formal_dogrulama_ve_guvenilir_sistem_mimarisi.md) | [Yazılım Mühendisliği](./yazilim_muhendisligi/) | TLA+, LTL/CTL Model Checking, Hoare Mantığı, seL4 Mikroçekirdek |
+
+---
+
+## 📘 Öne Çıkan Ders ve Uygulama Modülleri (24 Modül)
+
+| Kademe | Ders Modülü | Disiplin |
+| :---: | :--- | :--- |
+| **`00`** | [Bilgisayar Mühendisliği Terminolojisi ve Akademik Hazırlık Modülü](./bilgisayar_muhendisligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md) | [Bilgisayar Mühendisliği](./bilgisayar_muhendisligi/) |
+| **`01`** | [Bilgisayar Mühendisliğinin Temel Aksiyomları ve İlk İlkeler Girişi](./bilgisayar_muhendisligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md) | [Bilgisayar Mühendisliği](./bilgisayar_muhendisligi/) |
+| **`02`** | [Bilgisayar Mühendisliği Çekirdek Kuram ve Sistem Uygulaması](./bilgisayar_muhendisligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md) | [Bilgisayar Mühendisliği](./bilgisayar_muhendisligi/) |
+| **`03`** | [İleri Uzmanlaşma Alanları ve Sistem Proje Tasarımı](./bilgisayar_muhendisligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md) | [Bilgisayar Mühendisliği](./bilgisayar_muhendisligi/) |
+| **`05`** | [Lisansüstü Literatür, Sistem Araştırmaları ve Metodoloji](./bilgisayar_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md) | [Bilgisayar Mühendisliği](./bilgisayar_muhendisligi/) |
+| **`06`** | [Endüstriyel Standartlar, Sertifikasyonlar ve Üretim Mühendisliği](./bilgisayar_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md) | [Bilgisayar Mühendisliği](./bilgisayar_muhendisligi/) |
+| **`00`** | [Siber Güvenlik Mühendisliği Terminolojisi ve Akademik Hazırlık](./siber_guvenlik_muhendisligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md) | [Siber Güvenlik Mühendisliği](./siber_guvenlik_muhendisligi/) |
+| **`01`** | [Siber Güvenliğin Temel Aksiyomları, Sayılar Kuramı ve Kriptografi İlkeleri](./siber_guvenlik_muhendisligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md) | [Siber Güvenlik Mühendisliği](./siber_guvenlik_muhendisligi/) |
+| **`02`** | [Ağ Güvenliği, Sistem Savunması ve Uygulamalı Kriptografi](./siber_guvenlik_muhendisligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md) | [Siber Güvenlik Mühendisliği](./siber_guvenlik_muhendisligi/) |
+| **`03`** | [İleri Siber Güvenlik Uzmanlığı, Sıfır Güven ve Savunma Mimarisi Tasarımı](./siber_guvenlik_muhendisligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md) | [Siber Güvenlik Mühendisliği](./siber_guvenlik_muhendisligi/) |
+| **`05`** | [Lisansüstü Siber Güvenlik Literatürü ve Bilimsel Araştırma Metodolojisi](./siber_guvenlik_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md) | [Siber Güvenlik Mühendisliği](./siber_guvenlik_muhendisligi/) |
+| **`06`** | [Siber Güvenlikte Endüstriyel Standartlar ve Küresel Sertifikasyon Rehberi](./siber_guvenlik_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md) | [Siber Güvenlik Mühendisliği](./siber_guvenlik_muhendisligi/) |
+| **`00`** | [Yapay Zeka ve Veri Mühendisliği Terminolojisi ve Akademik Hazırlık](./yapay_zeka_ve_veri_muhendisligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md) | [Yapay Zeka ve Veri Mühendisliği](./yapay_zeka_ve_veri_muhendisligi/) |
+| **`01`** | [Yapay Zeka ve Veri Mühendisliğinin Matematiksel Aksiyomları ve İlk İlkeleri](./yapay_zeka_ve_veri_muhendisligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md) | [Yapay Zeka ve Veri Mühendisliği](./yapay_zeka_ve_veri_muhendisligi/) |
+| **`02`** | [Çekirdek Makine Öğrenmesi, Derin Öğrenme ve Veri Mühendisliği](./yapay_zeka_ve_veri_muhendisligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md) | [Yapay Zeka ve Veri Mühendisliği](./yapay_zeka_ve_veri_muhendisligi/) |
+| **`03`** | [İleri Uzmanlık Alanları, MLOps ve Uçtan Uca Proje Tasarımı](./yapay_zeka_ve_veri_muhendisligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md) | [Yapay Zeka ve Veri Mühendisliği](./yapay_zeka_ve_veri_muhendisligi/) |
+| **`05`** | [Lisansüstü Yapay Zeka Literatürü ve Bilimsel Araştırma Metodolojisi](./yapay_zeka_ve_veri_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md) | [Yapay Zeka ve Veri Mühendisliği](./yapay_zeka_ve_veri_muhendisligi/) |
+| **`06`** | [Yapay Zeka ve Veri Mühendisliğinde Endüstriyel Standartlar ve Sertifikasyon Rehberi](./yapay_zeka_ve_veri_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md) | [Yapay Zeka ve Veri Mühendisliği](./yapay_zeka_ve_veri_muhendisligi/) |
+| **`00`** | [Yazılım Mühendisliği Terminolojisi ve Akademik Hazırlık Modülü](./yazilim_muhendisligi/00_Akademik_Hazirlik_ve_Dil/ders_00_terminoloji_ve_akademik_hazirlik.md) | [Yazılım Mühendisliği](./yazilim_muhendisligi/) |
+| **`01`** | [Yazılım Mühendisliğinin Temel Aksiyomları ve İlk İlkeler Girişi](./yazilim_muhendisligi/01_Temel_Bilimler_ve_Giris/ders_01_temel_aksiyomlar_ve_giris.md) | [Yazılım Mühendisliği](./yazilim_muhendisligi/) |
+| **`02`** | [Yazılım Mühendisliği Çekirdek Kuram ve Mimari Uygulama](./yazilim_muhendisligi/02_Alan_Dersleri/ders_02_cekirdek_kuram_ve_uygulama.md) | [Yazılım Mühendisliği](./yazilim_muhendisligi/) |
+| **`03`** | [İleri Uzmanlaşma Alanları ve Mimari Proje Tasarımı](./yazilim_muhendisligi/03_Secmeli_ve_Ileri_Uygulama/ders_03_ileri_uzmanlik_ve_proje_tasarimi.md) | [Yazılım Mühendisliği](./yazilim_muhendisligi/) |
+| **`05`** | [Lisansüstü Literatür, Ampirik Araştırma ve Biçimsel Metodoloji](./yazilim_muhendisligi/05_Lisansustu_ve_Akademik_Kariyer/ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md) | [Yazılım Mühendisliği](./yazilim_muhendisligi/) |
+| **`06`** | [Endüstriyel Standartlar, Kalite Güvencesi ve Sertifikasyon Rehberi](./yazilim_muhendisligi/06_Sertifikasyon_ve_Endustriyel_Standartlar/ders_06_endustriyel_standartlar_ve_sertifikasyon_rehberi.md) | [Yazılım Mühendisliği](./yazilim_muhendisligi/) |
 
 ---
 

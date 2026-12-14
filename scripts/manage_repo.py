@@ -63,6 +63,7 @@ def print_repo_stats() -> None:
     dept_count = 0
     tier_count = 0
     course_module_count = 0
+    full_tier_depts = 0
 
     for entry in os.listdir(ROOT_DIR):
         ep = os.path.join(ROOT_DIR, entry)
@@ -90,16 +91,20 @@ def print_repo_stats() -> None:
                 and t.startswith(('00_', '01_', '02_', '03_', '04_', '05_', '06_'))
             ]
             tier_count += len(tiers)
+            covered_codes = set()
             for t in tiers:
                 tp = os.path.join(dp, t)
                 for fname in os.listdir(tp):
                     if (
                         fname.endswith('.md')
                         and fname.lower() != 'readme.md'
-                        and not fname.startswith('arastirma_')
                         and os.path.isfile(os.path.join(tp, fname))
                     ):
-                        course_module_count += 1
+                        covered_codes.add(t[:2])
+                        if not fname.startswith('arastirma_'):
+                            course_module_count += 1
+            if len(covered_codes) == 7:
+                full_tier_depts += 1
 
         for _, dirs, files in os.walk(cp):
             dirs_count += len(dirs)
@@ -115,7 +120,7 @@ def print_repo_stats() -> None:
     print("      UAOS / UNIVERSITY COURSES REPO STATS        ")
     print("==================================================")
     print(f"Total Containers        : {container_count}")
-    print(f"Total Academic Depts    : {dept_count}")
+    print(f"Total Academic Depts    : {dept_count} ({full_tier_depts} full 7/7 tier)")
     print(f"Total Standard Tiers    : {tier_count}")
     print(f"Total Research Monographs: {monograph_count}")
     print(f"Total Course Modules    : {course_module_count}")
@@ -143,6 +148,8 @@ def main() -> None:
     )
     parser.add_argument("--search", "-s", type=str, help="Search curriculum for academic departments or topics")
     parser.add_argument("--research", "-r", action="store_true", help="List all advanced academic and technological research monographs")
+    parser.add_argument("--modules", "-M", action="store_true", help="List all structured 00-06 course modules")
+    parser.add_argument("--flagships", "-F", action="store_true", help="List all 7/7 full-tier flagship disciplines")
     parser.add_argument("--interactive", "-i", action="store_true", help="Launch interactive CLI curriculum search navigator")
 
     args = parser.parse_args()
@@ -150,6 +157,16 @@ def main() -> None:
     if args.research:
         from search_curriculum import list_all_research_papers
         list_all_research_papers()
+        return
+
+    if args.modules:
+        from search_curriculum import list_all_course_modules
+        list_all_course_modules()
+        return
+
+    if args.flagships:
+        from search_curriculum import list_flagships
+        list_flagships()
         return
 
     if args.interactive:

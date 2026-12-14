@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Yüksek lisans ve doktora çalışmaları, akademik yayın notları ve tez hazırlık dokümanları.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Lisansüstü Görsel Kültür Kuramı, Fotoğraf Felsefesi ve Araştırma Metodolojisi**](./ders_05_lisansustu_literatur_ve_arastirma_metodolojisi.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

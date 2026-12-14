@@ -79,6 +79,8 @@ def build_index() -> list:
             # Discover tiers & research monographs
             tiers = []
             research_papers = []
+            course_module_count = 0
+            covered_tier_codes = set()
             tokens = set()
             tokens.update(dept_slug.lower().split('_'))
             tokens.update(normalize_text(name).split())
@@ -98,6 +100,7 @@ def build_index() -> list:
                             if not os.path.isfile(full_fpath):
                                 continue
                             f_path = f"{rel_path}/{t_dir}/{tf}"
+                            covered_tier_codes.add(tier_code)
                             if tf.startswith('arastirma_'):
                                 meta = extract_monograph_metadata(full_fpath)
                                 title = meta.get("title") or tf.replace('arastirma_', '').replace('.md', '').replace('_', ' ').title()
@@ -120,6 +123,7 @@ def build_index() -> list:
                             else:
                                 doc_title = _extract_doc_title(full_fpath, tf)
                                 tier_files.append({"filename": tf, "path": f_path, "title": doc_title})
+                                course_module_count += 1
                                 tokens.update(normalize_text(doc_title).split())
                                 tokens.update(tf.replace('.md', '').split('_'))
 
@@ -131,6 +135,8 @@ def build_index() -> list:
                         "files": tier_files
                     })
 
+            is_full_tier = len(covered_tier_codes) == 7
+
             entry = {
                 "slug": dept_slug,
                 "name": name,
@@ -139,6 +145,8 @@ def build_index() -> list:
                 "path": rel_path,
                 "tier_count": len(tiers),
                 "monograph_count": len(research_papers),
+                "course_module_count": course_module_count,
+                "is_full_tier": is_full_tier,
                 "has_custom_readme": has_custom_readme,
                 "tiers": tiers,
                 "research_papers": research_papers,
@@ -190,6 +198,17 @@ def search_curriculum(query: str, container_filter: str = None, limit: int = 20)
             rp_str = normalize_text(f"{rp.get('title', '')} {rp.get('focus', '')}")
             if norm_query in rp_str or (len(words) > 1 and all(w in rp_str for w in words)):
                 score += 8
+        # Course module title match
+        for tier in item.get("tiers", []):
+            for f in tier.get("files", []):
+                fname = f.get("filename", "")
+                if fname.startswith("arastirma_"):
+                    continue
+                mod_str = normalize_text(f"{f.get('title', '')} {fname}")
+                if norm_query in mod_str:
+                    score += 6
+                elif len(words) > 1 and all(w in mod_str for w in words):
+                    score += 3
         # Individual word & token matches
         item_tokens = item.get('tokens', [])
         for w in words:
@@ -214,6 +233,186 @@ def get_all_research_papers():
     # Sort deterministically by container then title
     all_papers.sort(key=lambda x: (x[0]['container'], x[1]['title']))
     return all_papers
+
+def get_all_course_modules():
+    """Tüm depodaki kademe ders ve uygulama modüllerini (monograflar hariç) sıralı liste olarak döndürür."""
+    index = load_index()
+    all_modules = []
+    for item in index:
+        for tier in item.get("tiers", []):
+            for f in tier.get("files", []):
+                fname = f.get("filename", "")
+                if fname.endswith(".md") and fname.lower() != "readme.md" and not fname.startswith("arastirma_"):
+                    all_modules.append((item, tier, f))
+    all_modules.sort(key=lambda x: (x[0]['container'], x[0]['slug'], x[1]['code'], x[2]['filename']))
+    return all_modules
+
+def get_flagship_disciplines():
+    """7/7 tam kademe kapsamına (00-06) sahip tüm amiral gemisi disiplinleri döndürür."""
+    index = load_index()
+    flagships = []
+    for item in index:
+        is_full = item.get("is_full_tier")
+        if is_full is None:
+            covered = {
+                tier.get("code")
+                for tier in item.get("tiers", [])
+                if any(
+                    f.get("filename", "").endswith(".md") and f.get("filename", "").lower() != "readme.md"
+                    for f in tier.get("files", [])
+                )
+            }
+            is_full = len(covered) == 7
+        if is_full:
+            flagships.append(item)
+    flagships.sort(key=lambda x: (x['container'], x['slug']))
+    return flagships
+
+def list_all_course_modules(tier_filter: str = None, container_filter: str = None, as_json: bool = False) -> list:
+    """Tüm ders ve uygulama modüllerini listeler (isteğe bağlı kademe/konteyner filtresi ile)."""
+    modules = get_all_course_modules()
+    filtered = []
+    for item, tier, f in modules:
+        if tier_filter and tier.get("code") != tier_filter:
+            continue
+        if container_filter and item.get("container") != container_filter:
+            continue
+        filtered.append({
+            "title": f.get("title", f.get("filename", "")),
+            "filename": f.get("filename", ""),
+            "path": f.get("path", ""),
+            "tier": tier.get("code", ""),
+            "tier_label": tier.get("label", ""),
+            "department": item.get("name", ""),
+            "slug": item.get("slug", ""),
+            "container": item.get("container", ""),
+            "container_title": item.get("container_title", ""),
+        })
+
+    if as_json:
+        print(json.dumps(filtered, ensure_ascii=False, indent=2, sort_keys=True))
+        return filtered
+
+    print("=" * 80)
+    print(f" 📘 UAOS DERS VE UYGULAMA MODÜLLERİ ({len(filtered)} Modül)")
+    print("=" * 80)
+    for idx, m in enumerate(filtered, 1):
+        print(f"[{idx:03d}] [{m['tier']}] {m['title']}")
+        print(f"      Disiplin : {m['department']} ({m['container_title']})")
+        print(f"      Dosya    : ./{m['path']}")
+    print("=" * 80)
+    return filtered
+
+def search_modules(query: str, tier_filter: str = None, container_filter: str = None, limit: int = 20, as_json: bool = False) -> list:
+    """Ders ve uygulama modülleri içinde başlık, kademe veya disipline göre arama yapar."""
+    modules = get_all_course_modules()
+    norm_query = normalize_text(query).strip()
+    words = norm_query.split()
+
+    scored = []
+    if norm_query:
+        for item, tier, f in modules:
+            if tier_filter and tier.get("code") != tier_filter:
+                continue
+            if container_filter and item.get("container") != container_filter:
+                continue
+
+            norm_title = normalize_text(f.get("title", ""))
+            norm_file = normalize_text(f.get("filename", ""))
+            norm_tier = normalize_text(f"{tier.get('code', '')} {tier.get('label', '')}")
+            norm_dept = normalize_text(f"{item.get('name', '')} {item.get('slug', '')} {item.get('container_title', '')}")
+            combined = f"{norm_title} {norm_file} {norm_tier} {norm_dept}"
+
+            score = 0
+            if norm_query in norm_title:
+                score += 20
+            if norm_query in norm_dept:
+                score += 10
+            if norm_query in norm_file:
+                score += 6
+            for w in words:
+                if w in norm_title:
+                    score += 5
+                elif w in norm_dept:
+                    score += 3
+                elif w in combined:
+                    score += 2
+
+            if score > 0:
+                scored.append((score, item, tier, f))
+
+    scored.sort(key=lambda x: (-x[0], x[1]['container'], x[1]['slug'], x[2]['code'], x[3]['filename']))
+    top = scored[:limit]
+    payload = [
+        {
+            "score": sc,
+            "title": f.get("title", f.get("filename", "")),
+            "filename": f.get("filename", ""),
+            "path": f.get("path", ""),
+            "tier": tier.get("code", ""),
+            "tier_label": tier.get("label", ""),
+            "department": item.get("name", ""),
+            "slug": item.get("slug", ""),
+            "container": item.get("container", ""),
+            "container_title": item.get("container_title", ""),
+        }
+        for sc, item, tier, f in top
+    ]
+
+    if as_json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+        return payload
+
+    print("=" * 80)
+    print(f" 📘 DERS MODÜLÜ ARAMA SONUÇLARI: '{query}' ({len(payload)} Eşleşme)")
+    print("=" * 80)
+    if not payload:
+        print("  Belirtilen sorguyla eşleşen ders modülü bulunamadı.")
+        print("  İpucu: 'LEED', 'UEFA', 'DRFM', 'Maillard', 'SymPy', 'AWS' gibi terimler deneyin.")
+        print("=" * 80)
+        return payload
+
+    for idx, m in enumerate(payload, 1):
+        print(f"\n[{idx:02d}] [{m['tier']} - {m['tier_label']}] {m['title']}")
+        print(f"     Disiplin : {m['department']} ({m['container_title']})")
+        print(f"     Dosya    : ./{m['path']}")
+    print("\n" + "=" * 80)
+    return payload
+
+def list_flagships(as_json: bool = False) -> list:
+    """7/7 tam kademe kapsamına sahip tüm amiral gemisi disiplinleri listeler."""
+    flagships = get_flagship_disciplines()
+    payload = [
+        {
+            "name": d.get("name", ""),
+            "slug": d.get("slug", ""),
+            "container": d.get("container", ""),
+            "container_title": d.get("container_title", ""),
+            "path": d.get("path", ""),
+            "monograph_count": len(d.get("research_papers", [])),
+            "course_module_count": sum(
+                1
+                for tier in d.get("tiers", [])
+                for f in tier.get("files", [])
+                if not f.get("filename", "").startswith("arastirma_")
+            ),
+        }
+        for d in flagships
+    ]
+
+    if as_json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+        return payload
+
+    print("=" * 90)
+    print(f" ⭐ 7/7 TAM KADEMELİ (00-06) AMİRAL DİSİPLİNLER ({len(payload)} Disiplin)")
+    print("=" * 90)
+    print(f" {'#':<3} {'DİSİPLİN':<42} {'KONTEYNER':<28} {'MONO':<5} {'DERS'}")
+    print("-" * 90)
+    for idx, f in enumerate(payload, 1):
+        print(f" {idx:<3} {f['name'][:40]:<42} {f['container'][:26]:<28} {f['monograph_count']:<5} {f['course_module_count']}")
+    print("=" * 90)
+    return payload
 
 def print_results(results: list, query: str):
     print("=" * 70)
@@ -386,6 +585,7 @@ def print_statistics():
         and f.get("filename", "").lower() != "readme.md"
         and not f.get("filename", "").startswith("arastirma_")
     )
+    full_tier_count = len(get_flagship_disciplines())
     
     container_stats = {}
     for item in index:
@@ -395,29 +595,38 @@ def print_statistics():
                 "title": item['container_title'],
                 "depts": 0,
                 "tiers": 0,
-                "papers": 0
+                "papers": 0,
+                "modules": 0
             }
         container_stats[c_key]["depts"] += 1
         container_stats[c_key]["tiers"] += item.get("tier_count", 0)
         container_stats[c_key]["papers"] += len(item.get("research_papers", []))
+        container_stats[c_key]["modules"] += sum(
+            1
+            for tier in item.get("tiers", [])
+            for f in tier.get("files", [])
+            if f.get("filename", "").endswith(".md")
+            and f.get("filename", "").lower() != "readme.md"
+            and not f.get("filename", "").startswith("arastirma_")
+        )
 
-    print("=" * 78)
+    print("=" * 86)
     print(" 📊 UNIVERSITY COURSES (UAOS) - EVRENSEL DİSİPLİN MATRİS İSTATİSTİKLERİ")
-    print("=" * 78)
+    print("=" * 86)
     print(f"  🏛️ Toplam Konteyner Sayısı         : {len(container_stats)} Tematik Fakülte & Küme")
-    print(f"  🎓 Toplam Akademik Disiplin       : {total_depts} Alan")
+    print(f"  🎓 Toplam Akademik Disiplin       : {total_depts} Alan ({full_tier_count} Adet 7/7 Tam Müfredat)")
     print(f"  📦 Toplam Yapılandırılmış Kademe   : {total_tiers} Modüler Kademe (00-06)")
     print(f"  🔬 İleri Araştırma Monografları    : {total_papers} Derin Bilimsel Monograf")
     print(f"  📘 Ders ve Uygulama Modülleri      : {total_modules} Ders ve Uygulama Modülü")
-    print("=" * 78)
-    print(f" {'#':<3} {'KONTEYNER / FAKÜLTE':<45} {'ALAN':<8} {'MONOGRAF':<9}")
-    print("-" * 78)
+    print("=" * 86)
+    print(f" {'#':<3} {'KONTEYNER / FAKÜLTE':<43} {'ALAN':<7} {'MONO':<7} {'DERS'}")
+    print("-" * 86)
     for idx, (c_key, s) in enumerate(sorted(container_stats.items(), key=lambda x: x[1]['depts'], reverse=True), 1):
         clean_title = s['title']
-        if len(clean_title) > 42:
-            clean_title = clean_title[:39] + "..."
-        print(f" {idx:<3} {clean_title:<45} {s['depts']:<8} {s['papers']:<9}")
-    print("=" * 78)
+        if len(clean_title) > 40:
+            clean_title = clean_title[:37] + "..."
+        print(f" {idx:<3} {clean_title:<43} {s['depts']:<7} {s['papers']:<7} {s['modules']}")
+    print("=" * 86)
 
 def print_discipline_tree(query: str):
     """Bir disiplinin kademe ve dosya ağacını ASCII formatında terminale yazdırır."""
@@ -507,12 +716,16 @@ def read_research_paper(target: str):
 
 def interactive_mode():
     total_papers = len(get_all_research_papers())
+    total_modules = len(get_all_course_modules())
+    total_flagships = len(get_flagship_disciplines())
     print("=" * 70)
     print(" 🌌 UAOS INTERAKTİF MÜFREDAT VE DİSİPLİN ARAMA TERMİNALİ")
     print(" Komutlar:")
     print("   :stats, :s          - Depo istatistiklerini görüntüle")
     print("   :containers, :c     - Tüm konteynerleri bölüm ve monograf sayılarıyla listele")
+    print(f"   :flagships, :f      - Tüm {total_flagships} adet 7/7 tam kademeli disiplini listele")
     print(f"   :research, :r       - Tüm {total_papers} araştırma monografını listele")
+    print(f"   :modules [sorgu]    - Tüm {total_modules} ders modülünü listele veya ara (:mod)")
     print("   :monograph <sorgu>  - Monograflarda başlık, odak veya disiplin ara (:m <sorgu>)")
     print("   :read <NO>          - Belirtilen numaralı monografı oku")
     print("   :tree <disiplin>    - Disiplinin kademe ve dosya ağacını göster")
@@ -534,8 +747,18 @@ def interactive_mode():
             if query.lower() in (':c', ':containers'):
                 list_containers()
                 continue
+            if query.lower() in (':f', ':flagships'):
+                list_flagships()
+                continue
             if query.lower() in (':r', ':research'):
                 list_all_research_papers()
+                continue
+            if query.lower() in (':modules', ':mod'):
+                list_all_course_modules()
+                continue
+            if query.lower().startswith((':modules ', ':mod ')):
+                arg = query.split(maxsplit=1)[1]
+                search_modules(arg)
                 continue
             if query.lower().startswith((':m ', ':monograph ')):
                 arg = query.split(maxsplit=1)[1]
@@ -561,6 +784,10 @@ def main():
     parser.add_argument("query", nargs="?", default="", help="Arama sorgusu")
     parser.add_argument("--container", "-c", help="Konteyner filtresi (örn: meta_muhendislik, saglik)")
     parser.add_argument("--containers", "-C", action="store_true", help="Tüm 21 konteyneri bölüm ve monograf sayılarıyla listele")
+    parser.add_argument("--flagships", "-F", action="store_true", help="7/7 tam kademeli (00-06) tüm amiral disiplinleri listele")
+    parser.add_argument("--modules", "-M", action="store_true", help="Tüm ders ve uygulama modüllerini listele")
+    parser.add_argument("--module", help="Ders ve uygulama modülleri içinde ara")
+    parser.add_argument("--tier", help="Ders modülü filtresi için kademe kodu (00-06)")
     parser.add_argument("--monograph", "-m", help="Araştırma monografları içinde başlık, odak veya disipline göre ara")
     parser.add_argument("--build-index", action="store_true", help="Arama indeksini (curriculum_index.json) yeniden oluştur")
     parser.add_argument("--interactive", "-i", action="store_true", help="İnteraktif terminal arama modunu başlat")
@@ -579,6 +806,18 @@ def main():
 
     if args.containers:
         list_containers(as_json=args.json)
+        return
+
+    if args.flagships:
+        list_flagships(as_json=args.json)
+        return
+
+    if args.modules:
+        list_all_course_modules(tier_filter=args.tier, container_filter=args.container, as_json=args.json)
+        return
+
+    if args.module:
+        search_modules(args.module, tier_filter=args.tier, container_filter=args.container, limit=args.limit, as_json=args.json)
         return
 
     if args.monograph:

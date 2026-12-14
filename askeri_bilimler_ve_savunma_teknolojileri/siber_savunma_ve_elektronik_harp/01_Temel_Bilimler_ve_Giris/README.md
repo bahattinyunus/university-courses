@@ -5,6 +5,10 @@
 ## 📖 Açıklama
 Bölüme giriş niteliğindeki temel ders notları, genel kavramlar ve başlangıç kaynakları.
 
+## 📄 Mevcut Ders ve Kaynak Dosyaları
+
+- [**Elektromanyetik Spektrum Fiziği, Radar Denklemi ve Siber Tehdit Temelleri**](./ders_01_temel_aksiyomlar_ve_giris.md)
+
 ---
 
 ## 📝 Bu Klasöre Nasıl Katkı Yapılır?

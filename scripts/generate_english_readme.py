@@ -138,7 +138,10 @@ def generate_english_readme() -> None:
     total_containers = 0
     total_depts = 0
     total_tiers = 0
+    total_course_modules = 0
+    full_tier_depts = 0
     container_dept_counts: dict[str, int] = {}
+    course_modules_by_container: dict[str, int] = {c: 0 for c in CANONICAL_CONTAINERS}
 
     for folder in CANONICAL_CONTAINERS:
         c_path = os.path.join(ROOT_DIR, folder)
@@ -159,6 +162,21 @@ def generate_english_readme() -> None:
                 and t.startswith(('00_', '01_', '02_', '03_', '04_', '05_', '06_'))
             ]
             total_tiers += len(tiers)
+            covered_codes = set()
+            for t in tiers:
+                tp = os.path.join(dp, t)
+                for fname in os.listdir(tp):
+                    if (
+                        fname.endswith('.md')
+                        and fname.lower() != 'readme.md'
+                        and os.path.isfile(os.path.join(tp, fname))
+                    ):
+                        covered_codes.add(t[:2])
+                        if not fname.startswith('arastirma_'):
+                            total_course_modules += 1
+                            course_modules_by_container[folder] = course_modules_by_container.get(folder, 0) + 1
+            if len(covered_codes) == 7:
+                full_tier_depts += 1
 
     monographs = discover_all_monographs(ROOT_DIR)
     total_monographs = len(monographs)
@@ -177,9 +195,10 @@ def generate_english_readme() -> None:
         c_title = en_meta.get('title', fallback_meta.get('title', format_dept_name(folder)))
         c_summary = en_meta.get('summary', fallback_meta.get('summary', ''))
         d_count = container_dept_counts[folder]
+        cm_count = course_modules_by_container.get(folder, 0)
         m_count = monograph_counts_by_container.get(folder, 0)
         container_rows.append(
-            f"| **{idx:02d}** | [{c_title}](./{folder}/README.md) | {c_summary} | **{d_count}** | **{m_count}** |"
+            f"| **{idx:02d}** | [{c_title}](./{folder}/README.md) | {c_summary} | **{d_count}** | **{cm_count}** | **{m_count}** |"
         )
     containers_table = "\n".join(container_rows)
 
@@ -200,18 +219,19 @@ def generate_english_readme() -> None:
 
 🇬🇧 **English** · [🇹🇷 Türkçe (Ana Sürüm)](./readme.md) · [🌌 Interactive Knowledge Graph](./docs/index.html)
 
-[![Version](https://img.shields.io/badge/CORE-v5.0--POLYMATH-00A9E0?style=for-the-badge&logo=target)](./)
+[![Version](https://img.shields.io/badge/CORE-v5.5--POLYMATH-00A9E0?style=for-the-badge&logo=target)](./)
 [![Architect](https://img.shields.io/badge/ARCHITECT-Bahattin_Yunus_%C3%87etin-D4AF37?style=for-the-badge&logo=codeforces&logoColor=white)](https://github.com/bahattinyunus)
 [![Scope](https://img.shields.io/badge/SCOPE-{total_depts}_Disciplines-18453B?style=for-the-badge&logo=rocket)](./SUMMARY.md)
-[![Modules](https://img.shields.io/badge/MODULES-{total_tiers}_Modules-6f42c1?style=for-the-badge&logo=diagram)](./SUMMARY.md)
+[![Modules](https://img.shields.io/badge/TIERS-{total_tiers}_Tiers-6f42c1?style=for-the-badge&logo=diagram)](./SUMMARY.md)
+[![Course Modules](https://img.shields.io/badge/COURSE_MODULES-{total_course_modules}_Modules-0e7490?style=for-the-badge&logo=bookstack&logoColor=white)](./docs/index.html)
 [![Monographs](https://img.shields.io/badge/MONOGRAPHS-{total_monographs}_Research_Papers-ff69b4?style=for-the-badge&logo=googlescholar&logoColor=white)](./assets/curriculum_index.json)
 [![License](https://img.shields.io/badge/LICENSE-MIT-2ea44f?style=for-the-badge&logo=open-source-initiative&logoColor=white)](./LICENSE)
 
 <br/>
 
-| 🏛️ Faculty Containers | 📚 Academic Disciplines | ⚙️ Modular Tiers | 🔬 Research Monographs |
-| :---: | :---: | :---: | :---: |
-| **`{total_containers}` Containers** | **`{total_depts}` Disciplines** | **`{total_tiers}` Modules (`00-06`)** | **`{total_monographs}` Master Monographs** |
+| 🏛️ Faculty Containers | 📚 Academic Disciplines | ⚙️ Modular Tiers | 📘 Course Modules | 🔬 Research Monographs |
+| :---: | :---: | :---: | :---: | :---: |
+| **`{total_containers}` Containers** | **`{total_depts}` Disciplines** | **`{total_tiers}` Tiers (`00-06`)** | **`{total_course_modules}` Modules (`21/21`)** | **`{total_monographs}` Master Monographs** |
 
 </div>
 
@@ -262,6 +282,10 @@ python scripts/manage_repo.py --build-all
 # Launch the interactive zero-dependency CLI curriculum & monograph navigator
 python scripts/search_curriculum.py --interactive
 
+# List all 7/7 full-tier flagship portals and search course modules
+python scripts/search_curriculum.py --flagships
+python scripts/search_curriculum.py --modules --tier 02
+
 # Run the complete repository integrity test suite
 python -m unittest discover -s tests -v
 ```
@@ -272,8 +296,8 @@ python -m unittest discover -s tests -v
 
 Each container below links to its dedicated faculty hub (`<container>/README.md`) with curated scholar quotes, department tables, and localized research monographs:
 
-| # | Faculty Container | Focus & Scope | Disciplines | Monographs |
-| :---: | :--- | :--- | :---: | :---: |
+| # | Faculty Container | Focus & Scope | Disciplines | Course Modules | Monographs |
+| :---: | :--- | :--- | :---: | :---: | :---: |
 {containers_table}
 
 ---
@@ -312,7 +336,7 @@ If you reference this academic operating system, curriculum architecture, or res
   author       = {{Çetin, Bahattin Yunus}},
   title        = {{University Courses (UC): Universal Academic Operating System \\& Solopreneur Knowledge Architecture}},
   year         = {{2026}},
-  version      = {{5.0.0}},
+  version      = {{5.5.0}},
   publisher    = {{GitHub}},
   url          = {{https://github.com/bahattinyunus/university-courses}},
   license      = {{MIT}}
@@ -352,7 +376,7 @@ This project is licensed under the **MIT License** — knowledge is the shared h
 
     print(
         f"README.en.md generated successfully. Total: {total_containers} containers, "
-        f"{total_depts} depts, {total_tiers} tiers, {total_monographs} monographs."
+        f"{total_depts} depts, {total_tiers} tiers, {total_course_modules} course modules, {total_monographs} monographs."
     )
 
 

@@ -4,6 +4,7 @@ University Courses (UC) - Container Hub README Generator
 21 kanonik fakülte konteyneri için standart README.md merkez sayfaları üretir.
 """
 import os
+import re
 import sys
 
 # Safe UTF-8 encoding for Windows
@@ -32,8 +33,29 @@ def _escape_table_cell(value: str) -> str:
     return ' '.join(str(value).splitlines()).replace('|', '\\|').strip()
 
 
+def _extract_doc_title(filepath: str, fallback: str) -> str:
+    """Extract the first H1 '# ' heading from a markdown file, stripping leading '#' and emojis."""
+    try:
+        with open(filepath, 'r', encoding='utf-8', errors='replace') as fh:
+            for line in fh:
+                stripped = line.strip()
+                if stripped.startswith('# '):
+                    raw = stripped[2:].lstrip('#').strip()
+                    cleaned = re.sub(
+                        r'^[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f\u200d\s]+',
+                        '',
+                        raw,
+                    ).strip()
+                    if cleaned:
+                        return cleaned
+                    break
+    except OSError:
+        pass
+    return fallback
+
+
 def _discover_container_data(container: str) -> dict:
-    """Collect sorted departments, tier counts, and research monographs for a container."""
+    """Collect sorted departments, tier counts, course modules, and research monographs for a container."""
     c_path = os.path.join(ROOT_DIR, container)
     depts = sorted(
         d for d in os.listdir(c_path)
@@ -42,6 +64,7 @@ def _discover_container_data(container: str) -> dict:
 
     tier_count = 0
     monographs = []
+    course_modules = []
 
     for dept_slug in depts:
         d_path = os.path.join(c_path, dept_slug)
@@ -53,11 +76,24 @@ def _discover_container_data(container: str) -> dict:
 
         for tier_dir in tiers:
             t_path = os.path.join(d_path, tier_dir)
+            tier_code = tier_dir[:2]
             for fname in sorted(os.listdir(t_path)):
-                if not (fname.startswith('arastirma_') and fname.endswith('.md')):
+                if not fname.endswith('.md') or fname.lower() == 'readme.md':
                     continue
                 full_path = os.path.join(t_path, fname)
                 if not os.path.isfile(full_path):
+                    continue
+
+                if not fname.startswith('arastirma_'):
+                    fallback = fname.removesuffix('.md').replace('_', ' ').title()
+                    course_modules.append({
+                        'dept_slug': dept_slug,
+                        'dept_name': format_dept_name(dept_slug),
+                        'tier_code': tier_code,
+                        'tier_dir': tier_dir,
+                        'filename': fname,
+                        'title': _extract_doc_title(full_path, fallback),
+                    })
                     continue
 
                 fallback_title = (
@@ -92,12 +128,14 @@ def _discover_container_data(container: str) -> dict:
                 })
 
     monographs.sort(key=lambda m: (m['dept_slug'], m['filename']))
+    course_modules.sort(key=lambda cm: (cm['dept_slug'], cm['tier_code'], cm['filename']))
 
     return {
         'depts': depts,
         'dept_count': len(depts),
         'tier_count': tier_count,
         'monographs': monographs,
+        'course_modules': course_modules,
     }
 
 
@@ -113,6 +151,8 @@ def _render_container_readme(container: str, meta: dict, data: dict) -> str:
     tier_count = data['tier_count']
     monographs = data['monographs']
     monograph_count = len(monographs)
+    course_modules = data.get('course_modules', [])
+    module_count = len(course_modules)
 
     lines = [
         "[← Ana Sayfa](../readme.md) · [🗂️ Müfredat İndeksi](../SUMMARY.md) · [🌌 Etkileşimli Bilgi Grafiği](../docs/index.html)",
@@ -130,9 +170,9 @@ def _render_container_readme(container: str, meta: dict, data: dict) -> str:
         ])
 
     lines.extend([
-        "| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 🔬 Master Araştırma Monografı |",
-        "| :--- | :---: | :---: | :---: |",
-        f"| `{container}` | **{dept_count}** | **{tier_count}** | **{monograph_count}** |",
+        "| 🏛️ Fakülte Konteyneri | 📚 Disiplin Sayısı | ⚙️ Standart Kademe | 📘 Ders Modülü | 🔬 Master Araştırma Monografı |",
+        "| :--- | :---: | :---: | :---: | :---: |",
+        f"| `{container}` | **{dept_count}** | **{tier_count}** | **{module_count}** | **{monograph_count}** |",
         "",
         "---",
         "",
@@ -161,6 +201,25 @@ def _render_container_readme(container: str, meta: dict, data: dict) -> str:
             "> Bu fakülte konteynerinde henüz `arastirma_*.md` formatında master araştırma monografı bulunmamaktadır. Yeni bir monograf eklendikten sonra `python scripts/manage_repo.py --build-all` komutuyla bu tablo otomatik güncellenir.",
             "",
         ])
+
+    if course_modules:
+        lines.extend([
+            "---",
+            "",
+            f"## 📘 Öne Çıkan Ders ve Uygulama Modülleri ({module_count} Modül)",
+            "",
+            "| Kademe | Ders Modülü | Disiplin |",
+            "| :---: | :--- | :--- |",
+        ])
+        for cm in course_modules:
+            cm_title = _escape_table_cell(cm['title'])
+            cm_dept = _escape_table_cell(cm['dept_name'])
+            rel_link = f"./{cm['dept_slug']}/{cm['tier_dir']}/{cm['filename']}"
+            dept_link = f"./{cm['dept_slug']}/"
+            lines.append(
+                f"| **`{cm['tier_code']}`** | [{cm_title}]({rel_link}) | [{cm_dept}]({dept_link}) |"
+            )
+        lines.append("")
 
     lines.extend([
         "---",
@@ -197,6 +256,7 @@ def generate_container_hubs() -> int:
     written = 0
     total_depts = 0
     total_monographs = 0
+    total_modules = 0
 
     for container in CANONICAL_CONTAINERS:
         c_path = os.path.join(ROOT_DIR, container)
@@ -219,10 +279,11 @@ def generate_container_hubs() -> int:
         written += 1
         total_depts += data['dept_count']
         total_monographs += len(data['monographs'])
+        total_modules += len(data.get('course_modules', []))
 
     print(
         f"Container hubs generated: {written}/{len(CANONICAL_CONTAINERS)} containers, "
-        f"{total_depts} departments, {total_monographs} monographs."
+        f"{total_depts} departments, {total_modules} course modules, {total_monographs} monographs."
     )
     return written
 
