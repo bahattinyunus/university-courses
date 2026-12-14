@@ -1,0 +1,43 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const footerSvg = `${baseUrl}assets/arat-dynamics-footer.svg`;
+---
+
+<Default><slot /></Default>
+
+<div class="uaos-arat-footer">
+  <a
+    href="https://github.com/ARAT-DYNAMICS"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Arat Dynamics"
+  >
+    <img
+      class="uaos-arat-footer-banner"
+      src={footerSvg}
+      alt="University Courses (UAOS) — Arat Dynamics"
+      loading="lazy"
+    />
+  </a>
+  <div class="uaos-arat-footer-meta">
+    <a href="https://github.com/ARAT-DYNAMICS" target="_blank" rel="noopener noreferrer">
+      <strong>Arat Dynamics</strong>
+    </a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/bahattinyunus" target="_blank" rel="noopener noreferrer">
+      <strong>Bahattin Yunus ÇETİN</strong>
+    </a>
+    <span aria-hidden="true">·</span>
+    <span>MIT License · UAOS v5.5</span>
+    <span aria-hidden="true">·</span>
+    <a
+      href="https://github.com/bahattinyunus/university-courses"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub Repository
+    </a>
+  </div>
+</div>

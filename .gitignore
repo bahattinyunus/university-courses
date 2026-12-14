@@ -52,6 +52,13 @@ logs/
 *.bak
 *.cache
 
+# Astro Starlight generated build & synced docs
+site/.astro/
+site/dist/
+site/src/content/docs/
+site/src/assets/
+site/public/assets/
+
 # PDF and large files (optional - uncomment if needed)
 # *.pdf
 # *.zip

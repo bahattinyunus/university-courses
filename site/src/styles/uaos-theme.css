@@ -1,0 +1,103 @@
+/* UAOS v5.5 — Official Starlight Observatory Theme */
+
+:root {
+  --sl-color-accent-low: #0c2b36;
+  --sl-color-accent: #12b8c4;
+  --sl-color-accent-high: #9ceef4;
+  --sl-color-white: #f4f7fb;
+  --sl-color-gray-1: #dce4f0;
+  --sl-color-gray-2: #aebccf;
+  --sl-color-gray-3: #7d8ea6;
+  --sl-color-gray-4: #475569;
+  --sl-color-gray-5: #1f2a3d;
+  --sl-color-gray-6: #111927;
+  --sl-color-black: #080d17;
+  --sl-color-bg: #080d17;
+  --sl-color-bg-nav: #0c1321;
+  --sl-color-bg-sidebar: #0b111e;
+  --sl-color-hairline-light: rgba(148, 163, 184, 0.16);
+  --sl-color-hairline-shade: rgba(148, 163, 184, 0.12);
+  --uaos-gold: #d4af37;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dff4f6;
+  --sl-color-accent: #0c7489;
+  --sl-color-accent-high: #074352;
+  --sl-color-white: #0f172a;
+  --sl-color-gray-1: #1e293b;
+  --sl-color-gray-2: #334155;
+  --sl-color-gray-3: #64748b;
+  --sl-color-gray-4: #94a3b8;
+  --sl-color-gray-5: #e2e8f0;
+  --sl-color-gray-6: #f1f5f9;
+  --sl-color-gray-7: #f8fafc;
+  --sl-color-black: #ffffff;
+  --sl-color-bg: #fcfbf7;
+  --sl-color-bg-nav: #f6f4ec;
+  --sl-color-bg-sidebar: #f5f2e9;
+  --uaos-gold: #8a6408;
+}
+
+.hero img {
+  border-radius: 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
+}
+
+.sl-markdown-content table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.sl-markdown-content .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45rem 0;
+}
+
+.uaos-arat-footer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sl-color-hairline-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+.uaos-arat-footer-banner {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.uaos-arat-footer-banner:hover {
+  transform: translateY(-2px);
+  border-color: var(--uaos-gold);
+}
+
+.uaos-arat-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--sl-color-gray-3);
+}
+
+.uaos-arat-footer-meta a {
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}
+
+.uaos-arat-footer-meta a:hover {
+  color: var(--sl-color-accent-high);
+  text-decoration: underline;
+}

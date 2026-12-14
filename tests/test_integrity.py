@@ -151,11 +151,11 @@ class TestRepositoryIntegrity(unittest.TestCase):
             )
 
     def test_knowledge_explorer_html(self):
-        """Verify docs/index.html exists, is HTML5, embeds curriculum JSON, and lists all 21 containers."""
+        """Verify Astro Starlight site scaffold, docs/.nojekyll, and docs/index.html portal entry."""
         html_path = os.path.join(ROOT_DIR, "docs", "index.html")
         self.assertTrue(
             os.path.isfile(html_path),
-            "Interactive Knowledge Graph Explorer docs/index.html is missing.",
+            "Portal fallback entry docs/index.html is missing.",
         )
 
         with open(html_path, "r", encoding="utf-8") as fh:
@@ -166,44 +166,27 @@ class TestRepositoryIntegrity(unittest.TestCase):
             html_content.lower(),
             "docs/index.html must begin with a <!DOCTYPE html> declaration.",
         )
-
-        # Verify embedded curriculum JSON payload markers
-        has_embedded_json = (
-            '"slug"' in html_content
-            and '"container"' in html_content
-            and '"course_modules"' in html_content
-            and '"mental_models"' in html_content
-            and ('"research_papers"' in html_content or '"tiers"' in html_content)
+        self.assertIn(
+            "Astro Starlight",
+            html_content,
+            "docs/index.html must reference the Astro Starlight portal.",
         )
-        self.assertTrue(
-            has_embedded_json,
-            "docs/index.html does not appear to embed enriched v5.5 curriculum JSON data.",
-        )
-        for marker in ('id="panel-showcase"', 'id="panel-modules"', 'id="cmd-modal"', 'id="reader-modal"'):
-            self.assertIn(
-                marker,
-                html_content,
-                f"docs/index.html must include {marker}.",
-            )
-        for asset_rel in (
-            "docs/styles.css",
-            "docs/app.js",
-            "docs/assets/uaos_hero_banner.png",
-            "docs/assets/arat-dynamics-footer.svg",
+        for site_rel in (
+            "site/package.json",
+            "site/astro.config.mjs",
+            "site/src/content.config.ts",
+            "site/src/components/Footer.astro",
+            "site/src/styles/uaos-theme.css",
         ):
-            abs_asset = os.path.join(ROOT_DIR, asset_rel)
-            self.assertTrue(os.path.isfile(abs_asset) and os.path.getsize(abs_asset) > 0, f"Missing web asset: {asset_rel}")
+            abs_site = os.path.join(ROOT_DIR, site_rel)
+            self.assertTrue(
+                os.path.isfile(abs_site) and os.path.getsize(abs_site) > 0,
+                f"Missing Astro Starlight file: {site_rel}",
+            )
         self.assertNotIn(
             "../README.md",
             html_content,
-            "docs/index.html must link to lowercase ../readme.md (case-sensitive GitHub Pages fix).",
-        )
-
-        missing_in_html = [c for c in CANONICAL_CONTAINERS if c not in html_content]
-        self.assertEqual(
-            missing_in_html,
-            [],
-            f"docs/index.html is missing references to containers: {missing_in_html}",
+            "docs/index.html must not contain uppercase ../README.md links.",
         )
 
     def test_citation_metadata(self):

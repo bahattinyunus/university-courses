@@ -1,0 +1,1172 @@
+#!/usr/bin/env python3
+"""
+UAOS v5.5 -> Official Astro Starlight Content & Asset Sync Engine.
+
+Generates deterministic, sanitized Starlight documentation pages under
+`site/src/content/docs/` and mirrors required artwork into `site/src/assets/`
+and `site/public/assets/`.
+"""
+
+import json
+import os
+import posixpath
+import re
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+
+from common_metadata import CANONICAL_CONTAINERS, CONTAINER_META, ROOT_DIR, TIER_NAMES
+from generate_english_readme import CONTAINER_EN_META
+
+INDEX_PATH = os.path.join(ROOT_DIR, "assets", "curriculum_index.json")
+SITE_DIR = os.path.join(ROOT_DIR, "site")
+SITE_DOCS_DIR = os.path.join(SITE_DIR, "src", "content", "docs")
+SITE_SRC_ASSETS_DIR = os.path.join(SITE_DIR, "src", "assets")
+SITE_PUBLIC_ASSETS_DIR = os.path.join(SITE_DIR, "public", "assets")
+
+REPO_URL = "https://github.com/bahattinyunus/university-courses"
+RAW_BASE_URL = "https://raw.githubusercontent.com/bahattinyunus/university-courses/main"
+PAGES_URL = "https://bahattinyunus.github.io/university-courses/"
+
+SRC_ARTWORKS = (
+    "uaos_portal_hero_v6.png",
+    "uaos_study_sanctuary.png",
+    "uaos_constellation_nebula.png",
+    "uaos_research_library.png",
+)
+
+PUBLIC_ASSETS = (
+    "arat-dynamics-footer.svg",
+    "uaos_portal_hero_v6.png",
+)
+
+CONTAINER_PALETTE = [
+    "#12d6df", "#d4af37", "#7c6cf0", "#34d399", "#f472b6", "#38bdf8", "#fb923c",
+    "#a78bfa", "#2dd4bf", "#fbbf24", "#60a5fa", "#e879f9", "#4ade80", "#f87171",
+    "#22d3ee", "#c084fc", "#facc15", "#818cf8", "#fb7185", "#a3e635", "#94a3b8",
+]
+
+POLYMATH_TRACKS = [
+    {
+        "id": "track-ai-cognitive",
+        "order": 1,
+        "title": "Yapay Zeka & Bilişsel Sistemler",
+        "subtitle": "Matematiksel temelden sinir-bilgisayar arayüzlerine ve zihin felsefesine uzanan sentez hattı.",
+        "accent": "#12d6df",
+        "slugs": [
+            "matematik", "bilgisayar_muhendisligi", "yapay_zeka_ve_veri_muhendisligi",
+            "bci", "psikoloji", "felsefe",
+        ],
+    },
+    {
+        "id": "track-space-energy",
+        "order": 2,
+        "title": "Uzay, Havacılık & İleri Enerji",
+        "subtitle": "Temel fizikten itki mühendisliğine, nükleer füzyona ve asteroit madenciliğine uzanan yörünge.",
+        "accent": "#38bdf8",
+        "slugs": [
+            "fizik", "astronomi_ve_uzay_bilimleri", "havacilik_ve_uzay_muhendisligi",
+            "kontrol_ve_otomasyon_muhendisligi", "nukleer_enerji_muhendisligi", "uzay_madenciligi_ve_lojistigi",
+        ],
+    },
+    {
+        "id": "track-cyber-defense",
+        "order": 3,
+        "title": "Siber Egemenlik & Stratejik Savunma",
+        "subtitle": "Yazılım mimarisinden kuantum kriptografiye, elektronik harbe ve yapay zeka hukukuna savunma kalkanı.",
+        "accent": "#f87171",
+        "slugs": [
+            "yazilim_muhendisligi", "siber_guvenlik_muhendisligi", "kuantum_iletisim_ve_kriptografi",
+            "siber_savunma_ve_elektronik_harp", "osint_ileri_seviye", "hukuk_ve_ai_etigi",
+        ],
+    },
+    {
+        "id": "track-biotech-longevity",
+        "order": 4,
+        "title": "Biyoteknoloji & Longevity",
+        "subtitle": "Hücresel biyokimyadan genetik mühendisliğe, biyo-hibrit implantlara ve uzun ömür bilimine yaşam ekseni.",
+        "accent": "#34d399",
+        "slugs": [
+            "biyoloji", "kimya", "molekuler_biyoloji_ve_genetik", "biyoinformatik",
+            "biyomedikal_muhendisligi", "bio_hacking_ve_longevity", "tip",
+        ],
+    },
+    {
+        "id": "track-solopreneur-fintech",
+        "order": 5,
+        "title": "Solopreneur Kaldıraç & Fintek",
+        "subtitle": "Makro iktisat ve algoritmik finanstan merkeziyetsiz protokollere, yüksek odak ve ikna sanatına.",
+        "accent": "#d4af37",
+        "slugs": [
+            "iktisat", "finans_muhendisligi", "fintek_ai", "blokzincir_ve_web3",
+            "monk_mode_disiplin_sistemi", "muzakere_ve_ikna_sanati",
+        ],
+    },
+    {
+        "id": "track-civilization-aesthetics",
+        "order": 6,
+        "title": "Medeniyet, Estetik & Mekân",
+        "subtitle": "Tarihsel hafızadan ikinci beyin mimarisine, kentsel tasarımdan sanat tarihine uygarlık çizgisi.",
+        "accent": "#c084fc",
+        "slugs": [
+            "tarih", "zihin_mimarisi", "mimarlik", "sehir_ve_bolge_planlama",
+            "endustriyel_tasarim", "sanat_tarihi",
+        ],
+    },
+]
+
+MENTAL_MODELS = [
+    {"id": 1, "name": "First Principles (İlk İlkeler)", "desc": "Problemi kabullerden değil temel doğa gerçeklerinden sıfırdan kurma.", "en_desc": "Build solutions up from fundamental axioms rather than analogy.", "thinker": "Aristoteles"},
+    {"id": 2, "name": "Second-Order Thinking", "desc": "Kararların dolaylı, zincirleme ve uzun vadeli sonuçlarını analiz etme.", "en_desc": "Trace cascading consequences beyond immediate first-order effects.", "thinker": "Howard Marks"},
+    {"id": 3, "name": "Inversion (Tersine Çevirme)", "desc": "Başarısızlığa yol açacak hataları haritalayıp sistematik olarak eleme.", "en_desc": "Identify what guarantees failure and systematically avoid it.", "thinker": "Carl Jacobi"},
+    {"id": 4, "name": "Systems Thinking", "desc": "Parçaları tekil değil, geri besleme döngüleri ve gecikmelerle anlama.", "en_desc": "Understand components via feedback loops, stocks, and delays.", "thinker": "Donella Meadows"},
+    {"id": 5, "name": "Occam's Razor", "desc": "Eşit açıklayıcı güce sahip hipotezlerden en az varsayım içerenini seçme.", "en_desc": "Prefer the hypothesis requiring the fewest unverified assumptions.", "thinker": "William of Ockham"},
+    {"id": 6, "name": "Antifragility (Antikırılganlık)", "desc": "Şok, belirsizlik ve stres altında kırılmak yerine güçlenen yapılar kurma.", "en_desc": "Design systems that strengthen under volatility and stress.", "thinker": "Nassim Nicholas Taleb"},
+    {"id": 7, "name": "Pareto İlkesi (80/20)", "desc": "Çıktının %80'ini üreten %20'lik yüksek kaldıraç çekirdeğine odaklanma.", "en_desc": "Focus effort on the vital 20% driving 80% of outcomes.", "thinker": "Vilfredo Pareto"},
+    {"id": 8, "name": "Circle of Competence", "desc": "Gerçekte bilinen ile bilindiği sanılan arasındaki sınırı dürüstçe çizme.", "en_desc": "Know precisely where genuine mastery ends and conjecture begins.", "thinker": "Richard Feynman"},
+    {"id": 9, "name": "Bayesian Updating", "desc": "Yeni kanıtlar geldikçe olasılık tahminlerini sistematik güncelleme.", "en_desc": "Continuously revise prior beliefs as empirical evidence arrives.", "thinker": "Thomas Bayes"},
+    {"id": 10, "name": "Game Theory & Nash Dengesi", "desc": "Çok aktörlü stratejik ortamlarda teşvikleri ve dengeyi modelleme.", "en_desc": "Model multi-agent incentives and equilibrium responses.", "thinker": "John von Neumann"},
+    {"id": 11, "name": "Entropi & Termodinamik", "desc": "Bakım ve enerji girişi olmayan her sistemin düzensizliğe kaydığını bilme.", "en_desc": "Every unmaintained system drifts toward disorder over time.", "thinker": "Ludwig Boltzmann"},
+    {"id": 12, "name": "Lindy Etkisi", "desc": "Yüzyıllardır ayakta kalan fikirlerin gelecekte de kalıcı olma olasılığı.", "en_desc": "Non-perishable ideas that survive centuries endure longest.", "thinker": "Benoit Mandelbrot"},
+    {"id": 13, "name": "Harita Bölge Değildir", "desc": "Her model gerçeğin basitleştirilmiş bir temsilidir; sınırları unutulmamalıdır.", "en_desc": "Abstractions simplify reality; never confuse model with terrain.", "thinker": "Alfred Korzybski"},
+    {"id": 14, "name": "Chesterton'ın Çiti", "desc": "Bir kuralın neden var olduğunu anlamadan onu yıkmaktan kaçınma.", "en_desc": "Understand why a barrier exists before removing it.", "thinker": "G. K. Chesterton"},
+    {"id": 15, "name": "Kaldıraç & Bileşik Etki", "desc": "Kod, medya ve bilginin sıfır marjinal maliyetli üstel büyüme dinamiği.", "en_desc": "Compound code, media, and specific knowledge with zero marginal cost.", "thinker": "Naval Ravikant"},
+    {"id": 16, "name": "Yanlışlanabilirlik", "desc": "Bilimsel bir iddianın hangi deneyle çürütülebileceğinin açık olması.", "en_desc": "A claim is scientific only if a conceivable test could refute it.", "thinker": "Karl Popper"},
+]
+
+PANTHEON_QUOTES = [
+    {"quote": "“Eğer daha uzağı görebildiysem, bu benden önceki devlerin omuzlarında durduğum içindir.”", "author": "Sir Isaac Newton"},
+    {"quote": "“Basitlik, en üst düzeydeki gelişmişliktir.”", "author": "Leonardo da Vinci"},
+    {"quote": "“Evrenin kitabı matematik dilinde yazılmıştır; onun harfleri üçgenler ve dairelerdir.”", "author": "Galileo Galilei"},
+    {"quote": "“İzin gerektirmeyen kaldıraçlar — kod ve medya — siz uyurken bile çalışan ordulardır.”", "author": "Naval Ravikant"},
+    {"quote": "“Dış olayları kontrol edemezsin, ama kendi zihnini ve tepkilerini her an kontrol edebilirsin.”", "author": "Marcus Aurelius"},
+    {"quote": "“Zihin doldurulacak bir kap değil, tutuşturulacak bir meşaledir.”", "author": "Plutarkhos"},
+    {"quote": "“Hayatta en hakiki mürşit ilimdir, fendir.”", "author": "Mustafa Kemal Atatürk"},
+    {"quote": "“Bütün bilimler birbirine bağlıdır; biri tam kavranmadan diğeri hakkıyla anlaşılamaz.”", "author": "Roger Bacon"},
+]
+
+STOPWORDS = {
+    "ve", "ile", "icin", "bir", "olan", "arastirma", "raporu", "monografi",
+    "monograf", "ileri", "seviye", "sistemler", "mimarisi", "veya", "uzerine",
+    "temel", "modern", "2026", "analizi", "teorisi", "yaklasimlari", "teknolojileri",
+}
+
+ALERT_MAP = {
+    "NOTE": ":::note",
+    "TIP": ":::tip",
+    "IMPORTANT": ":::note[Önemli]",
+    "WARNING": ":::caution",
+    "CAUTION": ":::danger",
+}
+
+TR_FOLD = str.maketrans({
+    "ç": "c", "Ç": "c", "ğ": "g", "Ğ": "g", "ı": "i", "İ": "i",
+    "ö": "o", "Ö": "o", "ş": "s", "Ş": "s", "ü": "u", "Ü": "u",
+    "â": "a", "Â": "a", "î": "i", "Î": "i", "û": "u", "Û": "u",
+})
+
+
+def slugify(text: str, fallback: str = "item") -> str:
+    """Create a clean lowercase ASCII kebab-case slug safe for URLs."""
+    folded = text.translate(TR_FOLD).lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", folded).strip("-")
+    return slug or fallback
+
+
+def allocate_slug(base_text: str, used: set, fallback: str = "item") -> str:
+    """Allocate a deterministic unique slug inside a target directory."""
+    candidate = slugify(base_text, fallback=fallback)
+    if candidate not in used:
+        used.add(candidate)
+        return candidate
+    idx = 2
+    while f"{candidate}-{idx}" in used:
+        idx += 1
+    unique = f"{candidate}-{idx}"
+    used.add(unique)
+    return unique
+
+
+def yaml_str(text: str) -> str:
+    """Safely encode a string scalar for YAML frontmatter."""
+    cleaned = re.sub(r"\s+", " ", str(text or "")).strip()
+    return json.dumps(cleaned, ensure_ascii=False)
+
+
+def frontmatter(fields: dict) -> str:
+    """Serialize an ordered dict of YAML frontmatter keys cleanly."""
+    lines = ["---"]
+    for key, val in fields.items():
+        if isinstance(val, bool):
+            lines.append(f"{key}: {'true' if val else 'false'}")
+        elif isinstance(val, int):
+            lines.append(f"{key}: {val}")
+        else:
+            lines.append(f"{key}: {yaml_str(str(val))}")
+    lines.append("---")
+    return "\n".join(lines) + "\n\n"
+
+
+def rel_route(from_route: str, to_route: str) -> str:
+    """Compute base-independent relative Starlight URL between trailing-slash routes."""
+    frm = from_route.strip("/")
+    to = to_route.strip("/")
+    if not to:
+        if not frm:
+            return "./"
+        depth = len(frm.split("/"))
+        return "../" * depth
+    if not frm:
+        return f"{to}/"
+    if frm == to:
+        return "./"
+    rel = posixpath.relpath(to, start=frm)
+    return rel.rstrip("/") + "/"
+
+
+def load_curriculum_data() -> list:
+    """Load curriculum index from JSON, or build via search_curriculum if absent."""
+    if os.path.exists(INDEX_PATH):
+        try:
+            with open(INDEX_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, list) and data:
+                return data
+        except Exception as exc:
+            print(f"[!] curriculum_index.json okunamadı ({exc}), yeniden derleniyor...", file=sys.stderr)
+
+    import search_curriculum  # type: ignore
+
+    return search_curriculum.build_index()
+
+
+def _estimate_read_minutes(rel_path: str, byte_size: int = 0) -> int:
+    """Estimate reading minutes deterministically from byte size."""
+    if byte_size <= 0:
+        full_path = os.path.join(ROOT_DIR, rel_path.replace("/", os.sep))
+        if os.path.isfile(full_path):
+            byte_size = os.path.getsize(full_path)
+    return max(4, round(byte_size / 850))
+
+
+def extract_monograph_focus_tags(rel_path: str, title: str, dept_name: str) -> list:
+    """Deterministically extract clean focus tags from a monograph markdown header or title."""
+    tags = []
+    full_path = os.path.join(ROOT_DIR, rel_path.replace("/", os.sep))
+    subtitle = ""
+    if os.path.isfile(full_path):
+        try:
+            with open(full_path, "r", encoding="utf-8", errors="replace") as f:
+                for idx, raw_line in enumerate(f):
+                    if idx > 8:
+                        break
+                    line = raw_line.strip()
+                    if line.startswith("### "):
+                        subtitle = re.sub(r"^###\s*[*_`]*|[*_`]+$", "", line).strip()
+                        subtitle = re.sub(r"\(\d{4}\+?\)\s*$", "", subtitle).strip()
+                        break
+        except Exception:
+            subtitle = ""
+
+    if subtitle:
+        cleaned = re.sub(
+            r"\b(Araştırma Raporu|Araştırma Monografı|Monografı|Raporu|İleri)\b",
+            "",
+            subtitle,
+            flags=re.IGNORECASE,
+        )
+        parts = [p.strip(" ,&-:;") for p in re.split(r"[,&/|]+", cleaned)]
+        for p in parts:
+            if p and len(p) >= 3 and p not in tags:
+                tags.append(p)
+
+    if not tags:
+        words = re.findall(r"[A-Za-zÇĞİÖŞÜçğıöşü0-9\-]+", title)
+        for w in words:
+            wl = w.lower()
+            if len(w) >= 4 and wl not in STOPWORDS and w not in tags:
+                tags.append(w)
+            if len(tags) >= 4:
+                break
+
+    if not tags and dept_name:
+        tags.append(dept_name)
+
+    return tags[:4]
+
+
+def build_explorer_payload(raw_index: list) -> dict:
+    """Transform curriculum_index.json entries into structured normalized curriculum metadata."""
+    sorted_raw = sorted(raw_index, key=lambda x: (x.get("container", ""), x.get("slug", "")))
+
+    containers_map = {}
+    disciplines = []
+    monographs = []
+    course_modules = []
+    total_tiers = 0
+    full_tier_disciplines = 0
+
+    for item in sorted_raw:
+        c_key = item.get("container", "")
+        if c_key not in CANONICAL_CONTAINERS:
+            continue
+        c_title = item.get("container_title", c_key)
+        tr_meta = CONTAINER_META.get(c_key, {})
+        en_meta = CONTAINER_EN_META.get(c_key, {})
+        quotes = tr_meta.get("quotes", [])
+
+        if c_key not in containers_map:
+            containers_map[c_key] = {
+                "color": CONTAINER_PALETTE[len(containers_map) % len(CONTAINER_PALETTE)],
+                "course_module_count": 0,
+                "dept_count": 0,
+                "en_summary": en_meta.get("summary", tr_meta.get("summary", "")),
+                "en_title": en_meta.get("title", c_title),
+                "key": c_key,
+                "monograph_count": 0,
+                "quote": quotes[0] if quotes else "",
+                "summary": tr_meta.get("summary", ""),
+                "tier_count": 0,
+                "title": c_title,
+            }
+
+        slug = item.get("slug", "")
+        name = item.get("name", slug)
+        dept_path = item.get("path", f"{c_key}/{slug}").replace("\\", "/")
+        tiers = sorted(item.get("tiers", []), key=lambda t: t.get("code", ""))
+        tier_count = int(item.get("tier_count", len(tiers)))
+        total_tiers += tier_count
+
+        clean_tiers = []
+        dept_course_modules = []
+        covered_codes = set()
+
+        for t in tiers:
+            t_code = t.get("code", "")
+            t_label = t.get("label", t_code)
+            files = []
+            for f in sorted(t.get("files", []), key=lambda x: x.get("filename", "")):
+                rel = f.get("path", "").replace("\\", "/")
+                fname = f.get("filename", "")
+                title = f.get("title", fname)
+                if fname.endswith(".md") and fname.lower() != "readme.md":
+                    covered_codes.add(t_code)
+                    if not fname.startswith("arastirma_"):
+                        cm_obj = {
+                            "container": c_key,
+                            "container_title": c_title,
+                            "discipline_name": name,
+                            "discipline_slug": slug,
+                            "filename": fname,
+                            "path": rel,
+                            "read_min": _estimate_read_minutes(rel),
+                            "tier": t_code,
+                            "tier_label": t_label,
+                            "title": title,
+                        }
+                        course_modules.append(cm_obj)
+                        dept_course_modules.append(cm_obj)
+                files.append(
+                    {
+                        "filename": fname,
+                        "path": rel,
+                        "title": title,
+                    }
+                )
+            clean_tiers.append(
+                {
+                    "code": t_code,
+                    "dir": t.get("dir", ""),
+                    "files": files,
+                    "label": t_label,
+                    "path": t.get("path", "").replace("\\", "/"),
+                }
+            )
+
+        is_full_tier = bool(item.get("is_full_tier")) or (len(covered_codes) == 7)
+        if is_full_tier:
+            full_tier_disciplines += 1
+
+        raw_papers = sorted(
+            item.get("research_papers", []),
+            key=lambda p: (p.get("tier", ""), p.get("filename", "")),
+        )
+        dept_monographs = []
+        for p in raw_papers:
+            p_title = p.get("title", p.get("filename", ""))
+            p_path = p.get("path", "").replace("\\", "/")
+            p_bytes = int(p.get("bytes", 0) or 0)
+            tags = extract_monograph_focus_tags(p_path, p_title, name)
+            mono_obj = {
+                "container": c_key,
+                "container_title": c_title,
+                "discipline_name": name,
+                "discipline_slug": slug,
+                "focus_tags": tags,
+                "path": p_path,
+                "read_min": _estimate_read_minutes(p_path, p_bytes),
+                "size_bytes": p_bytes,
+                "title": p_title,
+            }
+            monographs.append(mono_obj)
+            dept_monographs.append(mono_obj)
+
+        c_meta = containers_map[c_key]
+        c_meta["dept_count"] += 1
+        c_meta["tier_count"] += tier_count
+        c_meta["monograph_count"] += len(dept_monographs)
+        c_meta["course_module_count"] += len(dept_course_modules)
+
+        disciplines.append(
+            {
+                "container": c_key,
+                "container_title": c_title,
+                "course_module_count": len(dept_course_modules),
+                "has_monograph": len(dept_monographs) > 0,
+                "is_full_tier": bool(is_full_tier),
+                "name": name,
+                "readme_path": f"{dept_path}/README.md",
+                "research_papers": [
+                    {
+                        "focus_tags": m["focus_tags"],
+                        "path": m["path"],
+                        "read_min": m["read_min"],
+                        "title": m["title"],
+                    }
+                    for m in dept_monographs
+                ],
+                "slug": slug,
+                "tier_count": tier_count,
+                "tiers": clean_tiers,
+                "tokens": sorted(set(item.get("tokens", []))),
+            }
+        )
+
+    containers = []
+    for idx, c_key in enumerate(sorted(containers_map.keys())):
+        c_obj = containers_map[c_key]
+        c_obj["color"] = CONTAINER_PALETTE[idx % len(CONTAINER_PALETTE)]
+        c_obj["index"] = idx
+        containers.append(c_obj)
+
+    monographs.sort(key=lambda m: (m["container"], m["discipline_slug"], m["title"]))
+    for idx, m in enumerate(monographs, 1):
+        m["id"] = f"M{idx:02d}"
+
+    course_modules.sort(
+        key=lambda cm: (cm["container"], cm["discipline_slug"], cm["tier"], cm["filename"])
+    )
+    for idx, cm in enumerate(course_modules, 1):
+        cm["id"] = f"D{idx:03d}"
+
+    slug_lookup = {d["slug"] for d in disciplines}
+    tracks = []
+    for t in POLYMATH_TRACKS:
+        valid_slugs = [s for s in t["slugs"] if s in slug_lookup]
+        tracks.append(
+            {
+                "accent": t["accent"],
+                "id": t["id"],
+                "order": t["order"],
+                "slugs": valid_slugs,
+                "subtitle": t["subtitle"],
+                "title": t["title"],
+            }
+        )
+
+    return {
+        "containers": containers,
+        "course_modules": course_modules,
+        "disciplines": disciplines,
+        "mental_models": MENTAL_MODELS,
+        "monographs": monographs,
+        "pantheon_quotes": PANTHEON_QUOTES,
+        "repo_url": REPO_URL,
+        "stats": {
+            "containers": len(containers),
+            "course_modules": len(course_modules),
+            "disciplines": len(disciplines),
+            "full_tier_disciplines": full_tier_disciplines,
+            "modules": total_tiers,
+            "monographs": len(monographs),
+            "tracks": len(tracks),
+        },
+        "tracks": tracks,
+    }
+
+
+def _write_bytes_if_changed(path: str, data: bytes) -> bool:
+    """Write raw bytes deterministically only when missing or differing."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.isfile(path):
+        with open(path, "rb") as fh:
+            if fh.read() == data:
+                return False
+    with open(path, "wb") as fh:
+        fh.write(data)
+    return True
+
+
+def _write_text_if_changed(path: str, content: str) -> bool:
+    """Write UTF-8 LF text deterministically only when missing or differing."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    normalized = content.replace("\r\n", "\n")
+    if os.path.isfile(path):
+        with open(path, "r", encoding="utf-8", errors="replace") as fh:
+            if fh.read() == normalized:
+                return False
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(normalized)
+    return True
+
+
+def _sync_asset_group(filenames: tuple, dst_dir: str) -> int:
+    """Mirror named image assets from root `assets/` to a destination folder."""
+    os.makedirs(dst_dir, exist_ok=True)
+    copied = 0
+    for name in filenames:
+        src = os.path.join(ROOT_DIR, "assets", name)
+        dst = os.path.join(dst_dir, name)
+        if os.path.isfile(src):
+            with open(src, "rb") as fh:
+                if _write_bytes_if_changed(dst, fh.read()):
+                    copied += 1
+    return copied
+
+
+def _prune_stale_files(root_dir: str, valid_rel_paths: set) -> int:
+    """Remove obsolete generated files under `root_dir` not in `valid_rel_paths`."""
+    removed = 0
+    if not os.path.isdir(root_dir):
+        return 0
+    for dirpath, _dirnames, filenames in os.walk(root_dir, topdown=False):
+        for fname in filenames:
+            abs_p = os.path.join(dirpath, fname)
+            rel_p = os.path.relpath(abs_p, root_dir).replace("\\", "/")
+            if rel_p not in valid_rel_paths:
+                os.remove(abs_p)
+                removed += 1
+        if dirpath != root_dir and not os.listdir(dirpath):
+            os.rmdir(dirpath)
+    return removed
+
+
+def _resolve_repo_rel(source_rel_path: str, raw_target: str) -> tuple:
+    """Resolve a markdown link/image target against repo root and preserve #anchor."""
+    target = raw_target.strip()
+    if not target or target.startswith(("http://", "https://", "mailto:", "data:", "#")):
+        return None, ""
+    if "#" in target:
+        path_part, frag = target.split("#", 1)
+        anchor = "#" + frag
+    else:
+        path_part, anchor = target, ""
+    path_part = path_part.split("?", 1)[0].strip()
+    if not path_part:
+        return None, ""
+    base_dir = posixpath.dirname(source_rel_path.replace("\\", "/"))
+    if path_part.startswith("/"):
+        joined = path_part.lstrip("/")
+    elif base_dir:
+        joined = posixpath.normpath(posixpath.join(base_dir, path_part))
+    else:
+        joined = posixpath.normpath(path_part)
+    return joined, anchor
+
+
+def sanitize_markdown_body(
+    raw_md: str,
+    source_rel_path: str,
+    current_route: str,
+    route_by_rel_path: dict,
+) -> str:
+    """Normalize source markdown into clean Starlight `.md` without broken assets or duplicate H1."""
+    text = raw_md.replace("\r\n", "\n")
+
+    # Strip leading frontmatter if present in source file
+    if text.startswith("---\n"):
+        end_idx = text.find("\n---\n", 4)
+        if end_idx != -1:
+            text = text[end_idx + 5 :]
+
+    lines = text.split("\n")
+
+    # Remove the first top-level `# Heading` so Starlight page title isn't duplicated
+    out_lines = []
+    skipped_first_h1 = False
+    in_fence = False
+    fence_marker = ""
+
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+
+        fence_match = re.match(r"^(```+|~~~+)", stripped)
+        if fence_match:
+            marker = fence_match.group(1)[0]
+            if not in_fence:
+                in_fence = True
+                fence_marker = marker
+            elif stripped.startswith(fence_marker * 3):
+                in_fence = False
+                fence_marker = ""
+            out_lines.append(line)
+            i += 1
+            continue
+
+        if in_fence:
+            out_lines.append(line)
+            i += 1
+            continue
+
+        if not skipped_first_h1 and re.match(r"^#\s+.+", stripped):
+            skipped_first_h1 = True
+            i += 1
+            while i < len(lines) and lines[i].strip() == "":
+                i += 1
+            continue
+
+        # Convert GitHub Alerts (> [!NOTE] .. > ...) into Starlight :::note blocks
+        alert_match = re.match(r"^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$", stripped, re.IGNORECASE)
+        if alert_match:
+            kind = alert_match.group(1).upper()
+            inline_rest = alert_match.group(2).strip()
+            opener = ALERT_MAP.get(kind, ":::note")
+            block_lines = []
+            if inline_rest:
+                block_lines.append(inline_rest)
+            j = i + 1
+            while j < len(lines) and re.match(r"^>\s?", lines[j].lstrip()):
+                inner = re.sub(r"^>\s?", "", lines[j].lstrip(), count=1)
+                block_lines.append(inner)
+                j += 1
+            out_lines.append(opener)
+            out_lines.extend(block_lines if block_lines else [""])
+            out_lines.append(":::")
+            i = j
+            continue
+
+        # Rewrite relative images & links safely line-by-line (skipping inline code spans)
+        def _rewrite_link(match: re.Match) -> str:
+            bang = match.group(1) or ""
+            label = match.group(2)
+            href = match.group(3).strip()
+            # Handle optional title in `(url "title")`
+            href_only = href
+            title_suffix = ""
+            title_m = re.match(r'^(\S+)(\s+["\'].*["\'])$', href)
+            if title_m:
+                href_only = title_m.group(1)
+                title_suffix = title_m.group(2)
+
+            resolved, anchor = _resolve_repo_rel(source_rel_path, href_only)
+            if resolved is None:
+                return match.group(0)
+
+            if bang == "!":
+                return f"![{label}]({RAW_BASE_URL}/{resolved}{title_suffix})"
+
+            target_route = route_by_rel_path.get(resolved)
+            if target_route:
+                return f"[{label}]({rel_route(current_route, target_route)}{anchor}{title_suffix})"
+
+            is_dir = href_only.endswith("/") or resolved.endswith(tuple(CANONICAL_CONTAINERS)) or not posixpath.splitext(resolved)[1]
+            blob_or_tree = "tree" if is_dir else "blob"
+            return f"[{label}]({REPO_URL}/{blob_or_tree}/main/{resolved}{anchor}{title_suffix})"
+
+        # Split around backticks so code snippets inside backticks remain untouched
+        parts = re.split(r"(`[^`]+`)", line)
+        for idx_p in range(0, len(parts), 2):
+            parts[idx_p] = re.sub(
+                r"(!?)\[([^\]]*)\]\(([^)]+)\)",
+                _rewrite_link,
+                parts[idx_p],
+            )
+            if stripped.startswith("|"):
+                parts[idx_p] = re.sub(
+                    r"(?<!\$)\$(?!\$)([^$\n]+?)\$(?!\$)",
+                    lambda mm: "$" + re.sub(r"(?<!\\)\|", r"\\vert ", mm.group(1)) + "$",
+                    parts[idx_p],
+                )
+        rebuilt = "".join(parts)
+        rb_strip = rebuilt.strip()
+        if rb_strip.startswith("$$") and len(rb_strip) > 2 and not rb_strip.endswith("$$"):
+            out_lines.append("$$")
+            out_lines.append(rb_strip[2:].lstrip())
+        elif rb_strip.endswith("$$") and len(rb_strip) > 2 and not rb_strip.startswith("$$"):
+            out_lines.append(rb_strip[:-2].rstrip())
+            out_lines.append("$$")
+        else:
+            out_lines.append(rebuilt)
+        i += 1
+
+    cleaned = "\n".join(out_lines).strip()
+    return cleaned + "\n"
+
+
+def _read_source_md(rel_path: str) -> str:
+    """Read a source markdown file from repository root cleanly."""
+    abs_path = os.path.join(ROOT_DIR, rel_path.replace("/", os.sep))
+    if not os.path.isfile(abs_path):
+        return ""
+    with open(abs_path, "r", encoding="utf-8", errors="replace") as fh:
+        return fh.read()
+
+
+def sync_starlight_site() -> dict:
+    """Generate all Astro Starlight pages and mirror required visual assets."""
+    raw_index = load_curriculum_data()
+    payload = build_explorer_payload(raw_index)
+
+    containers = payload["containers"]
+    disciplines = payload["disciplines"]
+    course_modules = payload["course_modules"]
+    monographs = payload["monographs"]
+    tracks = payload["tracks"]
+    stats = payload["stats"]
+
+    container_by_key = {c["key"]: c for c in containers}
+    discipline_by_slug = {d["slug"]: d for d in disciplines}
+
+    # Precompute deterministic Starlight routes & slugs for internal cross-linking
+    route_by_rel_path = {}
+    faculty_slug_by_key = {}
+    used_fac_slugs = {"index"}
+    for c in containers:
+        f_slug = allocate_slug(c["title"], used_fac_slugs, fallback=c["key"])
+        faculty_slug_by_key[c["key"]] = f_slug
+        route_by_rel_path[f"{c['key']}/README.md"] = f"fakulteler/{f_slug}"
+        route_by_rel_path[f"{c['key']}/readme.md"] = f"fakulteler/{f_slug}"
+
+    flagships = sorted([d for d in disciplines if d["is_full_tier"]], key=lambda d: (d["container"], d["slug"]))
+    flagship_slug_by_dept = {}
+    used_amiral_slugs = {"index"}
+    for d in flagships:
+        a_slug = allocate_slug(d["slug"], used_amiral_slugs, fallback="dept")
+        flagship_slug_by_dept[d["slug"]] = a_slug
+        if d["readme_path"]:
+            route_by_rel_path[d["readme_path"]] = f"amiral/{a_slug}"
+
+    module_slug_by_id = {}
+    used_mod_slugs = {"index"}
+    for cm in course_modules:
+        m_slug = allocate_slug(f"{cm['discipline_slug']}-{cm['filename'][:-3]}", used_mod_slugs, fallback=cm["id"].lower())
+        module_slug_by_id[cm["id"]] = m_slug
+        if cm["path"]:
+            route_by_rel_path[cm["path"]] = f"moduller/{m_slug}"
+
+    mono_slug_by_id = {}
+    used_mono_slugs = {"index"}
+    for m in monographs:
+        n_slug = allocate_slug(f"{m['discipline_slug']}-{m['id']}", used_mono_slugs, fallback=m["id"].lower())
+        mono_slug_by_id[m["id"]] = n_slug
+        if m["path"]:
+            route_by_rel_path[m["path"]] = f"monograflar/{n_slug}"
+
+    track_slug_by_id = {}
+    used_track_slugs = {"index"}
+    for t in tracks:
+        t_slug = allocate_slug(f"{t['order']:02d}-{t['title']}", used_track_slugs, fallback=t["id"])
+        track_slug_by_id[t["id"]] = t_slug
+
+    # Sync images
+    _sync_asset_group(SRC_ARTWORKS, SITE_SRC_ASSETS_DIR)
+    _sync_asset_group(PUBLIC_ASSETS, SITE_PUBLIC_ASSETS_DIR)
+
+    generated_files = {}
+
+    # 1. Landing Page (`index.mdx`)
+    hero_tagline = f"{stats['containers']} Fakülte · {stats['disciplines']} Disiplin · {stats['course_modules']} Ders Modülü · {stats['monographs']} Master Araştırma Monografı"
+    index_desc = (
+        f"{stats['containers']} Fakülte, {stats['disciplines']} Akademik Disiplin, "
+        f"{stats['modules']} Kademe, {stats['course_modules']} Ders Modülü ve "
+        f"{stats['monographs']} Araştırma Monografı."
+    )
+    generated_files["index.mdx"] = (
+        "---\n"
+        + 'title: "UAOS v5.5 — Evrensel Akademik İşletim Sistemi"\n'
+        + f"description: {yaml_str(index_desc)}\n"
+        + 'template: "splash"\n'
+        + "hero:\n"
+        + f"  tagline: {yaml_str(hero_tagline)}\n"
+        + "  image:\n"
+        + "    file: ../../assets/uaos_portal_hero_v6.png\n"
+        + "    alt: UAOS v5.5 Akademik Gözlemevi\n"
+        + "  actions:\n"
+        + "    - text: Keşfetmeye Başla\n"
+        + "      link: genel-bakis/\n"
+        + "      icon: right-arrow\n"
+        + "      variant: primary\n"
+        + "    - text: 50 Araştırma Monografı\n"
+        + "      link: monograflar/\n"
+        + "      icon: open-book\n"
+        + "    - text: GitHub Deposu\n"
+        + f"      link: {REPO_URL}\n"
+        + "      icon: external\n"
+        + "      variant: minimal\n"
+        + "---\n\n"
+        + "import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';\n\n"
+        + "## Evrensel Bilgi Mimarisi\n\n"
+        + "<CardGrid stagger>\n"
+        + f'  <Card title="{stats["containers"]} Fakülte &amp; {stats["disciplines"]} Disiplin" icon="open-book">\n'
+        + f'    Her disiplin standart 7 kademeli (`00`–`06`) müfredat protokolünü izler; toplam **{stats["modules"]}** yapılandırılmış kademe klasörüyle sıfır sürtünmeli yatay geçiş sağlar.\n'
+        + "  </Card>\n"
+        + f'  <Card title="{stats["course_modules"]} Ders Modülü (21/21 Fakülte)" icon="document">\n'
+        + f'    21 fakültenin tamamında 7/7 tam kapsamlı **{stats["full_tier_disciplines"]}** amiral bölüm ve derinlikli uygulama modülleri doğrudan portal içinde okunabilir.\n'
+        + "  </Card>\n"
+        + f'  <Card title="{stats["monographs"]} Sınır Araştırma Monografı" icon="approve-check">\n'
+        + "    Kuantum hesaplama, füzyon enerjisi, CRISPR, DRFM ve biçimsel doğrulama gibi alanlarda hakemli araştırma derinliği sunar.\n"
+        + "  </Card>\n"
+        + f'  <Card title="{stats["tracks"]} Disiplinlerarası Polimatik Rota" icon="rocket">\n'
+        + "    Yapay zeka ve uzay mühendisliğinden biyoteknoloji, fintek ve medeniyet estetiğine uzanan çok fakülteli sentez haritaları.\n"
+        + "  </Card>\n"
+        + "</CardGrid>\n\n"
+        + "## Portala Hızlı Giriş\n\n"
+        + "<CardGrid>\n"
+        + '  <LinkCard title="21 Fakülte Kataloğu" description="Tüm ana fakülteleri, bölüm sayılarını ve amiral portalları inceleyin." href="fakulteler/" />\n'
+        + '  <LinkCard title="374 Disiplin Matrisi" description="7-kademeli müfredat kapsamını ve amiral bölümleri keşfedin." href="disiplinler/" />\n'
+        + '  <LinkCard title="156 Ders Modülü" description="00–06 kademelerindeki tüm ders modüllerini tam metin okuyun." href="moduller/" />\n'
+        + '  <LinkCard title="50 Araştırma Monografı" description="21/21 fakülteden derlenen derin araştırma monografları." href="monograflar/" />\n'
+        + '  <LinkCard title="6 Polimatik Öğrenme Rotası" description="Fakülteler arası sentez ve uzmanlaşma haritaları." href="rotalar/" />\n'
+        + '  <LinkCard title="16 Zihinsel Model &amp; Panteon" description="Birinci ilkeler, Bayesci güncelleme ve düşünürler panteonu." href="zihinsel-modeller/" />\n'
+        + "</CardGrid>\n"
+    )
+
+    # 2. Genel Bakış (`genel-bakis.md`)
+    tier_rows = "\n".join(
+        f"| `{code}` | {label} |"
+        for code, label in sorted(TIER_NAMES.items())
+    )
+    generated_files["genel-bakis.md"] = (
+        frontmatter(
+            {
+                "title": "UAOS Mimarisi & 7 Kademe Protokolü",
+                "description": "University Courses (UAOS v5.5) akademik işletim sistemi mimarisi ve 00–06 müfredat standardı.",
+            }
+        )
+        + "![UAOS Gözlemevi](../../assets/uaos_portal_hero_v6.png)\n\n"
+        + "**University Courses (UAOS v5.5)**, 21 tematik fakülte altındaki 374 akademik disiplini tek bir 7 kademeli dizin protokolünde birleştiren açık kaynak **Evrensel Akademik İşletim Sistemi**dir.\n\n"
+        + ":::tip[Tekil Çatı Prensibi]\n"
+        + "Bir bilgisayar mühendisi biyoinformatiğe, bir hekim makine öğrenmesine veya bir hukukçu siber egemenliğe geçerken her bölümde aynı `00–06` hiyerarşisiyle karşılaşır.\n"
+        + ":::\n\n"
+        + "## Güncel Depo İstatistikleri\n\n"
+        + "| Metrik | Değer |\n"
+        + "| :--- | :---: |\n"
+        + f"| Tematik Fakülte | **{stats['containers']}** |\n"
+        + f"| Akademik Disiplin | **{stats['disciplines']}** |\n"
+        + f"| Tam Kademeli (7/7) Amiral Bölüm | **{stats['full_tier_disciplines']}** |\n"
+        + f"| Modüler Kademe (`00–06`) | **{stats['modules']}** |\n"
+        + f"| Ders Modülü | **{stats['course_modules']}** |\n"
+        + f"| Araştırma Monografı | **{stats['monographs']}** |\n"
+        + f"| Polimatik Öğrenme Rotası | **{stats['tracks']}** |\n\n"
+        + "## Standart 7 Kademeli Müfredat Protokolü (`00–06`)\n\n"
+        + "| Kademe | Akademik Rol |\n"
+        + "| :---: | :--- |\n"
+        + tier_rows
+        + "\n\n## Yerel CLI & Portal Komutları\n\n"
+        + "```bash\n"
+        + "# Tüm kademe README'leri, indeksleri ve Starlight portal içeriğini üret & doğrula\n"
+        + "python scripts/manage_repo.py --build-all\n\n"
+        + "# CLI üzerinden müfredat ve modül araması yap\n"
+        + "python scripts/search_curriculum.py --interactive\n"
+        + "python scripts/search_curriculum.py --flagships\n"
+        + "```\n"
+    )
+
+    # 3. 374 Disiplin Kataloğu (`disiplinler.md`)
+    disc_sections = [
+        frontmatter(
+            {
+                "title": "374 Akademik Disiplin Kataloğu",
+                "description": f"{stats['containers']} fakülte altında gruplanmış tüm {stats['disciplines']} disiplinin tam dizini.",
+            }
+        )
+        + f"Aşağıda **{stats['containers']}** fakülte konteyneri altındaki tüm **{stats['disciplines']}** disiplin alfabetik fakülte sırasıyla listelenmiştir.\n\n"
+    ]
+    for c in containers:
+        f_slug = faculty_slug_by_key[c["key"]]
+        f_link = rel_route("disiplinler", f"fakulteler/{f_slug}")
+        c_discs = [d for d in disciplines if d["container"] == c["key"]]
+        disc_sections.append(f"## {c['title']} ({len(c_discs)})\n\n[Fakülte Sayfasına Git →]({f_link})\n\n")
+        disc_sections.append("| Disiplin | Kademe | Ders Modülü | Monograf | Durum |\n| :--- | :---: | :---: | :---: | :--- |\n")
+        for d in sorted(c_discs, key=lambda x: x["name"]):
+            if d["slug"] in flagship_slug_by_dept:
+                a_link = rel_route("disiplinler", f"amiral/{flagship_slug_by_dept[d['slug']]}")
+                d_label = f"[{d['name']}]({a_link})"
+            else:
+                d_label = d["name"]
+            badge = "⭐ Amiral (7/7)" if d["is_full_tier"] else "Standart"
+            disc_sections.append(
+                f"| {d_label} | {d['tier_count']} | {d['course_module_count']} | {len(d['research_papers'])} | {badge} |\n"
+            )
+        disc_sections.append("\n")
+    generated_files["disiplinler.md"] = "".join(disc_sections)
+
+    # 4. 16 Zihinsel Model & Panteon (`zihinsel-modeller.md`)
+    mm_lines = [
+        frontmatter(
+            {
+                "title": "Polimatin 16 Zihinsel Modeli & Panteon",
+                "description": "Birinci ilkeler, Bayesci güncelleme, sistem düşüncesi ve düşünürler panteonu.",
+            }
+        )
+        + "## 🧠 16 Temel Zihinsel Model\n\n"
+        + "| # | Model | Açıklama | Düşünür |\n| :---: | :--- | :--- | :--- |\n"
+    ]
+    for m in MENTAL_MODELS:
+        mm_lines.append(f"| **{m['id']:02d}** | **{m['name']}** | {m['desc']} | {m['thinker']} |\n")
+    mm_lines.append("\n## 🏛️ Düşünürler Panteonu\n\n")
+    for q in PANTHEON_QUOTES:
+        mm_lines.append(f"> {q['quote']}\n>\n> — **{q['author']}**\n\n")
+    generated_files["zihinsel-modeller.md"] = "".join(mm_lines)
+
+    # 5. Polimatik Rotalar (`rotalar/index.md` + 6 tracks)
+    track_idx_lines = [
+        frontmatter(
+            {
+                "title": "6 Disiplinlerarası Polimatik Rota",
+                "description": "Fakülteler arası sentez ve uzmanlaşma haritaları.",
+            }
+        )
+        + "![Takımyıldız Bulutsusu](../../../assets/uaos_constellation_nebula.png)\n\n"
+        + "UAOS çok disiplinli ustalığı desteklemek için 6 çekirdek polimatik rota sunar:\n\n"
+        + "| # | Rota | Açıklama | Disiplin Sayısı |\n| :---: | :--- | :--- | :---: |\n"
+    ]
+    for t in tracks:
+        t_slug = track_slug_by_id[t["id"]]
+        t_route = f"rotalar/{t_slug}"
+        track_idx_lines.append(
+            f"| {t['order']:02d} | [{t['title']}]({rel_route('rotalar', t_route)}) | {t['subtitle']} | {len(t['slugs'])} |\n"
+        )
+        t_lines = [
+            frontmatter(
+                {
+                    "title": t["title"],
+                    "description": t["subtitle"],
+                    "sidebar": {"order": t["order"]},
+                }
+            )
+            + f"{t['subtitle']}\n\n## Rota Üyesi Disiplinler\n\n"
+            + "| Sıra | Disiplin | Fakülte | Modül | Monograf |\n| :---: | :--- | :--- | :---: | :---: |\n"
+        ]
+        # Build per-track Markdown carefully with correct YAML frontmatter
+        t_fm = (
+            f"---\ntitle: {yaml_str(t['title'])}\ndescription: {yaml_str(t['subtitle'])}\n"
+            f"sidebar:\n  order: {t['order']}\n---\n\n"
+        )
+        t_body = [f"{t['subtitle']}\n\n## Rota Üyesi Disiplinler\n\n| Sıra | Disiplin | Fakülte | Ders Modülü | Monograf |\n| :---: | :--- | :--- | :---: | :---: |\n"]
+        for step_idx, d_slug in enumerate(t["slugs"], 1):
+            d = discipline_by_slug.get(d_slug)
+            if not d:
+                continue
+            f_link = rel_route(t_route, f"fakulteler/{faculty_slug_by_key[d['container']]}")
+            if d["slug"] in flagship_slug_by_dept:
+                amiral_route = "amiral/" + flagship_slug_by_dept[d["slug"]]
+                d_label = f"[{d['name']}]({rel_route(t_route, amiral_route)})"
+            else:
+                d_label = d["name"]
+            t_body.append(
+                f"| {step_idx} | {d_label} | [{d['container_title']}]({f_link}) | {d['course_module_count']} | {len(d['research_papers'])} |\n"
+            )
+        generated_files[f"rotalar/{t_slug}.md"] = t_fm + "".join(t_body)
+    generated_files["rotalar/index.md"] = "".join(track_idx_lines)
+
+    # 6. 21 Fakülte (`fakulteler/index.md` + 21 faculty pages)
+    fac_idx_lines = [
+        frontmatter(
+            {
+                "title": "21 Tematik Fakülte",
+                "description": f"UAOS çatısı altındaki {stats['containers']} ana fakülte konteyneri.",
+            }
+        )
+        + "| # | Fakülte | Disiplin | Ders Modülü | Monograf |\n| :---: | :--- | :---: | :---: | :---: |\n"
+    ]
+    for c_idx, c in enumerate(containers, 1):
+        f_slug = faculty_slug_by_key[c["key"]]
+        f_route = f"fakulteler/{f_slug}"
+        fac_idx_lines.append(
+            f"| {c_idx:02d} | [{c['title']}]({rel_route('fakulteler', f_route)}) | {c['dept_count']} | {c['course_module_count']} | {c['monograph_count']} |\n"
+        )
+        c_discs = sorted([d for d in disciplines if d["container"] == c["key"]], key=lambda x: x["name"])
+        c_mods = [cm for cm in course_modules if cm["container"] == c["key"]]
+        c_monos = [m for m in monographs if m["container"] == c["key"]]
+
+        f_body = [
+            f"---\ntitle: {yaml_str(c['title'])}\ndescription: {yaml_str(c['summary'] or c['title'])}\n"
+            f"sidebar:\n  order: {c_idx}\n---\n\n"
+        ]
+        if c["summary"]:
+            f_body.append(f"{c['summary']}\n\n")
+        if c["quote"]:
+            f_body.append(f"> {c['quote']}\n\n")
+        f_body.append(
+            f"**Özet:** `{len(c_discs)}` disiplin · `{len(c_mods)}` ders modülü · `{len(c_monos)}` araştırma monografı\n\n"
+        )
+        f_body.append("## Bağlı Disiplinler\n\n| Disiplin | Kademe | Modül | Monograf | Seviye |\n| :--- | :---: | :---: | :---: | :--- |\n")
+        for d in c_discs:
+            if d["slug"] in flagship_slug_by_dept:
+                amiral_route = "amiral/" + flagship_slug_by_dept[d["slug"]]
+                d_label = f"[{d['name']}]({rel_route(f_route, amiral_route)})"
+            else:
+                d_label = d["name"]
+            lvl = "⭐ Amiral (7/7)" if d["is_full_tier"] else "Standart"
+            f_body.append(f"| {d_label} | {d['tier_count']} | {d['course_module_count']} | {len(d['research_papers'])} | {lvl} |\n")
+        if c_mods:
+            f_body.append("\n## Ders Modülleri\n\n")
+            for cm in c_mods:
+                m_route = f"moduller/{module_slug_by_id[cm['id']]}"
+                f_body.append(f"- [{cm['title']}]({rel_route(f_route, m_route)}) — *{cm['discipline_name']}* (`{cm['tier'][:2]}`)\n")
+        if c_monos:
+            f_body.append("\n## Araştırma Monografları\n\n")
+            for m in c_monos:
+                n_route = f"monograflar/{mono_slug_by_id[m['id']]}"
+                f_body.append(f"- [{m['title']}]({rel_route(f_route, n_route)}) — *{m['discipline_name']}* (~{m['read_min']} dk)\n")
+        generated_files[f"fakulteler/{f_slug}.md"] = "".join(f_body)
+    generated_files["fakulteler/index.md"] = "".join(fac_idx_lines)
+
+    # 7. Amiral Bölümler (`amiral/index.md` + 26 flagships)
+    amiral_idx_lines = [
+        frontmatter(
+            {
+                "title": f"{len(flagships)} Amiral Bölüm (7/7 Tam Müfredat)",
+                "description": "21/21 fakültede tüm 00–06 kademeleri modüllerle doldurulmuş tam kapsamlı bölümler.",
+            }
+        )
+        + "| # | Bölüm | Fakülte | Ders Modülü | Monograf |\n| :---: | :--- | :--- | :---: | :---: |\n"
+    ]
+    for a_idx, d in enumerate(flagships, 1):
+        a_slug = flagship_slug_by_dept[d["slug"]]
+        a_route = f"amiral/{a_slug}"
+        f_route = f"fakulteler/{faculty_slug_by_key[d['container']]}"
+        amiral_idx_lines.append(
+            f"| {a_idx:02d} | [{d['name']}]({rel_route('amiral', a_route)}) | [{d['container_title']}]({rel_route('amiral', f_route)}) | {d['course_module_count']} | {len(d['research_papers'])} |\n"
+        )
+        raw_dept = _read_source_md(d["readme_path"]) if d["readme_path"] else ""
+        sanitized_dept = sanitize_markdown_body(raw_dept, d["readme_path"], a_route, route_by_rel_path) if raw_dept else ""
+        dept_mods = [cm for cm in course_modules if cm["discipline_slug"] == d["slug"] and cm["container"] == d["container"]]
+        mod_links = "".join(
+            f"- [{cm['title']}]({rel_route(a_route, 'moduller/' + module_slug_by_id[cm['id']])}) (`{cm['tier']}`)\n"
+            for cm in dept_mods
+        )
+        mono_links = "".join(
+            f"- [{m['title']}]({rel_route(a_route, 'monograflar/' + mono_slug_by_id[m['id']])}) (~{m['read_min']} dk)\n"
+            for m in monographs
+            if m["discipline_slug"] == d["slug"] and m["container"] == d["container"]
+        )
+        a_fm = (
+            f"---\ntitle: {yaml_str(d['name'])}\n"
+            f"description: {yaml_str(d['container_title'] + ' — 7/7 Tam Müfredatlı Amiral Bölüm')}\n"
+            f"sidebar:\n  order: {a_idx}\n---\n\n"
+        )
+        nav_box = (
+            f"**Fakülte:** [{d['container_title']}]({rel_route(a_route, f_route)}) · "
+            f"**GitHub:** [Kaynak Dizin]({REPO_URL}/tree/main/{d['container']}/{d['slug']})\n\n"
+        )
+        extra = ""
+        if mod_links:
+            extra += f"\n## 00–06 Kademe Ders Modülleri\n\n{mod_links}"
+        if mono_links:
+            extra += f"\n## Bağlı Araştırma Monografları\n\n{mono_links}"
+        generated_files[f"amiral/{a_slug}.md"] = a_fm + nav_box + extra + ("\n---\n\n" + sanitized_dept if sanitized_dept else "")
+    generated_files["amiral/index.md"] = "".join(amiral_idx_lines)
+
+    # 8. 156 Ders Modülü (`moduller/index.md` + 156 pages)
+    mod_idx_lines = [
+        frontmatter(
+            {
+                "title": f"{len(course_modules)} Ders Modülü",
+                "description": "21 fakültenin 00–06 kademelerinden tam metin ders modülleri.",
+            }
+        )
+        + "![Araştırma Kütüphanesi](../../../assets/uaos_research_library.png)\n\n"
+        + "| Kod | Ders Modülü | Bölüm | Fakülte | Kademe | Okuma |\n| :---: | :--- | :--- | :--- | :---: | :---: |\n"
+    ]
+    for idx_m, cm in enumerate(course_modules, 1):
+        m_slug = module_slug_by_id[cm["id"]]
+        m_route = f"moduller/{m_slug}"
+        f_route = f"fakulteler/{faculty_slug_by_key[cm['container']]}"
+        mod_idx_lines.append(
+            f"| `{cm['id']}` | [{cm['title']}]({rel_route('moduller', m_route)}) | {cm['discipline_name']} | "
+            f"[{cm['container_title']}]({rel_route('moduller', f_route)}) | `{cm['tier'][:2]}` | ~{cm['read_min']} dk |\n"
+        )
+        raw_mod = _read_source_md(cm["path"])
+        sanitized_mod = sanitize_markdown_body(raw_mod, cm["path"], m_route, route_by_rel_path)
+        m_fm = (
+            f"---\ntitle: {yaml_str(cm['title'])}\n"
+            f"description: {yaml_str(cm['container_title'] + ' / ' + cm['discipline_name'] + ' — ' + cm['tier_label'])}\n"
+            f"sidebar:\n  order: {idx_m}\n---\n\n"
+        )
+        meta_bar = (
+            f"**Fakülte:** [{cm['container_title']}]({rel_route(m_route, f_route)}) · "
+            f"**Disiplin:** {cm['discipline_name']} · **Kademe:** `{cm['tier']}` · "
+            f"**Okuma:** ~{cm['read_min']} dk · [GitHub Kaynak]({REPO_URL}/blob/main/{cm['path']})\n\n---\n\n"
+        )
+        generated_files[f"moduller/{m_slug}.md"] = m_fm + meta_bar + sanitized_mod
+    generated_files["moduller/index.md"] = "".join(mod_idx_lines)
+
+    # 9. 50 Araştırma Monografı (`monograflar/index.md` + 50 pages)
+    mono_idx_lines = [
+        frontmatter(
+            {
+                "title": f"{len(monographs)} Araştırma Monografı",
+                "description": "21/21 fakülteden ileri araştırma raporları ve teknik monograflar.",
+            }
+        )
+        + "![Çalışma Sığınağı](../../../assets/uaos_study_sanctuary.png)\n\n"
+        + "| Kod | Monograf | Disiplin | Fakülte | Odak | Okuma |\n| :---: | :--- | :--- | :--- | :--- | :---: |\n"
+    ]
+    for idx_n, m in enumerate(monographs, 1):
+        n_slug = mono_slug_by_id[m["id"]]
+        n_route = f"monograflar/{n_slug}"
+        f_route = f"fakulteler/{faculty_slug_by_key[m['container']]}"
+        tags_str = ", ".join(m["focus_tags"][:3]) if m["focus_tags"] else "-"
+        mono_idx_lines.append(
+            f"| `{m['id']}` | [{m['title']}]({rel_route('monograflar', n_route)}) | {m['discipline_name']} | "
+            f"[{m['container_title']}]({rel_route('monograflar', f_route)}) | {tags_str} | ~{m['read_min']} dk |\n"
+        )
+        raw_mono = _read_source_md(m["path"])
+        sanitized_mono = sanitize_markdown_body(raw_mono, m["path"], n_route, route_by_rel_path)
+        n_fm = (
+            f"---\ntitle: {yaml_str(m['title'])}\n"
+            f"description: {yaml_str(m['container_title'] + ' / ' + m['discipline_name'] + ' araştırma monografı')}\n"
+            f"sidebar:\n  order: {idx_n}\n---\n\n"
+        )
+        meta_bar = (
+            f"**Fakülte:** [{m['container_title']}]({rel_route(n_route, f_route)}) · "
+            f"**Disiplin:** {m['discipline_name']} · **Odak:** {tags_str} · "
+            f"**Okuma:** ~{m['read_min']} dk · [GitHub Kaynak]({REPO_URL}/blob/main/{m['path']})\n\n---\n\n"
+        )
+        generated_files[f"monograflar/{n_slug}.md"] = n_fm + meta_bar + sanitized_mono
+    generated_files["monograflar/index.md"] = "".join(mono_idx_lines)
+
+    os.makedirs(SITE_DOCS_DIR, exist_ok=True)
+    written = 0
+    for rel_out in sorted(generated_files.keys()):
+        if _write_text_if_changed(os.path.join(SITE_DOCS_DIR, rel_out.replace("/", os.sep)), generated_files[rel_out]):
+            written += 1
+    removed = _prune_stale_files(SITE_DOCS_DIR, set(generated_files.keys()))
+
+    print(
+        f"[OK] Starlight içeriği senkronize edildi: {len(generated_files)} sayfa "
+        f"(yazılan={written}, silinen={removed}, {stats['containers']} Fakülte, "
+        f"{len(flagships)} Amiral, {stats['course_modules']} Modül, {stats['monographs']} Monograf)"
+    )
+    return {
+        "total_pages": len(generated_files),
+        "written": written,
+        "removed": removed,
+        "stats": stats,
+        "flagship_count": len(flagships),
+    }
+
+
+if __name__ == "__main__":
+    sync_starlight_site()
