@@ -1,69 +1,112 @@
-/* UAOS v5.5 — Official Starlight Observatory Theme */
+/* UAOS v5.5 — Editorial Observatory Design System for Astro Starlight */
 
 :root {
-  --sl-color-accent-low: #0c2b36;
-  --sl-color-accent: #12b8c4;
-  --sl-color-accent-high: #9ceef4;
-  --sl-color-white: #f4f7fb;
-  --sl-color-gray-1: #dce4f0;
-  --sl-color-gray-2: #aebccf;
-  --sl-color-gray-3: #7d8ea6;
+  --sl-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --uaos-font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+
+  --sl-color-accent-low: #0a2933;
+  --sl-color-accent: #16c2cf;
+  --sl-color-accent-high: #9ef2f8;
+  --sl-color-white: #f5f8fc;
+  --sl-color-gray-1: #e1e8f3;
+  --sl-color-gray-2: #b0bfd3;
+  --sl-color-gray-3: #7d8fa8;
   --sl-color-gray-4: #475569;
-  --sl-color-gray-5: #1f2a3d;
-  --sl-color-gray-6: #111927;
-  --sl-color-black: #080d17;
-  --sl-color-bg: #080d17;
-  --sl-color-bg-nav: #0c1321;
-  --sl-color-bg-sidebar: #0b111e;
-  --sl-color-hairline-light: rgba(148, 163, 184, 0.16);
-  --sl-color-hairline-shade: rgba(148, 163, 184, 0.12);
-  --uaos-gold: #d4af37;
+  --sl-color-gray-5: #1d283b;
+  --sl-color-gray-6: #0e1624;
+  --sl-color-black: #060a13;
+  --sl-color-bg: #060a13;
+  --sl-color-bg-nav: rgba(8, 13, 24, 0.84);
+  --sl-color-bg-sidebar: #090f1c;
+  --sl-color-hairline-light: rgba(148, 163, 184, 0.15);
+  --sl-color-hairline-shade: rgba(148, 163, 184, 0.1);
+  --uaos-gold: #e0ba4c;
+  --uaos-gold-soft: rgba(224, 186, 76, 0.14);
+  --uaos-cyan-soft: rgba(22, 194, 207, 0.14);
+  --uaos-surface: #0c1322;
+  --uaos-surface-elevated: #111b2e;
 }
 
 :root[data-theme='light'] {
-  --sl-color-accent-low: #dff4f6;
-  --sl-color-accent: #0c7489;
-  --sl-color-accent-high: #074352;
-  --sl-color-white: #0f172a;
-  --sl-color-gray-1: #1e293b;
-  --sl-color-gray-2: #334155;
-  --sl-color-gray-3: #64748b;
+  --sl-color-accent-low: #ddf4f6;
+  --sl-color-accent: #0b7285;
+  --sl-color-accent-high: #06424f;
+  --sl-color-white: #0c1424;
+  --sl-color-gray-1: #1b273b;
+  --sl-color-gray-2: #36455d;
+  --sl-color-gray-3: #617087;
   --sl-color-gray-4: #94a3b8;
-  --sl-color-gray-5: #e2e8f0;
-  --sl-color-gray-6: #f1f5f9;
-  --sl-color-gray-7: #f8fafc;
+  --sl-color-gray-5: #dde4ee;
+  --sl-color-gray-6: #f3f1ea;
+  --sl-color-gray-7: #f9f8f4;
   --sl-color-black: #ffffff;
-  --sl-color-bg: #fcfbf7;
-  --sl-color-bg-nav: #f6f4ec;
-  --sl-color-bg-sidebar: #f5f2e9;
-  --uaos-gold: #8a6408;
+  --sl-color-bg: #faf8f2;
+  --sl-color-bg-nav: rgba(250, 248, 242, 0.88);
+  --sl-color-bg-sidebar: #f4f1e8;
+  --sl-color-hairline-light: rgba(15, 23, 42, 0.11);
+  --sl-color-hairline-shade: rgba(15, 23, 42, 0.08);
+  --uaos-gold: #8c6406;
+  --uaos-gold-soft: rgba(140, 100, 6, 0.1);
+  --uaos-cyan-soft: rgba(11, 114, 133, 0.1);
+  --uaos-surface: #ffffff;
+  --uaos-surface-elevated: #f6f4ec;
 }
 
+/* Wider, cinematic splash stage */
 [data-has-hero] {
-  --sl-content-width: 78rem;
+  --sl-content-width: 82rem;
 }
 
-.hero h1 {
-  background: linear-gradient(120deg, var(--sl-color-white) 0%, var(--sl-color-accent-high) 68%, var(--uaos-gold) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+[data-has-hero] .content-panel {
+  border-top: 0;
+  padding-block: 1rem;
 }
 
-.hero img {
-  border-radius: 1rem;
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
+/* Frosted observatory top bar */
+header.header {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+}
+
+.site-title {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Refined inner documentation prose & tables */
+.sl-markdown-content h1,
+.sl-markdown-content h2 {
+  letter-spacing: -0.02em;
 }
 
 .sl-markdown-content table {
   display: block;
   overflow-x: auto;
   max-width: 100%;
+  border-radius: 0.75rem;
+}
+
+.sl-markdown-content th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--uaos-gold);
 }
 
 .sl-markdown-content .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.45rem 0;
+  padding: 0.5rem 0;
+}
+
+.starlight-aside {
+  border-radius: 0.75rem;
+}
+
+/* Crisp sidebar active state */
+nav.sidebar a[aria-current='page'] {
+  font-weight: 700;
+  box-shadow: inset 2px 0 0 var(--uaos-gold);
 }

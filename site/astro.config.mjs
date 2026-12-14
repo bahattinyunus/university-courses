@@ -32,8 +32,26 @@ export default defineConfig({
           href: 'https://github.com/bahattinyunus/university-courses',
         },
       ],
+      head: [
+        {
+          tag: 'link',
+          attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        },
+        {
+          tag: 'link',
+          attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
+          },
+        },
+      ],
       customCss: ['./src/styles/uaos-theme.css', 'katex/dist/katex.min.css'],
       components: {
+        Hero: './src/components/Hero.astro',
         Footer: './src/components/Footer.astro',
       },
       tableOfContents: {

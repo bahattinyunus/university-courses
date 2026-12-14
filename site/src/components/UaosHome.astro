@@ -9,7 +9,7 @@ import sanctuaryArt from '../assets/uaos_study_sanctuary.png';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const u = (route: string) => `${base}${route.replace(/^\//, '')}`;
 
-// Deterministic 12 featured monographs: first monograph from each of the first 12 faculties
+// Deterministic 12 featured monographs across distinct faculties
 const seenFaculties = new Set<string>();
 const featuredMonographs: typeof data.monographs = [];
 for (const m of data.monographs) {
@@ -29,19 +29,10 @@ if (featuredMonographs.length < 12) {
   }
 }
 
-const statsBand = [
-  { val: data.stats.containers, label: 'Tematik Fakülte', href: 'fakulteler/' },
-  { val: data.stats.disciplines, label: 'Akademik Bölüm', href: 'bolumler/' },
-  { val: data.stats.modules, label: 'Kademe (00–06)', href: 'genel-bakis/' },
-  { val: data.stats.course_modules, label: 'Ders Modülü', href: 'moduller/' },
-  { val: data.stats.monographs, label: 'Araştırma Monografı', href: 'monograflar/' },
-  { val: data.stats.tracks, label: 'Polimatik Rota', href: 'rotalar/' },
-  { val: data.stats.full_tier_disciplines, label: '7/7 Amiral Bölüm', href: 'amiral/' },
-];
-
 const galleryItems = [
   {
     img: heroArt,
+    tag: 'MİMARİ · 00–06',
     alt: 'UAOS v5.5 Akademik Gözlemevi',
     title: 'UAOS Mimarisi & 7 Kademe',
     desc: 'Tüm 374 bölümde ortak 00–06 müfredat protokolü ve sıfır sürtünmeli yatay geçiş.',
@@ -49,6 +40,7 @@ const galleryItems = [
   },
   {
     img: constellationArt,
+    tag: 'SENTEZ · 6 ROTA',
     alt: 'UAOS Polimatik Takımyıldız Rotaları',
     title: '6 Polimatik Öğrenme Rotası',
     desc: 'Yapay zeka, uzay, siber egemenlik, biyoteknoloji, fintek ve medeniyet eksenleri.',
@@ -56,6 +48,7 @@ const galleryItems = [
   },
   {
     img: libraryArt,
+    tag: 'MÜFREDAT · 156 MODÜL',
     alt: 'UAOS Araştırma Kütüphanesi',
     title: '156 Tam Metin Ders Modülü',
     desc: 'KaTeX matematik motoru ve Expressive Code ile zenginleştirilmiş teknik içerik.',
@@ -63,6 +56,7 @@ const galleryItems = [
   },
   {
     img: sanctuaryArt,
+    tag: 'ARAŞTIRMA · 50 ESER',
     alt: 'UAOS Bilimsel Çalışma Sığınağı',
     title: '50 Sınır Araştırma Monografı',
     desc: '21/21 fakülteden kuantum, füzyon, CRISPR ve biçimsel doğrulama monografları.',
@@ -72,26 +66,15 @@ const galleryItems = [
 ---
 
 <div class="uaos-home not-content">
-  <!-- 1. STATS BAND -->
-  <section class="uaos-stats-band" aria-label="Akademik Kapsam Özeti">
-    {
-      statsBand.map((item) => (
-        <a class="uaos-stat-card" href={u(item.href)}>
-          <span class="uaos-stat-val">{item.val.toLocaleString('tr-TR')}</span>
-          <span class="uaos-stat-lbl">{item.label}</span>
-        </a>
-      ))
-    }
-  </section>
-
-  <!-- 2. CENTERPIECE: ALL 21 FACULTIES & ALL 374 DEPARTMENTS -->
+  <!-- 1. CENTERPIECE: ALL 21 FACULTIES & ALL 374 DEPARTMENTS -->
   <section class="uaos-section" id="tum-bolumler">
     <div class="uaos-sec-head">
       <div>
         <span class="uaos-kicker">EVRENSEL AKADEMİK HARİTA</span>
-        <h2>Tüm Bölümler — 21 Fakülte Atlası</h2>
+        <h2>Tüm Bölümler — <span class="uaos-serif-accent">21 Fakülte Atlası</span></h2>
         <p class="uaos-sec-sub">
-          Tüm <strong>21</strong> fakülte altındaki <strong>374</strong> bölümün tamamına doğrudan tek tıkla ulaşın; arayın veya amiral/monograflı filtresi uygulayın.
+          Tüm <strong>21</strong> fakülte altındaki <strong>374</strong> bölümün tamamına doğrudan tek tıkla ulaşın;
+          arayın, fakülte seçin veya amiral/monograflı filtresi uygulayın.
         </p>
       </div>
       <a class="uaos-more-link" href={u('bolumler/')}>Liste Görünümü →</a>
@@ -110,9 +93,14 @@ const galleryItems = [
       </label>
 
       <div class="uaos-filter-group" role="group" aria-label="Kategori Filtresi">
-        <button class="uaos-filter-btn is-active" type="button" data-filter="all">Tümü ({data.stats.disciplines})</button>
-        <button class="uaos-filter-btn" type="button" data-filter="flag">⭐ Amiral ({data.stats.full_tier_disciplines})</button>
+        <button class="uaos-filter-btn is-active" type="button" data-filter="all">
+          Tümü ({data.stats.disciplines})
+        </button>
+        <button class="uaos-filter-btn" type="button" data-filter="flag">
+          ⭐ Amiral ({data.stats.full_tier_disciplines})
+        </button>
         <button class="uaos-filter-btn" type="button" data-filter="mono">🔬 Monograflı</button>
+        <button class="uaos-filter-btn" type="button" data-filter="mod">📘 Modüllü</button>
       </div>
 
       <div class="uaos-counter" id="uaos-atlas-count" aria-live="polite">
@@ -120,14 +108,34 @@ const galleryItems = [
       </div>
     </div>
 
+    <!-- 21-Faculty Quick-Jump Pill Bar -->
+    <div class="uaos-fac-jump-bar" role="group" aria-label="Fakülte Hızlı Filtre">
+      <button class="uaos-fac-jump is-active" type="button" data-fac-filter="all">
+        Tüm Fakülteler (21)
+      </button>
+      {
+        data.faculties.map((fac) => (
+          <button
+            class="uaos-fac-jump"
+            type="button"
+            data-fac-filter={fac.key}
+            style={`--jump-color: ${fac.color};`}
+          >
+            <span class="uaos-jump-dot" aria-hidden="true" />
+            <span>{fac.title.replace(/^[^\wÇĞİÖŞÜçğıöşü]+/u, '').split('(')[0].trim()}</span>
+          </button>
+        ))
+      }
+    </div>
+
     <div class="uaos-empty-state" id="uaos-atlas-empty" hidden>
-      Aradığınız ölçüte uyan bölüm bulunamadı. Arama terimini temizleyip tekrar deneyin.
+      Aradığınız ölçüte uyan bölüm bulunamadı. Arama terimini veya aktif fakülte filtresini temizleyin.
     </div>
 
     <div class="uaos-faculty-grid" id="uaos-faculty-grid">
       {
         data.faculties.map((fac) => (
-          <article class="uaos-faculty-card" style={`--fac-color: ${fac.color};`}>
+          <article class="uaos-faculty-card" data-fac-key={fac.key} style={`--fac-color: ${fac.color};`}>
             <header class="uaos-fac-head">
               <div class="uaos-fac-title-row">
                 <span class="uaos-fac-dot" aria-hidden="true" />
@@ -138,24 +146,41 @@ const galleryItems = [
               {fac.summary && <p class="uaos-fac-summary">{fac.summary}</p>}
               <div class="uaos-fac-badges">
                 <span class="uaos-badge">{fac.dept_count} Bölüm</span>
-                {fac.course_module_count > 0 && <span class="uaos-badge accent">📘 {fac.course_module_count} Modül</span>}
-                {fac.monograph_count > 0 && <span class="uaos-badge gold">🔬 {fac.monograph_count} Monograf</span>}
+                {fac.course_module_count > 0 && (
+                  <span class="uaos-badge accent">📘 {fac.course_module_count} Modül</span>
+                )}
+                {fac.monograph_count > 0 && (
+                  <span class="uaos-badge gold">🔬 {fac.monograph_count} Monograf</span>
+                )}
               </div>
             </header>
 
             <div class="uaos-chip-cloud">
               {fac.disciplines.map((d) => (
                 <a
-                  class:list={['uaos-chip', d.flagship && 'is-flagship']}
+                  class:list={[
+                    'uaos-chip',
+                    d.flagship && 'is-flagship',
+                    !d.flagship && d.monographs > 0 && 'has-mono',
+                  ]}
                   href={u(d.route)}
                   data-search={d.search}
                   data-flag={d.flagship ? '1' : '0'}
                   data-mono={d.monographs > 0 ? '1' : '0'}
+                  data-mod={d.modules > 0 ? '1' : '0'}
                   title={`${d.name} (${d.tiers}/7 kademe${d.modules ? `, ${d.modules} modül` : ''}${d.monographs ? `, ${d.monographs} monograf` : ''})`}
                 >
-                  {d.flagship && <span class="uaos-chip-star" aria-label="Amiral">⭐</span>}
+                  {d.flagship && (
+                    <span class="uaos-chip-star" aria-label="Amiral">
+                      ⭐
+                    </span>
+                  )}
                   <span>{d.name}</span>
-                  {d.monographs > 0 && <span class="uaos-chip-mono" aria-label="Monograflı">🔬</span>}
+                  {d.monographs > 0 && (
+                    <span class="uaos-chip-mono" aria-label="Monograflı">
+                      🔬
+                    </span>
+                  )}
                 </a>
               ))}
             </div>
@@ -165,12 +190,15 @@ const galleryItems = [
     </div>
   </section>
 
-  <!-- 3. 6 POLYMATH TRACKS -->
+  <!-- 2. 6 POLYMATH TRACKS (Constellation Pathways) -->
   <section class="uaos-section">
     <div class="uaos-sec-head">
       <div>
         <span class="uaos-kicker">ÇOK DİSİPLİNLİ SENTEZ</span>
-        <h2>6 Polimatik Öğrenme Rotası</h2>
+        <h2>6 Polimatik <span class="uaos-serif-accent">Öğrenme Rotası</span></h2>
+        <p class="uaos-sec-sub">
+          Fakülteler arası kesişim noktalarında yüksek kaldıraçlı uzmanlık inşa eden yörünge haritaları.
+        </p>
       </div>
       <a class="uaos-more-link" href={u('rotalar/')}>Tüm Rotalar →</a>
     </div>
@@ -181,63 +209,71 @@ const galleryItems = [
           <article class="uaos-track-card" style={`--track-accent: ${tr.accent};`}>
             <div class="uaos-track-top">
               <span class="uaos-track-num">ROTA {String(tr.order).padStart(2, '0')}</span>
-              <span class="uaos-badge">{tr.members.length} Disiplin</span>
+              <span class="uaos-badge">{tr.members.length} Durak</span>
             </div>
             <h3>
               <a href={u(tr.route)}>{tr.title}</a>
             </h3>
             <p class="uaos-track-sub">{tr.subtitle}</p>
-            <div class="uaos-track-members">
-              {tr.members.map((m) => (
-                <a class="uaos-track-chip" href={u(m.route)}>{m.name}</a>
+            <ol class="uaos-track-path">
+              {tr.members.map((m, idx) => (
+                <li>
+                  <a class="uaos-track-chip" href={u(m.route)}>
+                    <span class="uaos-step-idx">{String(idx + 1).padStart(2, '0')}</span>
+                    <span>{m.name}</span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ol>
           </article>
         ))
       }
     </div>
   </section>
 
-  <!-- 4. FEATURED MONOGRAPHS (12) -->
+  <!-- 3. FEATURED MONOGRAPHS (12 Academic Journal Cards) -->
   <section class="uaos-section">
     <div class="uaos-sec-head">
       <div>
-        <span class="uaos-kicker">SINIR ARAŞTIRMALAR</span>
-        <h2>Öne Çıkan Monograflar</h2>
+        <span class="uaos-kicker">SINIR ARAŞTIRMA YAYINLARI</span>
+        <h2>Öne Çıkan <span class="uaos-serif-accent">Monograflar</span></h2>
+        <p class="uaos-sec-sub">
+          21 fakülteden seçilmiş, KaTeX formüllü ve kaynakçalı ileri düzey teknik monograflar.
+        </p>
       </div>
       <a class="uaos-more-link" href={u('monograflar/')}>Tüm 50 Monografı Gör →</a>
     </div>
 
     <div class="uaos-mono-grid">
       {
-        featuredMonographs.map((m) => (
+        featuredMonographs.map((m, i) => (
           <a class="uaos-mono-card" href={u(m.route)}>
-            <div class="uaos-mono-meta">
-              <span>{m.discipline}</span>
-              <span aria-hidden="true">·</span>
-              <span>~{m.read_min} dk</span>
+            <div class="uaos-mono-top">
+              <span class="uaos-mono-issue">M{String(i + 1).padStart(2, '0')} · {m.discipline}</span>
+              <span class="uaos-mono-read">~{m.read_min} dk</span>
             </div>
             <h3>{m.title}</h3>
             <div class="uaos-mono-fac">{m.faculty}</div>
-            {m.tags.length > 0 && (
+            <div class="uaos-mono-foot">
               <div class="uaos-mono-tags">
                 {m.tags.map((tg) => (
                   <span>{tg}</span>
                 ))}
               </div>
-            )}
+              <span class="uaos-mono-arrow" aria-hidden="true">→</span>
+            </div>
           </a>
         ))
       }
     </div>
   </section>
 
-  <!-- 5. VISUAL GALLERY (4 ARTWORKS) -->
+  <!-- 4. VISUAL GALLERY (4 Full-Bleed Editorial Overlay Cards) -->
   <section class="uaos-section">
     <div class="uaos-sec-head">
       <div>
         <span class="uaos-kicker">EPİSTEMİK MİMARİ</span>
-        <h2>Portal Keşif Galerisi</h2>
+        <h2>Portal <span class="uaos-serif-accent">Keşif Galerisi</span></h2>
       </div>
     </div>
 
@@ -247,10 +283,12 @@ const galleryItems = [
           <a class="uaos-gallery-card" href={u(g.route)}>
             <div class="uaos-gallery-media">
               <Image src={g.img} alt={g.alt} width={800} loading="lazy" />
-            </div>
-            <div class="uaos-gallery-body">
-              <h3>{g.title}</h3>
-              <p>{g.desc}</p>
+              <div class="uaos-gallery-scrim" aria-hidden="true" />
+              <span class="uaos-gallery-tag">{g.tag}</span>
+              <div class="uaos-gallery-overlay">
+                <h3>{g.title}</h3>
+                <p>{g.desc}</p>
+              </div>
             </div>
           </a>
         ))
@@ -258,12 +296,12 @@ const galleryItems = [
     </div>
   </section>
 
-  <!-- 6. 16 MENTAL MODELS & PANTHEON -->
+  <!-- 5. 16 MENTAL MODELS & PANTHEON STAGE -->
   <section class="uaos-section">
     <div class="uaos-sec-head">
       <div>
         <span class="uaos-kicker">DÜŞÜNCE PRİMİTİFLERİ</span>
-        <h2>16 Zihinsel Model &amp; Panteon</h2>
+        <h2>16 Zihinsel Model &amp; <span class="uaos-serif-accent">Panteon</span></h2>
       </div>
       <a class="uaos-more-link" href={u('zihinsel-modeller/')}>Tamamını İncele →</a>
     </div>
@@ -272,7 +310,7 @@ const galleryItems = [
       {
         data.mental_models.map((mm) => (
           <article class="uaos-model-card">
-            <span class="uaos-model-num">#{String(mm.id).padStart(2, '0')}</span>
+            <span class="uaos-model-num">{String(mm.id).padStart(2, '0')}</span>
             <h3>{mm.name}</h3>
             <p>{mm.desc}</p>
             <span class="uaos-model-thinker">— {mm.thinker}</span>
@@ -285,7 +323,8 @@ const galleryItems = [
       {
         data.quotes.slice(0, 4).map((q) => (
           <blockquote class="uaos-quote-card">
-            <p>{q.quote}</p>
+            <span class="uaos-quote-mark" aria-hidden="true">“</span>
+            <p>{q.quote.replace(/^[“"]|[”"]$/g, '')}</p>
             <footer>— {q.author}</footer>
           </blockquote>
         ))
@@ -317,28 +356,36 @@ const galleryItems = [
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.uaos-faculty-card'));
     const chips = Array.from(document.querySelectorAll<HTMLAnchorElement>('.uaos-chip'));
     const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.uaos-filter-btn'));
+    const facJumpBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.uaos-fac-jump'));
     const total = chips.length;
 
     let activeFilter = 'all';
+    let activeFac = 'all';
 
     const applyFilter = () => {
       const q = fold(input?.value || '');
       let visibleCount = 0;
 
-      for (const chip of chips) {
-        const matchesQuery = !q || (chip.dataset.search || '').includes(q);
-        const matchesFilter =
-          activeFilter === 'all' ||
-          (activeFilter === 'flag' && chip.dataset.flag === '1') ||
-          (activeFilter === 'mono' && chip.dataset.mono === '1');
-        const show = matchesQuery && matchesFilter;
-        chip.hidden = !show;
-        if (show) visibleCount += 1;
-      }
-
       for (const card of cards) {
-        const hasVisible = card.querySelector('.uaos-chip:not([hidden])') !== null;
-        card.hidden = !hasVisible;
+        const facMatches = activeFac === 'all' || card.dataset.facKey === activeFac;
+        const cardChips = Array.from(card.querySelectorAll<HTMLAnchorElement>('.uaos-chip'));
+        let cardVisible = 0;
+
+        for (const chip of cardChips) {
+          const matchesQuery = !q || (chip.dataset.search || '').includes(q);
+          const matchesFilter =
+            activeFilter === 'all' ||
+            (activeFilter === 'flag' && chip.dataset.flag === '1') ||
+            (activeFilter === 'mono' && chip.dataset.mono === '1') ||
+            (activeFilter === 'mod' && chip.dataset.mod === '1');
+          const show = facMatches && matchesQuery && matchesFilter;
+          chip.hidden = !show;
+          if (show) {
+            visibleCount += 1;
+            cardVisible += 1;
+          }
+        }
+        card.hidden = cardVisible === 0;
       }
 
       if (countEl) countEl.textContent = `${visibleCount} / ${total} bölüm`;
@@ -356,6 +403,17 @@ const galleryItems = [
         applyFilter();
       });
     }
+
+    for (const btn of facJumpBtns) {
+      btn.addEventListener('click', () => {
+        const nextFac = btn.dataset.facFilter || 'all';
+        activeFac = activeFac === nextFac && nextFac !== 'all' ? 'all' : nextFac;
+        for (const other of facJumpBtns) {
+          other.classList.toggle('is-active', (other.dataset.facFilter || 'all') === activeFac);
+        }
+        applyFilter();
+      });
+    }
   })();
 </script>
 
@@ -363,56 +421,15 @@ const galleryItems = [
   .uaos-home {
     display: flex;
     flex-direction: column;
-    gap: 3.5rem;
-    padding-bottom: 1.5rem;
-  }
-
-  /* 1. Stats band */
-  .uaos-stats-band {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-    gap: 0.85rem;
-  }
-
-  .uaos-stat-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 1rem 1.1rem;
-    border-radius: 0.85rem;
-    border: 1px solid var(--sl-color-hairline-light);
-    background: linear-gradient(155deg, var(--sl-color-gray-6), var(--sl-color-bg));
-    text-decoration: none;
-    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-  }
-
-  .uaos-stat-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--sl-color-accent);
-    box-shadow: 0 10px 26px rgba(18, 184, 196, 0.14);
-  }
-
-  .uaos-stat-val {
-    font-size: clamp(1.55rem, 2.4vw, 2.05rem);
-    font-weight: 800;
-    line-height: 1.1;
-    background: linear-gradient(125deg, var(--sl-color-accent-high), var(--uaos-gold));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .uaos-stat-lbl {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--sl-color-gray-2);
+    gap: 4.25rem;
+    padding-bottom: 1.75rem;
   }
 
   /* Section chrome */
   .uaos-section {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.3rem;
   }
 
   .uaos-sec-head {
@@ -425,75 +442,87 @@ const galleryItems = [
 
   .uaos-kicker {
     display: inline-block;
-    font-size: 0.72rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     color: var(--uaos-gold);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
   }
 
   .uaos-sec-head h2 {
     margin: 0;
-    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
     color: var(--sl-color-white);
+  }
+
+  .uaos-serif-accent {
+    font-family: var(--uaos-font-serif);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--sl-color-accent-high);
   }
 
   .uaos-sec-sub {
     margin: 0.35rem 0 0;
     color: var(--sl-color-gray-2);
     font-size: 0.94rem;
-    max-width: 66ch;
+    max-width: 68ch;
   }
 
   .uaos-more-link {
-    font-size: 0.88rem;
-    font-weight: 600;
+    font-size: 0.85rem;
+    font-weight: 700;
     color: var(--sl-color-accent-high);
     text-decoration: none;
     white-space: nowrap;
-    padding: 0.45rem 0.85rem;
+    padding: 0.48rem 0.95rem;
     border-radius: 999px;
     border: 1px solid var(--sl-color-hairline-light);
-    background: var(--sl-color-gray-6);
-    transition: border-color 0.16s ease, background 0.16s ease;
+    background: var(--uaos-surface);
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
   }
 
   .uaos-more-link:hover {
+    transform: translateY(-1px);
     border-color: var(--sl-color-accent);
     background: var(--sl-color-accent-low);
   }
 
-  /* Sticky filter toolbar */
+  /* Sticky glass filter toolbar */
   .uaos-toolbar {
     position: sticky;
     top: calc(var(--sl-nav-height, 3.5rem) + 0.5rem);
-    z-index: 5;
+    z-index: 6;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.85rem 1rem;
-    border-radius: 0.9rem;
+    padding: 0.82rem 1rem;
+    border-radius: 0.95rem;
     border: 1px solid var(--sl-color-hairline-light);
-    background: color-mix(in srgb, var(--sl-color-bg-nav) 88%, transparent);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    background: color-mix(in srgb, var(--uaos-surface-elevated) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
   }
 
   .uaos-search-wrap {
-    flex: 1 1 260px;
+    flex: 1 1 250px;
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.45rem 0.8rem;
-    border-radius: 0.6rem;
+    padding: 0.48rem 0.85rem;
+    border-radius: 0.65rem;
     border: 1px solid var(--sl-color-hairline-light);
     background: var(--sl-color-bg);
   }
 
   .uaos-search-wrap:focus-within {
     border-color: var(--sl-color-accent);
-    outline: 2px solid color-mix(in srgb, var(--sl-color-accent) 28%, transparent);
+    box-shadow: 0 0 0 3px var(--uaos-cyan-soft);
   }
 
   .uaos-search-input {
@@ -501,7 +530,7 @@ const galleryItems = [
     border: 0;
     background: transparent;
     color: var(--sl-color-white);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     outline: none;
   }
 
@@ -518,11 +547,11 @@ const galleryItems = [
   .uaos-filter-btn {
     cursor: pointer;
     border: 1px solid var(--sl-color-hairline-light);
-    background: var(--sl-color-gray-6);
+    background: var(--sl-color-bg);
     color: var(--sl-color-gray-1);
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     font-weight: 600;
-    padding: 0.45rem 0.78rem;
+    padding: 0.44rem 0.8rem;
     border-radius: 999px;
     transition: all 0.15s ease;
   }
@@ -538,39 +567,84 @@ const galleryItems = [
   }
 
   .uaos-counter {
-    font-size: 0.82rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.8rem;
     font-weight: 700;
     color: var(--uaos-gold);
     margin-inline-start: auto;
     white-space: nowrap;
   }
 
+  /* 21-Faculty Quick-Jump Bar */
+  .uaos-fac-jump-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .uaos-fac-jump {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-hairline-light);
+    background: var(--uaos-surface);
+    color: var(--sl-color-gray-2);
+    font-size: 0.74rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+
+  .uaos-fac-jump:hover {
+    border-color: var(--jump-color, var(--sl-color-accent));
+    color: var(--sl-color-white);
+  }
+
+  .uaos-fac-jump.is-active {
+    border-color: var(--jump-color, var(--sl-color-accent));
+    background: color-mix(in srgb, var(--jump-color, var(--sl-color-accent)) 16%, var(--sl-color-bg));
+    color: var(--sl-color-white);
+  }
+
+  .uaos-jump-dot {
+    width: 0.46rem;
+    height: 0.46rem;
+    border-radius: 999px;
+    background: var(--jump-color, var(--sl-color-accent));
+    flex: 0 0 auto;
+  }
+
   .uaos-empty-state {
-    padding: 1.5rem;
+    padding: 1.75rem;
     text-align: center;
-    border-radius: 0.85rem;
+    border-radius: 0.9rem;
     border: 1px dashed var(--sl-color-hairline-light);
     color: var(--sl-color-gray-2);
-    background: var(--sl-color-gray-6);
+    background: var(--uaos-surface);
   }
 
   /* 21 Faculty Atlas Grid */
   .uaos-faculty-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(355px, 1fr));
+    gap: 1.2rem;
   }
 
   .uaos-faculty-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
-    padding: 1.15rem;
-    border-radius: 0.95rem;
+    gap: 0.95rem;
+    padding: 1.25rem;
+    border-radius: 1.05rem;
     border: 1px solid var(--sl-color-hairline-light);
     border-top: 3px solid var(--fac-color, var(--sl-color-accent));
-    background: var(--sl-color-gray-6);
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    background:
+      radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--fac-color, var(--sl-color-accent)) 10%, transparent), transparent 58%),
+      var(--uaos-surface);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   }
 
   .uaos-faculty-card[hidden] {
@@ -578,14 +652,15 @@ const galleryItems = [
   }
 
   .uaos-faculty-card:hover {
-    border-color: var(--fac-color, var(--sl-color-accent));
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--fac-color, var(--sl-color-accent)) 75%, transparent);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
   }
 
   .uaos-fac-head {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.48rem;
   }
 
   .uaos-fac-title-row {
@@ -599,14 +674,15 @@ const galleryItems = [
     height: 0.65rem;
     border-radius: 999px;
     background: var(--fac-color, var(--sl-color-accent));
-    margin-top: 0.42rem;
+    margin-top: 0.44rem;
     flex: 0 0 auto;
-    box-shadow: 0 0 10px var(--fac-color, var(--sl-color-accent));
+    box-shadow: 0 0 12px var(--fac-color, var(--sl-color-accent));
   }
 
   .uaos-fac-title-row h3 {
     margin: 0;
-    font-size: 1.03rem;
+    font-size: 1.05rem;
+    font-weight: 700;
     line-height: 1.3;
   }
 
@@ -623,7 +699,7 @@ const galleryItems = [
   .uaos-fac-summary {
     margin: 0;
     font-size: 0.83rem;
-    line-height: 1.45;
+    line-height: 1.48;
     color: var(--sl-color-gray-2);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -634,7 +710,7 @@ const galleryItems = [
   .uaos-fac-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.36rem;
     margin-top: 0.1rem;
   }
 
@@ -642,9 +718,10 @@ const galleryItems = [
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: 0.72rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
     font-weight: 600;
-    padding: 0.16rem 0.5rem;
+    padding: 0.18rem 0.52rem;
     border-radius: 999px;
     border: 1px solid var(--sl-color-hairline-light);
     background: var(--sl-color-bg);
@@ -653,27 +730,27 @@ const galleryItems = [
 
   .uaos-badge.accent {
     color: var(--sl-color-accent-high);
-    border-color: color-mix(in srgb, var(--sl-color-accent) 40%, transparent);
+    border-color: color-mix(in srgb, var(--sl-color-accent) 42%, transparent);
   }
 
   .uaos-badge.gold {
     color: var(--uaos-gold);
-    border-color: color-mix(in srgb, var(--uaos-gold) 45%, transparent);
+    border-color: color-mix(in srgb, var(--uaos-gold) 48%, transparent);
   }
 
   /* 374 Discipline Chip Cloud */
   .uaos-chip-cloud {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.38rem;
+    gap: 0.4rem;
   }
 
   .uaos-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.28rem;
-    padding: 0.24rem 0.56rem;
-    border-radius: 0.48rem;
+    padding: 0.26rem 0.6rem;
+    border-radius: 0.5rem;
     border: 1px solid var(--sl-color-hairline-light);
     background: var(--sl-color-bg);
     color: var(--sl-color-gray-1);
@@ -696,8 +773,12 @@ const galleryItems = [
   }
 
   .uaos-chip.is-flagship {
-    border-color: color-mix(in srgb, var(--uaos-gold) 58%, transparent);
-    background: color-mix(in srgb, var(--uaos-gold) 10%, var(--sl-color-bg));
+    border-color: color-mix(in srgb, var(--uaos-gold) 60%, transparent);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--uaos-gold) 14%, var(--sl-color-bg)),
+      var(--sl-color-bg)
+    );
     font-weight: 600;
   }
 
@@ -705,28 +786,34 @@ const galleryItems = [
     border-color: var(--uaos-gold);
   }
 
+  .uaos-chip.has-mono {
+    border-color: color-mix(in srgb, var(--sl-color-accent) 36%, transparent);
+  }
+
   .uaos-chip-star,
   .uaos-chip-mono {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     line-height: 1;
   }
 
-  /* 6 Polymath Tracks */
+  /* 6 Polymath Tracks (Constellation Pathways) */
   .uaos-tracks-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 1.15rem;
   }
 
   .uaos-track-card {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    padding: 1.15rem;
-    border-radius: 0.9rem;
+    gap: 0.7rem;
+    padding: 1.25rem;
+    border-radius: 1.05rem;
     border: 1px solid var(--sl-color-hairline-light);
     border-top: 3px solid var(--track-accent, var(--sl-color-accent));
-    background: var(--sl-color-gray-6);
+    background:
+      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--track-accent, var(--sl-color-accent)) 11%, transparent), transparent 55%),
+      var(--uaos-surface);
   }
 
   .uaos-track-top {
@@ -736,15 +823,17 @@ const galleryItems = [
   }
 
   .uaos-track-num {
+    font-family: var(--sl-font-mono);
     font-size: 0.72rem;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--track-accent, var(--sl-color-accent-high));
   }
 
   .uaos-track-card h3 {
     margin: 0;
-    font-size: 1.04rem;
+    font-size: 1.08rem;
+    font-weight: 700;
   }
 
   .uaos-track-card h3 a {
@@ -759,120 +848,167 @@ const galleryItems = [
 
   .uaos-track-sub {
     margin: 0;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     color: var(--sl-color-gray-2);
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
-  .uaos-track-members {
+  .uaos-track-path {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 0.35rem 0 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: auto;
-    padding-top: 0.25rem;
+    gap: 0.42rem;
   }
 
   .uaos-track-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
     font-size: 0.74rem;
-    padding: 0.2rem 0.52rem;
+    font-weight: 500;
+    padding: 0.24rem 0.56rem 0.24rem 0.32rem;
     border-radius: 999px;
     border: 1px solid var(--sl-color-hairline-light);
     background: var(--sl-color-bg);
     color: var(--sl-color-gray-1);
     text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
   }
 
   .uaos-track-chip:hover {
+    transform: translateY(-1px);
     border-color: var(--track-accent, var(--sl-color-accent));
     color: var(--sl-color-white);
   }
 
-  /* 12 Featured Monographs */
+  .uaos-step-idx {
+    font-family: var(--sl-font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.08rem 0.34rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--track-accent, var(--sl-color-accent)) 22%, transparent);
+    color: var(--track-accent, var(--sl-color-accent-high));
+  }
+
+  /* 12 Featured Monographs (Journal Cards) */
   .uaos-mono-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 0.95rem;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1rem;
   }
 
   .uaos-mono-card {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
-    padding: 1rem 1.05rem;
-    border-radius: 0.85rem;
+    gap: 0.5rem;
+    padding: 1.15rem;
+    border-radius: 0.95rem;
     border: 1px solid var(--sl-color-hairline-light);
-    background: var(--sl-color-gray-6);
+    background: var(--uaos-surface);
     text-decoration: none;
-    transition: transform 0.16s ease, border-color 0.16s ease;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   }
 
   .uaos-mono-card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     border-color: var(--uaos-gold);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
   }
 
-  .uaos-mono-meta {
+  .uaos-mono-top {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    font-size: 0.74rem;
-    font-weight: 600;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .uaos-mono-issue {
     color: var(--sl-color-accent-high);
+  }
+
+  .uaos-mono-read {
+    color: var(--uaos-gold);
+    white-space: nowrap;
   }
 
   .uaos-mono-card h3 {
     margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.38;
+    font-family: var(--uaos-font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.32;
     color: var(--sl-color-white);
   }
 
   .uaos-mono-fac {
-    font-size: 0.77rem;
+    font-size: 0.78rem;
     color: var(--sl-color-gray-3);
+  }
+
+  .uaos-mono-foot {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
   .uaos-mono-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.3rem;
-    margin-top: auto;
-    padding-top: 0.2rem;
   }
 
   .uaos-mono-tags span {
-    font-size: 0.69rem;
-    padding: 0.12rem 0.45rem;
+    font-size: 0.68rem;
+    padding: 0.14rem 0.46rem;
     border-radius: 0.35rem;
     background: var(--sl-color-bg);
     border: 1px solid var(--sl-color-hairline-light);
     color: var(--sl-color-gray-2);
   }
 
-  /* Visual Gallery */
+  .uaos-mono-arrow {
+    color: var(--uaos-gold);
+    font-weight: 800;
+    transition: transform 0.15s ease;
+  }
+
+  .uaos-mono-card:hover .uaos-mono-arrow {
+    transform: translateX(3px);
+  }
+
+  /* 4 Editorial Overlay Gallery Cards */
   .uaos-gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
   }
 
   .uaos-gallery-card {
-    display: flex;
-    flex-direction: column;
+    display: block;
     overflow: hidden;
-    border-radius: 0.95rem;
+    border-radius: 1.05rem;
     border: 1px solid var(--sl-color-hairline-light);
-    background: var(--sl-color-gray-6);
     text-decoration: none;
-    transition: transform 0.18s ease, border-color 0.18s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .uaos-gallery-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--sl-color-accent);
+    transform: translateY(-3px);
+    border-color: var(--uaos-gold);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
   }
 
   .uaos-gallery-media {
+    position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--sl-color-black);
@@ -883,51 +1019,82 @@ const galleryItems = [
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.35s ease;
+    transition: transform 0.45s ease;
   }
 
   .uaos-gallery-card:hover .uaos-gallery-media :global(img) {
-    transform: scale(1.04);
+    transform: scale(1.05);
   }
 
-  .uaos-gallery-body {
-    padding: 0.95rem 1.05rem;
+  .uaos-gallery-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(6, 10, 19, 0.92) 0%,
+      rgba(6, 10, 19, 0.45) 48%,
+      rgba(6, 10, 19, 0.12) 100%
+    );
+  }
+
+  .uaos-gallery-tag {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.24rem 0.58rem;
+    border-radius: 999px;
+    background: rgba(6, 10, 19, 0.78);
+    border: 1px solid rgba(224, 186, 76, 0.42);
+    color: #f4d67c;
+    backdrop-filter: blur(8px);
+  }
+
+  .uaos-gallery-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 1.15rem 1.25rem;
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
   }
 
-  .uaos-gallery-body h3 {
+  .uaos-gallery-overlay h3 {
     margin: 0;
-    font-size: 0.98rem;
-    color: var(--sl-color-white);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #f8fafc;
   }
 
-  .uaos-gallery-body p {
+  .uaos-gallery-overlay p {
     margin: 0;
-    font-size: 0.82rem;
-    color: var(--sl-color-gray-2);
+    font-size: 0.84rem;
+    color: #cbd5e1;
     line-height: 1.45;
   }
 
-  /* 16 Mental Models & Pantheon */
+  /* 16 Mental Models & Pantheon Stage */
   .uaos-models-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-    gap: 0.8rem;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 0.85rem;
   }
 
   .uaos-model-card {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
-    padding: 0.9rem 0.95rem;
-    border-radius: 0.8rem;
+    gap: 0.38rem;
+    padding: 1rem 1.05rem;
+    border-radius: 0.85rem;
     border: 1px solid var(--sl-color-hairline-light);
-    background: var(--sl-color-gray-6);
+    background: var(--uaos-surface);
   }
 
   .uaos-model-num {
+    font-family: var(--sl-font-mono);
     font-size: 0.72rem;
     font-weight: 800;
     color: var(--uaos-gold);
@@ -935,45 +1102,60 @@ const galleryItems = [
 
   .uaos-model-card h3 {
     margin: 0;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
+    font-weight: 700;
     color: var(--sl-color-white);
   }
 
   .uaos-model-card p {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: 0.81rem;
     color: var(--sl-color-gray-2);
-    line-height: 1.42;
+    line-height: 1.45;
   }
 
   .uaos-model-thinker {
     margin-top: auto;
-    padding-top: 0.2rem;
-    font-size: 0.74rem;
+    padding-top: 0.25rem;
+    font-family: var(--uaos-font-serif);
+    font-size: 0.82rem;
     font-style: italic;
     color: var(--sl-color-gray-3);
   }
 
   .uaos-quotes-band {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 0.9rem;
-    margin-top: 0.35rem;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 1rem;
+    margin-top: 0.4rem;
   }
 
   .uaos-quote-card {
+    position: relative;
     margin: 0;
-    padding: 1rem 1.1rem;
-    border-radius: 0.85rem;
+    padding: 1.25rem 1.2rem 1.1rem;
+    border-radius: 0.95rem;
     border: 1px solid var(--sl-color-hairline-light);
     border-left: 3px solid var(--uaos-gold);
-    background: var(--sl-color-gray-6);
+    background: var(--uaos-surface);
+  }
+
+  .uaos-quote-mark {
+    display: block;
+    font-family: var(--uaos-font-serif);
+    font-size: 2.2rem;
+    line-height: 0.75;
+    color: var(--uaos-gold);
+    opacity: 0.65;
+    margin-bottom: 0.35rem;
   }
 
   .uaos-quote-card p {
-    margin: 0 0 0.45rem;
-    font-size: 0.85rem;
-    line-height: 1.5;
+    margin: 0 0 0.6rem;
+    font-family: var(--uaos-font-serif);
+    font-style: italic;
+    font-size: 0.96rem;
+    line-height: 1.52;
     color: var(--sl-color-gray-1);
   }
 
@@ -983,7 +1165,13 @@ const galleryItems = [
     color: var(--uaos-gold);
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 768px) {
+    .uaos-gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
     .uaos-faculty-grid,
     .uaos-tracks-grid,
     .uaos-mono-grid {
@@ -1000,12 +1188,14 @@ const galleryItems = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .uaos-stat-card,
     .uaos-more-link,
     .uaos-filter-btn,
+    .uaos-fac-jump,
     .uaos-faculty-card,
     .uaos-chip,
+    .uaos-track-chip,
     .uaos-mono-card,
+    .uaos-mono-arrow,
     .uaos-gallery-card,
     .uaos-gallery-media :global(img) {
       transition: none;

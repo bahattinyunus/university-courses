@@ -34,6 +34,7 @@ class TestStarlightInfrastructure(unittest.TestCase):
             "site/astro.config.mjs",
             "site/src/content.config.ts",
             "site/src/styles/uaos-theme.css",
+            "site/src/components/Hero.astro",
             "site/src/components/Footer.astro",
             "site/src/components/UaosHome.astro",
             ".github/workflows/deploy-pages.yml",
