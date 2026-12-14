@@ -15,9 +15,14 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: 'UAOS v5.5',
+      title: 'ULUĞ',
       description:
-        'University Courses (UAOS v5.5): 21 Fakülte, 374 Akademik Disiplin, 2.618 Kademe, 156 Ders Modülü ve 50 Araştırma Monografı için açık kaynak akademik portal.',
+        'ULUĞ — Açık Bilim Gözlemevi & Evrensel Akademik Sistem (UAOS v5.5): 21 Fakülte, 374 Akademik Bölüm, 2.618 Kademe, 156 Ders Modülü ve 50 Araştırma Monografı.',
+      favicon: '/favicon.svg',
+      logo: {
+        src: './src/assets/ulug-crest.svg',
+        alt: 'ULUĞ · Açık Bilim Gözlemevi',
+      },
       defaultLocale: 'root',
       locales: {
         root: {
@@ -63,7 +68,7 @@ export default defineConfig({
         {
           label: 'Başlangıç',
           items: [
-            { label: 'UAOS Mimarisi & 7 Kademe', slug: 'genel-bakis' },
+            { label: 'ULUĞ Mimarisi & 7 Kademe', slug: 'genel-bakis' },
             { label: '374 Disiplin Kataloğu', slug: 'disiplinler' },
             { label: '16 Zihinsel Model & Panteon', slug: 'zihinsel-modeller' },
             { label: 'Ders Modülü Şablonu', slug: 'ders-sablonu' },

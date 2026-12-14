@@ -7,7 +7,7 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
 
 <Default><slot /></Default>
 
-<footer class="uaos-footer not-content" aria-label="UAOS & Arat Dynamics Alt Bilgi">
+<footer class="uaos-footer not-content" aria-label="ULUĞ & Arat Dynamics Alt Bilgi">
   <div class="uaos-footer-glow" aria-hidden="true"></div>
 
   <div class="uaos-footer-inner">
@@ -24,31 +24,41 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
-            <circle cx="21" cy="21" r="19" stroke="url(#uaosCrestRing)" stroke-width="1.4" />
+            <circle cx="21" cy="21" r="19" fill="#091018" stroke="url(#uaosCrestRing)" stroke-width="1.4" />
             <ellipse
               cx="21"
               cy="21"
               rx="15"
-              ry="7"
+              ry="6.8"
               transform="rotate(-28 21 21)"
               stroke="#12b8c4"
-              stroke-width="1.2"
-              stroke-opacity="0.85"
+              stroke-width="1.1"
+              stroke-opacity="0.82"
             />
             <ellipse
               cx="21"
               cy="21"
               rx="15"
-              ry="7"
+              ry="6.8"
               transform="rotate(28 21 21)"
               stroke="#d4af37"
-              stroke-width="1.2"
-              stroke-opacity="0.85"
+              stroke-width="1.1"
+              stroke-opacity="0.82"
             />
-            <polygon points="21,11 26,21 21,31 16,21" stroke="#d4af37" stroke-width="1.2" fill="rgba(212,175,55,0.14)" />
+            <rect x="13.5" y="13.5" width="15" height="15" stroke="#d4af37" stroke-width="1.15" fill="rgba(212,175,55,0.10)" />
+            <rect
+              x="13.5"
+              y="13.5"
+              width="15"
+              height="15"
+              transform="rotate(45 21 21)"
+              stroke="#d4af37"
+              stroke-width="1.15"
+              fill="rgba(18,184,196,0.08)"
+            />
             <circle cx="21" cy="21" r="3" fill="#9ceef4" />
-            <circle cx="34" cy="13" r="1.6" fill="#d4af37" />
-            <circle cx="8" cy="29" r="1.6" fill="#12b8c4" />
+            <circle cx="34.5" cy="13.2" r="1.6" fill="#d4af37" />
+            <circle cx="7.5" cy="28.8" r="1.6" fill="#12b8c4" />
             <defs>
               <linearGradient id="uaosCrestRing" x1="2" y1="2" x2="40" y2="40" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#12b8c4" />
@@ -59,15 +69,19 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
           </svg>
           <div class="uaos-brand-text">
             <div class="uaos-brand-row">
-              <strong>UAOS v5.5</strong>
+              <strong>ULUĞ</strong>
               <span class="uaos-arat-pill">ARAT DYNAMICS</span>
             </div>
-            <span class="uaos-brand-sub">Evrensel Akademik İşletim Sistemi</span>
+            <span class="uaos-brand-sub">Açık Bilim Gözlemevi · UAOS v5.5</span>
           </div>
         </a>
 
         <p class="uaos-footer-desc">
           21 fakülte, 374 akademik bölüm, 156 ders modülü ve 50 sınır araştırma monografını tek 7-kademeli açık kaynak bilgi mimarisinde birleştirir.
+        </p>
+
+        <p class="uaos-footer-epigraph">
+          “Âlimlerin eserleri ebediyen kalır.” — <span>Uluğ Bey</span>
         </p>
 
         <div class="uaos-status-row">
@@ -83,7 +97,7 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
       <nav class="uaos-footer-col" aria-label="Keşfet">
         <h3 class="uaos-footer-heading">Keşfet</h3>
         <ul>
-          <li><a href={u('genel-bakis/')}>UAOS Mimarisi &amp; 7 Kademe</a></li>
+          <li><a href={u('genel-bakis/')}>ULUĞ Mimarisi &amp; 7 Kademe</a></li>
           <li><a href={u('fakulteler/')}>21 Tematik Fakülte</a></li>
           <li><a href={u('bolumler/')}>374 Akademik Bölüm</a></li>
           <li><a href={u('amiral/')}>26 Amiral Bölüm (7/7)</a></li>
@@ -119,7 +133,7 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
 
     <div class="uaos-footer-bottom">
       <p class="uaos-copyright">
-        © 2024–2026 <strong>University Courses (UAOS)</strong> ·{' '}
+        © 2024–2026 <strong>ULUĞ</strong> (University Courses · UAOS) ·{' '}
         <a href="https://github.com/ARAT-DYNAMICS" target="_blank" rel="noopener noreferrer">Arat Dynamics</a>{' '}
         tarafından açık bilim için tasarlandı.
       </p>
@@ -264,6 +278,19 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
     line-height: 1.55;
     color: var(--sl-color-gray-2);
     max-width: 40ch;
+  }
+
+  .uaos-footer-epigraph {
+    margin: 0;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--sl-color-gray-3);
+  }
+
+  .uaos-footer-epigraph span {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--uaos-gold);
   }
 
   .uaos-status-row {

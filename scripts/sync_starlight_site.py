@@ -40,6 +40,7 @@ SRC_ARTWORKS = (
     "uaos_study_sanctuary.png",
     "uaos_constellation_nebula.png",
     "uaos_research_library.png",
+    "ulug-crest.svg",
 )
 
 PUBLIC_ASSETS = (
@@ -903,14 +904,14 @@ def sync_starlight_site() -> dict:
     )
     generated_files["index.mdx"] = (
         "---\n"
-        + 'title: "UAOS v5.5 — Evrensel Akademik İşletim Sistemi"\n'
+        + 'title: "ULUĞ — Açık Bilim Gözlemevi & Evrensel Akademik Sistem"\n'
         + f"description: {yaml_str(index_desc)}\n"
         + 'template: "splash"\n'
         + "hero:\n"
         + f"  tagline: {yaml_str(hero_tagline)}\n"
         + "  image:\n"
         + "    file: ../../assets/uaos_portal_hero_v6.png\n"
-        + "    alt: UAOS v5.5 Akademik Gözlemevi\n"
+        + "    alt: ULUĞ Açık Bilim Gözlemevi\n"
         + "  actions:\n"
         + "    - text: Keşfetmeye Başla\n"
         + "      link: genel-bakis/\n"
@@ -1019,12 +1020,13 @@ def sync_starlight_site() -> dict:
     generated_files["genel-bakis.md"] = (
         frontmatter(
             {
-                "title": "UAOS Mimarisi & 7 Kademe Protokolü",
-                "description": "University Courses (UAOS v5.5) akademik işletim sistemi mimarisi ve 00–06 müfredat standardı.",
+                "title": "ULUĞ Mimarisi & 7 Kademe Protokolü",
+                "description": "ULUĞ (UAOS v5.5) Açık Bilim Gözlemevi ve Evrensel Akademik Sistem mimarisi, 00–06 müfredat standardı.",
             }
         )
-        + "![UAOS Gözlemevi](../../assets/uaos_portal_hero_v6.png)\n\n"
-        + "**University Courses (UAOS v5.5)**, 21 tematik fakülte altındaki 374 akademik disiplini tek bir 7 kademeli dizin protokolünde birleştiren açık kaynak **Evrensel Akademik İşletim Sistemi**dir.\n\n"
+        + "![ULUĞ Açık Bilim Gözlemevi](../../assets/uaos_portal_hero_v6.png)\n\n"
+        + "> *“Dinler sis gibi dağılır, krallıklar yok olur; fakat âlimlerin eserleri ebediyen kalır.”* — **Uluğ Bey**\n\n"
+        + "**ULUĞ** (*Evrensel Akademik İşletim Sistemi · UAOS v5.5*), Semerkant Rasathanesi’nin bilimsel ölçüm ve tasnif geleneğinden ilham alarak 21 tematik fakülte altındaki 374 akademik disiplini tek bir 7 kademeli dizin protokolünde birleştiren açık kaynak **Açık Bilim Gözlemevi**dir.\n\n"
         + ":::tip[Tekil Çatı Prensibi]\n"
         + "Bir bilgisayar mühendisi biyoinformatiğe, bir hekim makine öğrenmesine veya bir hukukçu siber egemenliğe geçerken her bölümde aynı `00–06` hiyerarşisiyle karşılaşır.\n"
         + ":::\n\n"
@@ -1125,7 +1127,7 @@ def sync_starlight_site() -> dict:
         frontmatter(
             {
                 "title": "MIT Lisansı",
-                "description": "University Courses (UAOS v5.5) açık kaynak kullanım, çoğaltma ve dağıtım lisansı.",
+                "description": "ULUĞ (UAOS v5.5) açık kaynak kullanım, çoğaltma ve dağıtım lisansı.",
             }
         )
         + "Bu proje ve içerdiği tüm akademik materyaller **MIT Lisansı** altında açık kaynak olarak sunulmaktadır.\n\n"

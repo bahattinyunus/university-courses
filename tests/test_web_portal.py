@@ -37,6 +37,8 @@ class TestStarlightInfrastructure(unittest.TestCase):
             "site/src/components/Hero.astro",
             "site/src/components/Footer.astro",
             "site/src/components/UaosHome.astro",
+            "site/src/assets/ulug-crest.svg",
+            "site/public/favicon.svg",
             ".github/workflows/deploy-pages.yml",
         )
         for rel in required_files:
@@ -52,6 +54,8 @@ class TestStarlightInfrastructure(unittest.TestCase):
 
         config_text = (ROOT / "site" / "astro.config.mjs").read_text(encoding="utf-8")
         self.assertIn("@astrojs/starlight", config_text)
+        self.assertIn("title: 'ULUĞ'", config_text)
+        self.assertIn("ulug-crest.svg", config_text)
         self.assertIn("Footer: './src/components/Footer.astro'", config_text)
         self.assertIn("remarkMath", config_text)
         self.assertIn("rehypeKatex", config_text)
@@ -98,6 +102,11 @@ class TestStarlightArtworksAndSync(unittest.TestCase):
         footer_pub = ROOT / "site" / "public" / "assets" / "arat-dynamics-footer.svg"
         self.assertTrue(footer_src.is_file() and footer_pub.is_file())
         self.assertEqual(footer_src.read_bytes(), footer_pub.read_bytes())
+
+        crest_src = ROOT / "assets" / "ulug-crest.svg"
+        crest_dst = ROOT / "site" / "src" / "assets" / "ulug-crest.svg"
+        self.assertTrue(crest_src.is_file() and crest_dst.is_file())
+        self.assertEqual(crest_src.read_bytes(), crest_dst.read_bytes())
 
     def test_generated_starlight_content_counts_and_frontmatter(self):
         """Verify synced counts (21 faculties, 26 flagships, 156 modules, 50 monographs, 6 tracks)."""
