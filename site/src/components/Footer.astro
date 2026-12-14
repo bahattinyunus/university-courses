@@ -101,44 +101,20 @@ const u = (route: string) => `${baseUrl}${route.replace(/^\//, '')}`;
         </ul>
       </nav>
 
-      <!-- Column 4: Ecosystem -->
-      <div class="uaos-footer-col">
-        <h3 class="uaos-footer-heading">Ekosistem</h3>
+      <!-- Column 4: Resources (In-Site) -->
+      <nav class="uaos-footer-col" aria-label="Kaynaklar">
+        <h3 class="uaos-footer-heading">Kaynaklar</h3>
         <ul>
-          <li>
-            <a href="https://github.com/ARAT-DYNAMICS" target="_blank" rel="noopener noreferrer">
-              Arat Dynamics ↗
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/bahattinyunus" target="_blank" rel="noopener noreferrer">
-              Bahattin Yunus ÇETİN ↗
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://github.com/bahattinyunus/university-courses"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub Deposu ↗
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://github.com/bahattinyunus/university-courses/blob/main/LICENSE"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              MIT Lisansı ↗
-            </a>
-          </li>
+          <li><a href={u('disiplinler/')}>374 Disiplin Kataloğu</a></li>
+          <li><a href={u('ders-sablonu/')}>Ders Modülü Şablonu</a></li>
+          <li><a href={u('katki-rehberi/')}>Katkı Rehberi</a></li>
+          <li><a href={u('lisans/')}>MIT Lisansı</a></li>
         </ul>
 
         <button id="uaos-back-to-top" class="uaos-top-btn" type="button">
           <span aria-hidden="true">↑</span> Yukarı Çık
         </button>
-      </div>
+      </nav>
     </div>
 
     <div class="uaos-footer-bottom">

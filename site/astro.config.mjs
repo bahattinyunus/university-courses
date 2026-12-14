@@ -66,6 +66,8 @@ export default defineConfig({
             { label: 'UAOS Mimarisi & 7 Kademe', slug: 'genel-bakis' },
             { label: '374 Disiplin Kataloğu', slug: 'disiplinler' },
             { label: '16 Zihinsel Model & Panteon', slug: 'zihinsel-modeller' },
+            { label: 'Ders Modülü Şablonu', slug: 'ders-sablonu' },
+            { label: 'Katkı Rehberi', slug: 'katki-rehberi' },
           ],
         },
         {

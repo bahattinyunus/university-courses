@@ -53,6 +53,37 @@ CONTAINER_PALETTE = [
     "#22d3ee", "#c084fc", "#facc15", "#818cf8", "#fb7185", "#a3e635", "#94a3b8",
 ]
 
+TIER_STUDY_GUIDE = {
+    "00": (
+        "Temel kavramlar, matematiksel ve kavramsal dil ile disiplinin epistemolojik çerçevesi",
+        "Kavram haritası ve temel terminoloji hakimiyeti",
+    ),
+    "01": (
+        "Giriş düzeyi çekirdek ilkeler, kurucu teoriler ve başlangıç problemleri",
+        "Temel problem çözme ve literatüre giriş becerisi",
+    ),
+    "02": (
+        "Orta düzey sistem analizi, çekirdek yöntemler ve yapısal modeller",
+        "Disiplinin ana araç setiyle bağımsız çözüm üretme",
+    ),
+    "03": (
+        "İleri uzmanlık alanları, derin kuramsal çerçeveler ve optimizasyon",
+        "Karmaşık vakalarda ileri analiz ve mimari tasarım",
+    ),
+    "04": (
+        "Uygulamalı laboratuvarlar, gerçek dünya projeleri, vaka analizleri ve prototipleme",
+        "Uçtan uca doğrulanmış uygulama ve proje portföyü",
+    ),
+    "05": (
+        "Güncel araştırma sınırları, makale sentezi, açık problemler ve metodoloji",
+        "Özgün araştırma önerisi ve teknik monograf sentezi",
+    ),
+    "06": (
+        "Bitirme tezi, disiplinlerarası sentez, standartlar ve mesleki ustalık",
+        "Savunulabilir kapsamlı sentez çalışması ve referans rehber",
+    ),
+}
+
 POLYMATH_TRACKS = [
     {
         "id": "track-ai-cognitive",
@@ -671,16 +702,37 @@ def sanitize_markdown_body(
             if resolved is None:
                 return match.group(0)
 
+            while resolved.startswith("../"):
+                resolved = resolved[3:]
+            resolved = resolved.strip("/")
+
             if bang == "!":
                 return f"![{label}]({RAW_BASE_URL}/{resolved}{title_suffix})"
 
-            target_route = route_by_rel_path.get(resolved)
-            if target_route:
-                return f"[{label}]({rel_route(current_route, target_route)}{anchor}{title_suffix})"
+            def _format_route(raw_route: str) -> str:
+                if "#" in raw_route:
+                    base_r, route_frag = raw_route.split("#", 1)
+                    final_anchor = anchor if anchor else f"#{route_frag}"
+                else:
+                    base_r = raw_route
+                    final_anchor = anchor
+                return f"[{label}]({rel_route(current_route, base_r)}{final_anchor}{title_suffix})"
 
-            is_dir = href_only.endswith("/") or resolved.endswith(tuple(CANONICAL_CONTAINERS)) or not posixpath.splitext(resolved)[1]
-            blob_or_tree = "tree" if is_dir else "blob"
-            return f"[{label}]({REPO_URL}/{blob_or_tree}/main/{resolved}{anchor}{title_suffix})"
+            target_route = route_by_rel_path.get(resolved)
+            if target_route is not None:
+                return _format_route(target_route)
+
+            parent = resolved
+            while parent and "/" in parent:
+                parent = posixpath.dirname(parent)
+                for cand in (parent, f"{parent}/README.md", f"{parent}/readme.md"):
+                    if cand in route_by_rel_path:
+                        return _format_route(route_by_rel_path[cand])
+
+            clean_label = label.strip()
+            if not clean_label:
+                return match.group(0)
+            return f"**{clean_label}**"
 
         # Split around backticks so code snippets inside backticks remain untouched
         parts = re.split(r"(`[^`]+`)", line)
@@ -737,14 +789,24 @@ def sync_starlight_site() -> dict:
     discipline_by_slug = {d["slug"]: d for d in disciplines}
 
     # Precompute deterministic Starlight routes & slugs for internal cross-linking
-    route_by_rel_path = {}
+    route_by_rel_path = {
+        "readme.md": "",
+        "README.md": "",
+        "README.en.md": "",
+        "SUMMARY.md": "disiplinler",
+        "templates/COURSE_TEMPLATE.md": "ders-sablonu",
+        "CONTRIBUTING.md": "katki-rehberi",
+        "LICENSE": "lisans",
+    }
     faculty_slug_by_key = {}
     used_fac_slugs = {"index"}
     for c in containers:
         f_slug = allocate_slug(c["title"], used_fac_slugs, fallback=c["key"])
         faculty_slug_by_key[c["key"]] = f_slug
-        route_by_rel_path[f"{c['key']}/README.md"] = f"fakulteler/{f_slug}"
-        route_by_rel_path[f"{c['key']}/readme.md"] = f"fakulteler/{f_slug}"
+        f_target = f"fakulteler/{f_slug}"
+        route_by_rel_path[c["key"]] = f_target
+        route_by_rel_path[f"{c['key']}/README.md"] = f_target
+        route_by_rel_path[f"{c['key']}/readme.md"] = f_target
 
     flagships = sorted([d for d in disciplines if d["is_full_tier"]], key=lambda d: (d["container"], d["slug"]))
     flagship_slug_by_dept = {}
@@ -782,8 +844,34 @@ def sync_starlight_site() -> dict:
     for d in sorted(disciplines, key=lambda x: (x["container"], x["slug"])):
         b_slug = allocate_slug(d["slug"], used_bolum_slugs, fallback="bolum")
         bolum_slug_by_key[(d["container"], d["slug"])] = b_slug
+        b_target = f"bolumler/{b_slug}"
+        dept_target = f"amiral/{flagship_slug_by_dept[d['slug']]}" if d["slug"] in flagship_slug_by_dept else b_target
+        dept_dir = f"{d['container']}/{d['slug']}"
+        route_by_rel_path[dept_dir] = dept_target
+        route_by_rel_path[f"{dept_dir}/README.md"] = dept_target
+        route_by_rel_path[f"{dept_dir}/readme.md"] = dept_target
         if d["readme_path"] and d["readme_path"] not in route_by_rel_path:
-            route_by_rel_path[d["readme_path"]] = f"bolumler/{b_slug}"
+            route_by_rel_path[d["readme_path"]] = b_target
+        for t in d.get("tiers", []):
+            t_code = str(t.get("code", ""))[:2]
+            t_path = (t.get("path") or "").strip("/")
+            if t_path and t_code:
+                tier_target = f"{b_target}#kademe-{t_code}"
+                route_by_rel_path[t_path] = tier_target
+                route_by_rel_path[f"{t_path}/README.md"] = tier_target
+                route_by_rel_path[f"{t_path}/readme.md"] = tier_target
+
+    fac_mods_by_container_tier = {}
+    fac_mods_by_container = {}
+    for cm in course_modules:
+        t_code = str(cm.get("tier", ""))[:2]
+        fac_mods_by_container.setdefault(cm["container"], []).append(cm)
+        if t_code:
+            fac_mods_by_container_tier.setdefault((cm["container"], t_code), []).append(cm)
+
+    fac_monos_by_container = {}
+    for m in monographs:
+        fac_monos_by_container.setdefault(m["container"], []).append(m)
 
     def _dept_link(d_obj: dict, from_route: str) -> str:
         if d_obj["slug"] in flagship_slug_by_dept:
@@ -834,9 +922,9 @@ def sync_starlight_site() -> dict:
         + "    - text: 50 Araştırma Monografı\n"
         + "      link: monograflar/\n"
         + "      icon: open-book\n"
-        + "    - text: GitHub Deposu\n"
-        + f"      link: {REPO_URL}\n"
-        + "      icon: external\n"
+        + "    - text: 6 Polimatik Rota\n"
+        + "      link: rotalar/\n"
+        + "      icon: rocket\n"
         + "      variant: minimal\n"
         + "---\n\n"
         + "import UaosHome from '../../components/UaosHome.astro';\n\n"
@@ -1007,6 +1095,45 @@ def sync_starlight_site() -> dict:
         mm_lines.append(f"> {q['quote']}\n>\n> — **{q['author']}**\n\n")
     generated_files["zihinsel-modeller.md"] = "".join(mm_lines)
 
+    # 4b. Ek Portal Rehberleri (`ders-sablonu.md`, `katki-rehberi.md`, `lisans.md`)
+    raw_tmpl = _read_source_md("templates/COURSE_TEMPLATE.md")
+    sanitized_tmpl = sanitize_markdown_body(raw_tmpl, "templates/COURSE_TEMPLATE.md", "ders-sablonu", route_by_rel_path) if raw_tmpl else ""
+    generated_files["ders-sablonu.md"] = (
+        frontmatter(
+            {
+                "title": "Ders Modülü Şablonu",
+                "description": "UAOS v5.5 standart ders modülü yazım, matematiksel modelleme ve yapılandırma şablonu.",
+            }
+        )
+        + sanitized_tmpl
+    )
+
+    raw_contrib = _read_source_md("CONTRIBUTING.md")
+    sanitized_contrib = sanitize_markdown_body(raw_contrib, "CONTRIBUTING.md", "katki-rehberi", route_by_rel_path) if raw_contrib else ""
+    generated_files["katki-rehberi.md"] = (
+        frontmatter(
+            {
+                "title": "Katkı Rehberi",
+                "description": "UAOS v5.5 açık kaynak müfredatına yeni ders modülü, araştırma monografı ve bölüm ekleme rehberi.",
+            }
+        )
+        + sanitized_contrib
+    )
+
+    raw_license = _read_source_md("LICENSE").strip()
+    generated_files["lisans.md"] = (
+        frontmatter(
+            {
+                "title": "MIT Lisansı",
+                "description": "University Courses (UAOS v5.5) açık kaynak kullanım, çoğaltma ve dağıtım lisansı.",
+            }
+        )
+        + "Bu proje ve içerdiği tüm akademik materyaller **MIT Lisansı** altında açık kaynak olarak sunulmaktadır.\n\n"
+        + "```text\n"
+        + raw_license
+        + "\n```\n"
+    )
+
     # 5. Polimatik Rotalar (`rotalar/index.md` + 6 tracks)
     track_idx_lines = [
         frontmatter(
@@ -1137,9 +1264,10 @@ def sync_starlight_site() -> dict:
             f"description: {yaml_str(d['container_title'] + ' — 7/7 Tam Müfredatlı Amiral Bölüm')}\n"
             f"sidebar:\n  order: {a_idx}\n---\n\n"
         )
+        b_route = f"bolumler/{bolum_slug_by_key[(d['container'], d['slug'])]}"
         nav_box = (
             f"**Fakülte:** [{d['container_title']}]({rel_route(a_route, f_route)}) · "
-            f"**GitHub:** [Kaynak Dizin]({REPO_URL}/tree/main/{d['container']}/{d['slug']})\n\n"
+            f"**7 Kademe Görünümü:** [Bölüm Kademe Rehberi]({rel_route(a_route, b_route)})\n\n"
         )
         extra = ""
         if mod_links:
@@ -1175,10 +1303,17 @@ def sync_starlight_site() -> dict:
             f"description: {yaml_str(cm['container_title'] + ' / ' + cm['discipline_name'] + ' — ' + cm['tier_label'])}\n"
             f"sidebar:\n  order: {idx_m}\n---\n\n"
         )
+        b_route_m = f"bolumler/{bolum_slug_by_key[(cm['container'], cm['discipline_slug'])]}"
+        dept_target_m = (
+            f"amiral/{flagship_slug_by_dept[cm['discipline_slug']]}"
+            if cm["discipline_slug"] in flagship_slug_by_dept
+            else b_route_m
+        )
         meta_bar = (
             f"**Fakülte:** [{cm['container_title']}]({rel_route(m_route, f_route)}) · "
-            f"**Disiplin:** {cm['discipline_name']} · **Kademe:** `{cm['tier']}` · "
-            f"**Okuma:** ~{cm['read_min']} dk · [GitHub Kaynak]({REPO_URL}/blob/main/{cm['path']})\n\n---\n\n"
+            f"**Disiplin:** [{cm['discipline_name']}]({rel_route(m_route, dept_target_m)}) · "
+            f"**Kademe:** `{cm['tier']}` · "
+            f"**Okuma:** ~{cm['read_min']} dk\n\n---\n\n"
         )
         generated_files[f"moduller/{m_slug}.md"] = m_fm + meta_bar + sanitized_mod
     generated_files["moduller/index.md"] = "".join(mod_idx_lines)
@@ -1210,10 +1345,17 @@ def sync_starlight_site() -> dict:
             f"description: {yaml_str(m['container_title'] + ' / ' + m['discipline_name'] + ' araştırma monografı')}\n"
             f"sidebar:\n  order: {idx_n}\n---\n\n"
         )
+        b_route_n = f"bolumler/{bolum_slug_by_key[(m['container'], m['discipline_slug'])]}"
+        dept_target_n = (
+            f"amiral/{flagship_slug_by_dept[m['discipline_slug']]}"
+            if m["discipline_slug"] in flagship_slug_by_dept
+            else b_route_n
+        )
         meta_bar = (
             f"**Fakülte:** [{m['container_title']}]({rel_route(n_route, f_route)}) · "
-            f"**Disiplin:** {m['discipline_name']} · **Odak:** {tags_str} · "
-            f"**Okuma:** ~{m['read_min']} dk · [GitHub Kaynak]({REPO_URL}/blob/main/{m['path']})\n\n---\n\n"
+            f"**Disiplin:** [{m['discipline_name']}]({rel_route(n_route, dept_target_n)}) · "
+            f"**Odak:** {tags_str} · "
+            f"**Okuma:** ~{m['read_min']} dk\n\n---\n\n"
         )
         generated_files[f"monograflar/{n_slug}.md"] = n_fm + meta_bar + sanitized_mono
     generated_files["monograflar/index.md"] = "".join(mono_idx_lines)
@@ -1251,16 +1393,22 @@ def sync_starlight_site() -> dict:
         b_fm = frontmatter(
             {
                 "title": d["name"],
-                "description": f"{d['container_title']} — {d['name']} bölümü: 7 kademeli müfredat",
+                "description": f"{d['container_title']} — {d['name']} bölümü: 7 kademeli çalışma rehberi ve müfredat",
             }
         )
         meta = (
             f"**Fakülte:** [{d['container_title']}]({rel_route(b_route, f_route)}) · "
             f"**Kademe:** `{d['tier_count']}/7` · "
             f"**Ders Modülü:** `{d['course_module_count']}` · "
-            f"**Monograf:** `{len(d['research_papers'])}` · "
-            f"[GitHub Kaynak]({REPO_URL}/tree/main/{d['container']}/{d['slug']})\n\n"
+            f"**Monograf:** `{len(d['research_papers'])}`\n\n"
         )
+        intro_parts = []
+        if c_obj.get("summary"):
+            intro_parts.append(f"{c_obj['summary']}\n\n")
+        if c_obj.get("quote"):
+            intro_parts.append(f"> {c_obj['quote']}\n\n")
+        intro_md = "".join(intro_parts)
+
         aside = ""
         if d["slug"] in flagship_slug_by_dept:
             a_link = rel_route(b_route, "amiral/" + flagship_slug_by_dept[d["slug"]])
@@ -1277,30 +1425,78 @@ def sync_starlight_site() -> dict:
                 tiers_by_code.setdefault(code, []).append(t)
 
         table_lines = [
-            "## 7 Kademeli Müfredat\n\n",
-            "| Kademe | Akademik Rol | İçerik | Kaynak |\n",
+            "## 7 Kademeli Müfredat Özeti\n\n",
+            "| Kademe | Akademik Rol | Bölüm İçeriği | Çalışma Rehberi |\n",
             "| :--- | :--- | :--- | :--- |\n",
         ]
+        detail_lines = ["\n## Kademe Bazlı Çalışma Rehberi\n\n"]
+        tmpl_link = rel_route(b_route, "ders-sablonu")
+        contrib_link = rel_route(b_route, "katki-rehberi")
+
         for code in sorted(TIER_NAMES.keys()):
             role = TIER_NAMES[code]
             matching = tiers_by_code.get(code, [])
             content_links = []
-            tier_path = ""
             for t in matching:
-                if not tier_path and t.get("path"):
-                    tier_path = t["path"]
                 for f in t.get("files", []):
                     fname = f.get("filename", "")
                     if fname.endswith(".md") and fname.lower() != "readme.md":
-                        f_title = (f.get("title") or fname).replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
+                        raw_t = f.get("title") or fname
+                        f_title = raw_t.replace("|", " ").replace("[", "(").replace("]", ")")
                         target_r = route_by_rel_path.get(f.get("path", ""))
                         if target_r:
                             content_links.append(f"[{f_title}]({rel_route(b_route, target_r)})")
-                        else:
-                            content_links.append(f"[{f_title}]({REPO_URL}/blob/main/{f.get('path', '')})")
-            content_cell = ", ".join(content_links) if content_links else "—"
-            src_cell = f"[Klasör →]({REPO_URL}/tree/main/{tier_path})" if tier_path else "—"
-            table_lines.append(f"| `{code}` | {role} | {content_cell} | {src_cell} |\n")
+
+            content_cell = ", ".join(content_links) if content_links else "Fakülte Rehberi"
+            guide_anchor = f"#kademe-{code}"
+            table_lines.append(f"| `{code}` | {role} | {content_cell} | [Kademe {code} →]({guide_anchor}) |\n")
+
+            guide_desc, guide_out = TIER_STUDY_GUIDE.get(
+                code,
+                ("Temel ilke ve uygulamalı çalışma hattı", "Bütüncül kavram ve problem çözme becerisi"),
+            )
+            detail_lines.append(f'<a id="kademe-{code}"></a>\n\n')
+            detail_lines.append(f"### Kademe {code} — {role}\n\n")
+            detail_lines.append(
+                f"**Kapsam:** **{d['name']}** (*{c_obj['title']}*) kapsamında {guide_desc.lower()}.\n\n"
+                f"**Beklenen Çıktı:** {guide_out}.\n\n"
+            )
+            if content_links:
+                detail_lines.append("**Bölüm Modülleri & Monograflar:**\n\n")
+                for cl in content_links:
+                    detail_lines.append(f"- {cl}\n")
+                detail_lines.append("\n")
+            else:
+                rec_mods = [
+                    cm for cm in fac_mods_by_container_tier.get((d["container"], code), [])
+                    if cm["discipline_slug"] != d["slug"]
+                ][:2]
+                if not rec_mods:
+                    rec_mods = [
+                        cm for cm in fac_mods_by_container.get(d["container"], [])
+                        if cm["discipline_slug"] != d["slug"]
+                    ][:2]
+                rec_monos = [
+                    m for m in fac_monos_by_container.get(d["container"], [])
+                    if m["discipline_slug"] != d["slug"]
+                ][:2]
+                if rec_mods or rec_monos:
+                    detail_lines.append(f"**{c_obj['title']} Çerçevesinde İlgili Modüller & Monograflar:**\n\n")
+                    for cm in rec_mods:
+                        cm_r = "moduller/" + module_slug_by_id[cm["id"]]
+                        detail_lines.append(
+                            f"- [{cm['title']}]({rel_route(b_route, cm_r)}) — *{cm['discipline_name']}* (~{cm['read_min']} dk)\n"
+                        )
+                    for m in rec_monos:
+                        m_r = "monograflar/" + mono_slug_by_id[m["id"]]
+                        detail_lines.append(
+                            f"- [{m['title']}]({rel_route(b_route, m_r)}) — *{m['discipline_name']}* Monografı (~{m['read_min']} dk)\n"
+                        )
+                    detail_lines.append("\n")
+                detail_lines.append(
+                    f"Bu kademeye yeni içerik eklemek için [Ders Modülü Şablonu]({tmpl_link}) "
+                    f"ve [Katkı Rehberi]({contrib_link}) sayfalarından yararlanabilirsiniz.\n\n"
+                )
 
         member_tracks = [t for t in tracks if d["slug"] in t["slugs"]]
         tracks_md = ""
@@ -1323,7 +1519,7 @@ def sync_starlight_site() -> dict:
             siblings_md = f"\n## Aynı Fakültedeki Bölümler ({c_obj['title']})\n\n{sib_links}\n"
 
         generated_files[f"bolumler/{b_slug}.md"] = (
-            b_fm + meta + aside + "".join(table_lines) + tracks_md + siblings_md
+            b_fm + meta + intro_md + aside + "".join(table_lines) + "".join(detail_lines) + tracks_md + siblings_md
         )
 
     os.makedirs(SITE_DOCS_DIR, exist_ok=True)

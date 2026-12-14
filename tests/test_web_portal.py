@@ -101,7 +101,15 @@ class TestStarlightArtworksAndSync(unittest.TestCase):
 
     def test_generated_starlight_content_counts_and_frontmatter(self):
         """Verify synced counts (21 faculties, 26 flagships, 156 modules, 50 monographs, 6 tracks)."""
-        for top in ("index.mdx", "genel-bakis.md", "disiplinler.md", "zihinsel-modeller.md"):
+        for top in (
+            "index.mdx",
+            "genel-bakis.md",
+            "disiplinler.md",
+            "zihinsel-modeller.md",
+            "ders-sablonu.md",
+            "katki-rehberi.md",
+            "lisans.md",
+        ):
             self.assertTrue((self.docs_dir / top).is_file(), f"Missing synced page: {top}")
 
         def count_pages(subdir: str) -> int:
@@ -137,6 +145,27 @@ class TestStarlightArtworksAndSync(unittest.TestCase):
                 f"Generated Starlight page missing frontmatter: {md_file.relative_to(ROOT)}",
             )
             self.assertIn("title:", txt[:400])
+
+    def test_no_github_content_redirects(self):
+        """Ensure zero generated docs redirect to github.com/tree or /blob and dept pages have 7 tier guides."""
+        forbidden = (
+            "github.com/bahattinyunus/university-courses/tree/",
+            "github.com/bahattinyunus/university-courses/blob/",
+        )
+        for doc_file in list(self.docs_dir.rglob("*.md")) + list(self.docs_dir.rglob("*.mdx")):
+            txt = doc_file.read_text(encoding="utf-8")
+            for pat in forbidden:
+                self.assertNotIn(
+                    pat,
+                    txt,
+                    f"Unexpected GitHub content redirect ({pat}) in {doc_file.relative_to(ROOT)}",
+                )
+
+        sample_dept = self.docs_dir / "bolumler" / "adli-bilisim-muhendisligi.md"
+        self.assertTrue(sample_dept.is_file(), "Missing sample department page adli-bilisim-muhendisligi.md")
+        dept_txt = sample_dept.read_text(encoding="utf-8")
+        for code in ("00", "01", "02", "03", "04", "05", "06"):
+            self.assertIn(f'id="kademe-{code}"', dept_txt)
 
 
 if __name__ == "__main__":
