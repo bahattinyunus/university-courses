@@ -55,7 +55,19 @@ class TestQuartzInfrastructure(unittest.TestCase):
         cfg = (ROOT / "site" / "quartz.config.ts").read_text(encoding="utf-8")
         self.assertIn('pageTitle: "ULUĞ"', cfg)
         self.assertIn('locale: "tr-TR"', cfg)
+        self.assertIn("Newsreader", cfg)
         self.assertIn("bahattinyunus.github.io/university-courses", cfg)
+
+        topnav = (ROOT / "site" / "quartz" / "components" / "UlugTopNav.tsx").read_text(encoding="utf-8")
+        self.assertIn("data-ulug-toggle-theme", topnav)
+
+        home_hero = (ROOT / "site" / "quartz" / "components" / "UlugHomeHero.tsx").read_text(encoding="utf-8")
+        self.assertIn("ulug-cat-rail", home_hero)
+        self.assertIn("data-ulug-hero-jump", home_hero)
+
+        footer = (ROOT / "site" / "quartz" / "components" / "Footer.tsx").read_text(encoding="utf-8")
+        self.assertIn("Arat Dynamics", footer)
+        self.assertIn("ulug-footer", footer)
 
         layout = (ROOT / "site" / "quartz.layout.ts").read_text(encoding="utf-8")
         self.assertIn("Component.Graph(", layout)

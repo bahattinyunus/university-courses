@@ -1,23 +1,124 @@
 @use "./base.scss";
 
-// ULUĞ (UAOS v5.5) Desktop Grid Breathing Room & Typographic Polish
-@media (min-width: 1200px) {
+// 1. Remove dead $topSpacing whitespace above header & align desktop sidebars
+.page > #quartz-body > .center > .page-header {
+  margin-top: 0.9rem !important;
+}
+
+@media all and (min-width: 1200px) {
+  .page > #quartz-body .sidebar {
+    padding-top: 1.15rem !important;
+  }
+}
+
+// 2. Full-Bleed Architectural Observatory Canvas for Homepage (`index`)
+body[data-slug="index"] {
   .page {
-    max-width: 1620px;
+    max-width: 1380px;
+    padding: 0 1.5rem;
+
+    @media all and (max-width: 800px) {
+      padding: 0 0.85rem;
+    }
 
     & > #quartz-body {
-      grid-template-columns: 280px minmax(0, 1fr) 280px;
-      column-gap: 1.5rem;
+      display: block !important;
+
+      & .sidebar.left,
+      & .sidebar.right {
+        position: static !important;
+        height: 0 !important;
+        min-height: 0 !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        overflow: visible !important;
+        border: none !important;
+        pointer-events: none;
+      }
+
+      // Hide sidebar UI widgets on homepage while leaving fixed Search & Global Graph modals active
+      & .sidebar.left > *:not(.flex-component),
+      & .sidebar.left .flex-component > *:not(.search),
+      & .sidebar.left .search > .search-button,
+      & .sidebar.right > *:not(.graph),
+      & .sidebar.right .graph > h3,
+      & .sidebar.right .graph > .graph-outer {
+        display: none !important;
+      }
+
+      & .sidebar.left .flex-component,
+      & .sidebar.left .search,
+      & .sidebar.right .graph {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: 0 !important;
+        min-height: 0 !important;
+        pointer-events: auto;
+      }
+
+      & > .center > hr {
+        display: none !important;
+      }
+
+      // Style markdown directory below HomeHero as a calm Knowledge Graph Index colophon
+      & > .center > article {
+        margin-top: 1rem;
+        padding: 1.35rem 1.65rem;
+        border: 1px solid var(--lightgray);
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--lightgray) 20%, var(--light));
+        font-size: 0.86rem;
+
+        & h2 {
+          font-family: var(--titleFont);
+          font-size: 1.25rem;
+          margin-top: 0;
+        }
+
+        & h3 {
+          font-size: 0.92rem;
+          margin-top: 1.1rem;
+        }
+      }
     }
   }
 }
 
+// 3. Inner Knowledge Vault Reading Canvas (`body:not([data-slug="index"])`)
+@media all and (min-width: 1200px) {
+  body:not([data-slug="index"]) .page {
+    max-width: 1600px;
+
+    & > #quartz-body {
+      grid-template-columns: 270px minmax(0, 1fr) 270px;
+      column-gap: 1.75rem;
+
+      // UlugTopNav renders unified brand + theme toggle at the top
+      & .sidebar.left .page-title,
+      & .sidebar.left .darkmode {
+        display: none !important;
+      }
+    }
+  }
+}
+
+body:not([data-slug="index"]) article h1,
+body:not([data-slug="index"]) .article-title {
+  font-family: var(--titleFont);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+}
+
+// 4. Shared Academic Reading Polish
 article blockquote.callout {
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 article pre {
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--lightgray);
 }
 
@@ -26,11 +127,11 @@ html {
 }
 
 article [id] {
-  scroll-margin-top: 2rem;
+  scroll-margin-top: 4.5rem;
 }
 
 article img {
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--lightgray);
   aspect-ratio: 16 / 9;
   width: 100%;
@@ -44,8 +145,8 @@ article table {
 }
 
 article th {
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 

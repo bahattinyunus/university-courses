@@ -26,18 +26,36 @@ export default (() => {
       quotes,
     } = ULUG_DATA
 
+    const leadQuote = quotes[0]
+    const secondaryQuotes = quotes.slice(1, 4)
+
     return (
       <div class="ulug-home-shell" data-ulug-home="">
-        {/* 1. Executive 2-Column Hero */}
+        {/* 1. Cinematic Observatory Hero */}
         <section class="ulug-hero" aria-label="ULUĞ Açık Bilim Gözlemevi">
+          <svg
+            class="ulug-astrolabe-bg"
+            viewBox="0 0 240 240"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="120" cy="120" r="110" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+            <circle cx="120" cy="120" r="82" stroke="currentColor" stroke-width="1" />
+            <ellipse cx="120" cy="120" rx="108" ry="44" transform="rotate(-24 120 120)" stroke="currentColor" stroke-width="1" />
+            <ellipse cx="120" cy="120" rx="108" ry="44" transform="rotate(24 120 120)" stroke="currentColor" stroke-width="1" />
+            <line x1="10" y1="120" x2="230" y2="120" stroke="currentColor" stroke-width="0.8" />
+            <line x1="120" y1="10" x2="120" y2="230" stroke="currentColor" stroke-width="0.8" />
+          </svg>
+
           <div class="ulug-hero-copy">
             <span class="ulug-pill">
               <span class="ulug-pill-dot" aria-hidden="true" />
-              <span>UAOS v5.5 · Semerkant Rasathanesi Açık Bilim Ağı</span>
+              <span>UAOS v5.5 · SEMERKANT RASATHANESİ AÇIK BİLİM AĞI</span>
             </span>
 
             <h1 class="ulug-hero-title">
-              <span class="ulug-hero-gradient">ULUĞ</span> — Evrensel Akademik İşletim Sistemi
+              İnsanlık bilgisinin{" "}
+              <span class="ulug-hero-italic">evrensel atlası.</span>
             </h1>
 
             <p class="ulug-hero-lead">
@@ -45,12 +63,40 @@ export default (() => {
               <strong>{stats.faculties} tematik fakülte</strong> ve{" "}
               <strong>{stats.disciplines} akademik disiplini</strong> standart{" "}
               <code>00–06</code> müfredat protokolü ve çift yönlü{" "}
-              <strong>Bilgi Grafiği</strong> içinde birleştiren açık bilim kütüphanesi.
+              <strong>Bilgi Grafiği</strong> içinde birleştiren açık bilim gözlemevi.
             </p>
+
+            {/* Quick-Jump Command Bar */}
+            <div class="ulug-jump-box">
+              <div class="ulug-jump-input-wrap">
+                <svg
+                  class="ulug-jump-icon"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="20" y1="20" x2="16.2" y2="16.2" />
+                </svg>
+                <input
+                  type="search"
+                  class="ulug-jump-input"
+                  data-ulug-hero-jump=""
+                  placeholder="Bölüm, fakülte, rota veya kod lab ara (örn: kuantum, astrofizik, SQL)..."
+                  aria-label="Hızlı bölüm ve içerik atlama çubuğu"
+                />
+                <kbd class="ulug-jump-kbd">ENTER</kbd>
+              </div>
+              <div class="ulug-jump-results" data-ulug-hero-results="" hidden />
+            </div>
 
             <div class="ulug-hero-actions">
               <a class="ulug-btn ulug-btn-primary" href="#ulug-catalog">
-                <span>{stats.disciplines} Bölümü Keşfet</span>
+                <span>{stats.disciplines} Bölümü İncele</span>
               </a>
 
               <button
@@ -66,7 +112,7 @@ export default (() => {
                 class="ulug-btn ulug-btn-ghost"
                 data-ulug-open-search=""
               >
-                <span>Hızlı Arama (Ctrl K)</span>
+                <span>Tam Metin Ara (Ctrl K)</span>
               </button>
             </div>
           </div>
@@ -86,7 +132,7 @@ export default (() => {
           </figure>
         </section>
 
-        {/* 2. 6-Column Telemetry Strip */}
+        {/* 2. 6-Column Archival Telemetry Ledger */}
         <section class="ulug-kpi-strip" aria-label="Akademik Kapsam Göstergeleri">
           <a class="ulug-kpi-cell" href="#ulug-pillars">
             <span class="ulug-kpi-value">{stats.pillars}</span>
@@ -126,7 +172,7 @@ export default (() => {
           </a>
         </section>
 
-        {/* 3. Interactive 5 Academic Pillars Bento Grid */}
+        {/* 3. Asymmetric 5 Academic Pillars Bento (`2 + 3`) */}
         <section class="ulug-section" id="ulug-pillars">
           <div class="ulug-section-head">
             <div>
@@ -134,11 +180,11 @@ export default (() => {
               <h2 class="ulug-section-title">5 Üst Bilim Alanı</h2>
             </div>
             <p class="ulug-section-sub">
-              Beş makro çatı altında tasnif edilmiş {stats.faculties} fakülteyi doğrudan filtreleyin.
+              Beş makro çatı altında gruplanmış {stats.faculties} fakülteden dilediğinizi kataloğa sabitleyin.
             </p>
           </div>
 
-          <div class="ulug-pillars-grid">
+          <div class="ulug-pillars-bento">
             {pillars.map((p) => (
               <article class="ulug-pillar-card">
                 <div>
@@ -153,8 +199,8 @@ export default (() => {
                 </div>
 
                 <div class="ulug-pillar-tags">
-                  <span class="ulug-mini-chip">{p.flagship_count} Amiral</span>
-                  <span class="ulug-mini-chip">{p.module_count} Modül</span>
+                  <span class="ulug-mini-chip">{p.flagship_count} Amiral (7/7)</span>
+                  <span class="ulug-mini-chip">{p.module_count} Ders Modülü</span>
                   <span class="ulug-mini-chip">{p.monograph_count} Monograf</span>
                 </div>
 
@@ -164,7 +210,7 @@ export default (() => {
                     class="ulug-inline-btn"
                     data-ulug-select-pillar={p.id}
                   >
-                    Katalogda Filtrele
+                    Katalogda İncele
                   </button>
                   <a
                     class="ulug-inline-link internal"
@@ -178,11 +224,11 @@ export default (() => {
           </div>
         </section>
 
-        {/* 4. Docusaurus-Style Faceted Live Classifier (21 Faculties & 374 Depts) */}
+        {/* 4. Master-Detail Observatory Catalog (`21 Faculties & 374 Depts`) */}
         <section class="ulug-section" id="ulug-catalog">
           <div class="ulug-section-head">
             <div>
-              <div class="ulug-section-kicker">Canlı Disiplin Sınıflandırıcısı</div>
+              <div class="ulug-section-kicker">İnteraktif Gözlemevi Kataloğu</div>
               <h2 class="ulug-section-title">
                 {stats.faculties} Fakülte &amp; {stats.disciplines} Akademik Bölüm
               </h2>
@@ -212,7 +258,7 @@ export default (() => {
                   type="search"
                   class="ulug-search-input"
                   data-ulug-search=""
-                  placeholder="Bölüm veya fakülte ara (örn: astrofizik, kuantum, hukuk, tıp)..."
+                  placeholder="Tüm 374 bölümde anında süz (örn: yapay zeka, kuantum, anayasa, genetik)..."
                   aria-label="Fakülte ve bölüm filtrele"
                 />
                 <button
@@ -233,15 +279,6 @@ export default (() => {
                 aria-pressed="false"
               >
                 Yalnızca Amiral (7/7)
-              </button>
-
-              <button
-                type="button"
-                class="ulug-filter-btn"
-                data-ulug-expand-all=""
-                aria-pressed="false"
-              >
-                Tüm Bölümleri Göster
               </button>
             </div>
 
@@ -269,73 +306,164 @@ export default (() => {
             </div>
           </div>
 
-          <div class="ulug-faculty-grid">
-            {faculties.map((f) => {
-              const hiddenOverflow = Math.max(0, f.disciplines.length - 8)
-              return (
+          <div class="ulug-cat-shell" data-ulug-catalog-shell="">
+            <div class="ulug-cat-rail-col">
+              <select
+                class="ulug-mobile-fac-select"
+                data-ulug-mobile-select=""
+                aria-label="Fakülte seçin"
+              >
+                {faculties.map((f) => (
+                  <option value={f.key}>
+                    {f.title} ({f.dept_count} Bölüm)
+                  </option>
+                ))}
+              </select>
+
+              <div class="ulug-cat-rail" role="tablist" aria-label="Fakülte Listesi">
+                {faculties.map((f, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class={`ulug-rail-btn${idx === 0 ? " is-active" : ""}`}
+                    data-ulug-rail-btn={f.key}
+                    data-pillar={f.pillar_id}
+                    data-flagships={String(f.flagship_count)}
+                    aria-selected={idx === 0 ? "true" : "false"}
+                  >
+                    <span class="ulug-rail-name">{f.title}</span>
+                    <span class="ulug-rail-meta">
+                      {f.dept_count} Bölüm · {f.flagship_count} Amiral · {f.module_count} Modül
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="ulug-cat-stage">
+              {faculties.map((f, idx) => (
                 <article
-                  class="ulug-faculty-card"
+                  class="ulug-stage-panel"
                   data-ulug-faculty={f.key}
                   data-pillar={f.pillar_id}
+                  data-pillar-title={f.pillar_title}
+                  data-faculty-title={f.title}
                   data-search={f.search}
+                  hidden={idx !== 0}
                 >
-                  <div class="ulug-faculty-head">
+                  <div class="ulug-stage-head">
                     <div>
-                      <a
-                        class="ulug-faculty-title internal"
-                        href={resolveRelative(slug, f.slug as SimpleSlug)}
-                      >
-                        {f.title}
-                      </a>
-                      <p class="ulug-faculty-summary">{f.summary}</p>
+                      <span class="ulug-code-badge">{f.pillar_title}</span>
+                      <h3>
+                        <a
+                          class="ulug-stage-title-link internal"
+                          href={resolveRelative(slug, f.slug as SimpleSlug)}
+                        >
+                          {f.title} →
+                        </a>
+                      </h3>
+                      <p class="ulug-pillar-desc">{f.summary}</p>
+                    </div>
+
+                    <div class="ulug-stage-links">
+                      {f.mod_index_slug && (
+                        <a
+                          class="ulug-btn ulug-btn-secondary internal"
+                          href={resolveRelative(slug, f.mod_index_slug as SimpleSlug)}
+                        >
+                          {f.module_count} Ders Modülü
+                        </a>
+                      )}
+                      {f.mono_index_slug && (
+                        <a
+                          class="ulug-btn ulug-btn-ghost internal"
+                          href={resolveRelative(slug, f.mono_index_slug as SimpleSlug)}
+                        >
+                          {f.monograph_count} Monograf
+                        </a>
+                      )}
                     </div>
                   </div>
 
-                  <div class="ulug-faculty-badges">
-                    <span>{f.dept_count} Bölüm</span>
-                    {f.flagship_count > 0 && <span>· {f.flagship_count} Amiral</span>}
-                    {f.module_count > 0 && <span>· {f.module_count} Modül</span>}
-                    {f.monograph_count > 0 && <span>· {f.monograph_count} Monograf</span>}
-                  </div>
-
-                  <div class="ulug-dept-list">
-                    {f.disciplines.map((d, idx) => (
+                  <div class="ulug-stage-dept-grid">
+                    {f.disciplines.map((d) => (
                       <a
-                        class={`ulug-dept-chip internal${d.flagship ? " is-flagship" : ""}${idx >= 8 ? " is-collapsed-dept" : ""}`}
+                        class={`ulug-dept-card internal${d.flagship ? " is-flagship" : ""}`}
                         href={resolveRelative(slug, d.slug as SimpleSlug)}
                         data-ulug-dept=""
                         data-search={d.search}
                         data-flagship={d.flagship ? "1" : "0"}
                       >
-                        <span>{d.name}</span>
-                        {d.flagship && <span class="ulug-flag-tag">7/7</span>}
+                        <div class="ulug-dept-card-top">
+                          <span class="ulug-dept-card-name" data-ulug-dept-name="">
+                            {d.name}
+                          </span>
+                          {d.flagship && <span class="ulug-flag-tag">7/7 AMİRAL</span>}
+                        </div>
+                        <span class="ulug-dept-card-meta">
+                          {d.tier_count}/7 Kademe · {d.modules} Modül · {d.monographs} Monograf
+                        </span>
                       </a>
                     ))}
                   </div>
-
-                  {hiddenOverflow > 0 && (
-                    <button
-                      type="button"
-                      class="ulug-card-more-btn"
-                      data-ulug-expand-card=""
-                    >
-                      +{hiddenOverflow} bölüm daha
-                    </button>
-                  )}
                 </article>
-              )
-            })}
-          </div>
+              ))}
 
-          <div class="ulug-empty-state" data-ulug-empty="" hidden>
-            <p>Seçili arama ve filtre kriterlerine uyan bölüm bulunamadı.</p>
-            <button type="button" class="ulug-filter-btn" data-ulug-reset-filters="">
-              Filtreleri Sıfırla
-            </button>
+              <div class="ulug-empty-state" data-ulug-empty="" hidden>
+                <p>Seçili arama ve filtre kriterlerine uyan bölüm bulunamadı.</p>
+                <button type="button" class="ulug-filter-btn" data-ulug-reset-filters="">
+                  Filtreleri Sıfırla
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* 5. Interactive 7-Tier Protocol Explorer (00-06) */}
+        {/* 5. 6 Polymath Tracks Visual Gallery */}
+        <section class="ulug-section" id="ulug-tracks">
+          <div class="ulug-section-head">
+            <div>
+              <div class="ulug-section-kicker">Disiplinlerarası Sentez Haritaları</div>
+              <h2 class="ulug-section-title">{stats.tracks} Polimatik Öğrenme Rotası</h2>
+            </div>
+            <a
+              class="ulug-inline-link internal"
+              href={resolveRelative(slug, "06-Polimatik-Rotalar/index" as SimpleSlug)}
+            >
+              Rota İndeksi →
+            </a>
+          </div>
+
+          <div class="ulug-tracks-grid">
+            {tracks.map((tr) => (
+              <a
+                class="ulug-track-card internal"
+                href={resolveRelative(slug, tr.slug as SimpleSlug)}
+                data-ulug-track-item=""
+              >
+                <div class="ulug-track-media">
+                  <img
+                    class="ulug-track-img"
+                    src={assetSrc(slug, tr.banner)}
+                    alt={tr.banner_alt}
+                    loading="lazy"
+                  />
+                  <div class="ulug-track-scrim">
+                    <span>{tr.code}</span>
+                    <span>{tr.stop_count} DİSİPLİN DURAĞI</span>
+                  </div>
+                </div>
+                <div class="ulug-track-body">
+                  <h3 class="ulug-track-title">{tr.title}</h3>
+                  <p class="ulug-track-sub">{tr.subtitle}</p>
+                  <div class="ulug-track-stops">{tr.stops.slice(0, 3).join(" → ")}</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. Interactive 7-Tier Learning Timeline (00-06) */}
         <section class="ulug-section" id="ulug-tiers">
           <div class="ulug-section-head">
             <div>
@@ -346,7 +474,7 @@ export default (() => {
               class="ulug-inline-link internal"
               href={resolveRelative(slug, "00-Baslangic/ulug-mimarisi" as SimpleSlug)}
             >
-              Mimari Doküman →
+              Mimari Protokol →
             </a>
           </div>
 
@@ -385,7 +513,7 @@ export default (() => {
                   class="ulug-btn ulug-btn-secondary internal"
                   href={resolveRelative(slug, t.tag_slug as SimpleSlug)}
                 >
-                  Tüm Kademe {t.code} İçerikleri →
+                  Tüm Kademe {t.code} Arşivi →
                 </a>
               </div>
 
@@ -408,214 +536,190 @@ export default (() => {
           ))}
         </section>
 
-        {/* 6. 6 Polymath Tracks (Starlight Bespoke Artwork Grid) */}
-        <section class="ulug-section" id="ulug-tracks">
-          <div class="ulug-section-head">
-            <div>
-              <div class="ulug-section-kicker">Disiplinlerarası Haritalar</div>
-              <h2 class="ulug-section-title">{stats.tracks} Polimatik Öğrenme Rotası</h2>
-            </div>
-            <a
-              class="ulug-inline-link internal"
-              href={resolveRelative(slug, "06-Polimatik-Rotalar/index" as SimpleSlug)}
-            >
-              Rota İndeksi →
-            </a>
-          </div>
-
-          <div class="ulug-tracks-grid">
-            {tracks.map((tr) => (
-              <a
-                class="ulug-track-card internal"
-                href={resolveRelative(slug, tr.slug as SimpleSlug)}
-              >
-                <img
-                  class="ulug-track-img"
-                  src={assetSrc(slug, tr.banner)}
-                  alt={tr.banner_alt}
-                  loading="lazy"
-                />
-                <div class="ulug-track-body">
-                  <div class="ulug-pillar-top">
-                    <span class="ulug-code-badge">{tr.code}</span>
-                    <span class="ulug-pillar-stat-line">{tr.stop_count} durak</span>
-                  </div>
-                  <h3 class="ulug-track-title">{tr.title}</h3>
-                  <p class="ulug-track-sub">{tr.subtitle}</p>
-                  <div class="ulug-pillar-tags">
-                    {tr.stops.slice(0, 3).map((stop) => (
-                      <span class="ulug-mini-chip">{stop}</span>
-                    ))}
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        {/* 7. Amiral Showcase & 5 Code Labs Split */}
+        {/* 7. Dual Feature: Research Monographs & Code Labs */}
         <section class="ulug-section" id="ulug-labs">
-          <div class="ulug-spotlight-grid">
-            <article class="ulug-spotlight-card">
+          <div class="ulug-dual-grid">
+            <article class="ulug-feature-card">
               <img
-                class="ulug-spotlight-img"
-                src={assetSrc(slug, "ulug_samarkand_banner.png")}
-                alt="ULUĞ Semerkant Rasathanesi Amiral Bölümler"
+                class="ulug-feature-img"
+                src={assetSrc(slug, "uaos_research_library.png")}
+                alt="ULUĞ Araştırma Kütüphanesi ve Sınır Monografları"
                 loading="lazy"
               />
-              <div class="ulug-spotlight-body">
+              <div class="ulug-feature-body">
+                <div class="ulug-pillar-top">
+                  <span class="ulug-code-badge">{stats.monographs} MONOGRAF</span>
+                  <button
+                    type="button"
+                    class="ulug-inline-btn"
+                    data-ulug-monos-toggle=""
+                    aria-expanded="false"
+                  >
+                    12 Monografın Tümünü Göster
+                  </button>
+                </div>
+
                 <div>
-                  <span class="ulug-code-badge">TAM KAPSAM · {stats.flagships} BÖLÜM</span>
-                  <h3 class="ulug-pillar-title">Amiral Bölümler (7/7 Protokol)</h3>
+                  <h3 class="ulug-pillar-title">Araştırma Kütüphanesi</h3>
                   <p class="ulug-pillar-desc">
-                    00’dan 06’ya kadar tüm akademik kademelerde eksiksiz ders modülleri ve teknik monograflar içeren bayrak gemisi bölümler.
+                    Farklı fakültelerden seçilmiş ileri seviye araştırma monografları ve açık bilim incelemeleri.
                   </p>
                 </div>
-                <div class="ulug-hero-actions">
+
+                <div class="ulug-monos-grid" data-ulug-monos-grid="">
+                  {featured_monographs.map((m) => (
+                    <a
+                      class="ulug-mono-card internal"
+                      href={resolveRelative(slug, m.slug as SimpleSlug)}
+                      data-ulug-mono-item=""
+                    >
+                      <div class="ulug-pillar-top">
+                        <span class="ulug-code-badge">{m.id}</span>
+                        <span class="ulug-sample-meta">~{m.read_min} dk</span>
+                      </div>
+                      <span class="ulug-mono-title">{m.title}</span>
+                      <span class="ulug-sample-meta ulug-mono-dept">{m.dept}</span>
+                    </a>
+                  ))}
+                </div>
+
+                <div class="ulug-pillar-foot">
                   <a
-                    class="ulug-btn ulug-btn-primary internal"
-                    href={resolveRelative(slug, "tags/amiral-bolum" as SimpleSlug)}
+                    class="ulug-inline-link internal"
+                    href={resolveRelative(slug, "tags/arastirma-monografi" as SimpleSlug)}
                   >
-                    26 Amiral Bölümü Aç
-                  </a>
-                  <a
-                    class="ulug-btn ulug-btn-ghost internal"
-                    href={resolveRelative(slug, "00-Baslangic/ulug-mimarisi" as SimpleSlug)}
-                  >
-                    Mimari Standart
+                    Tüm {stats.monographs} Monografı Aç →
                   </a>
                 </div>
               </div>
             </article>
 
-            <article class="ulug-spotlight-card">
+            <article class="ulug-feature-card">
               <img
-                class="ulug-spotlight-img"
+                class="ulug-feature-img"
                 src={assetSrc(slug, "ulug_code_lab.png")}
                 alt="ULUĞ Python, Bash ve SQL Kod Laboratuvarları"
                 loading="lazy"
               />
-              <div class="ulug-spotlight-body">
-                <div>
-                  <span class="ulug-code-badge">{stats.labs} KOD LABORATUVARI</span>
-                  <h3 class="ulug-pillar-title">Uygulamalı Laboratuvarlar (Python · Bash · SQL)</h3>
+              <div class="ulug-feature-body">
+                <div class="ulug-pillar-top">
+                  <span class="ulug-code-badge">{stats.labs} LABORATUVAR · {stats.extra_docs} EK REHBER</span>
+                  <a
+                    class="ulug-inline-link internal"
+                    href={resolveRelative(slug, "07-Kod-Laboratuvarlari/index" as SimpleSlug)}
+                  >
+                    Laboratuvar İndeksi →
+                  </a>
                 </div>
+
+                <div>
+                  <h3 class="ulug-pillar-title">Kod Laboratuvarları &amp; Ek Alan Rehberleri</h3>
+                  <p class="ulug-pillar-desc">
+                    Doğrudan okunabilir Python, Bash ve SQL kaynak dosyaları ile stüdyo rehberleri.
+                  </p>
+                </div>
+
                 <div class="ulug-lab-list">
                   {labs.map((lab) => (
                     <a
                       class="ulug-lab-row internal"
                       href={resolveRelative(slug, lab.slug as SimpleSlug)}
+                      data-ulug-lab-item=""
                     >
-                      <span>{lab.title}</span>
+                      <div>
+                        <span class="ulug-lab-title">{lab.title}</span>
+                        <span class="ulug-lab-meta">{lab.dept}</span>
+                      </div>
                       <span class="ulug-code-badge">
-                        {lab.lang} ({lab.file_count})
+                        {lab.lang} · {lab.file_count} dosya
                       </span>
                     </a>
                   ))}
                 </div>
+
+                <details class="ulug-extras-details">
+                  <summary>
+                    {stats.extra_docs} Ek Alan Rehberi (Mimarlık Stüdyo, AI Hukuku, İktisat &amp; Biyoloji)
+                  </summary>
+                  <div class="ulug-extras-list">
+                    {extra_docs.map((ex) => (
+                      <a
+                        class="ulug-extra-chip internal"
+                        href={resolveRelative(slug, ex.slug as SimpleSlug)}
+                      >
+                        {ex.title}
+                      </a>
+                    ))}
+                  </div>
+                </details>
               </div>
             </article>
           </div>
         </section>
 
-        {/* 8. 12 Featured Research Monographs + 12 Extra Guides */}
-        <section class="ulug-section" id="ulug-monographs">
-          <div class="ulug-section-head">
-            <div>
-              <div class="ulug-section-kicker">Sınır Literatürü</div>
-              <h2 class="ulug-section-title">Öne Çıkan 12 Araştırma Monografı</h2>
-            </div>
-            <a
-              class="ulug-inline-link internal"
-              href={resolveRelative(slug, "tags/arastirma-monografi" as SimpleSlug)}
-            >
-              Tüm {stats.monographs} Monograf →
-            </a>
-          </div>
+        {/* 8. Atmospheric Semerkant Rasathanesi Manifesto & 16 Mental Models */}
+        <section class="ulug-manifesto-band" id="ulug-models" aria-label="Semerkant Rasathanesi ve Zihinsel Modeller">
+          <img
+            class="ulug-manifesto-bg"
+            src={assetSrc(slug, "ulug_samarkand_banner.png")}
+            alt=""
+            loading="lazy"
+          />
+          <div class="ulug-manifesto-inner">
+            {leadQuote && (
+              <div>
+                <blockquote class="ulug-manifesto-quote">“{leadQuote.quote}”</blockquote>
+                <div class="ulug-manifesto-author">— {leadQuote.author}</div>
+              </div>
+            )}
 
-          <div class="ulug-mono-grid">
-            {featured_monographs.map((m) => (
-              <a
-                class="ulug-mono-card internal"
-                href={resolveRelative(slug, m.slug as SimpleSlug)}
-              >
-                <div class="ulug-pillar-top">
-                  <span class="ulug-code-badge">{m.id}</span>
-                  <span class="ulug-sample-meta">~{m.read_min} dk</span>
-                </div>
-                <div class="ulug-mono-title">{m.title}</div>
-                <div class="ulug-sample-meta">{m.dept}</div>
-              </a>
-            ))}
-          </div>
-
-          <details class="ulug-extras-details">
-            <summary>
-              {stats.extra_docs} Ek Alan Rehberi (Mimarlık Stüdyo, AI Hukuku, İktisat &amp; Biyoloji)
-            </summary>
-            <div class="ulug-extras-list">
-              {extra_docs.map((ex) => (
-                <a
-                  class="ulug-dept-chip internal"
-                  href={resolveRelative(slug, ex.slug as SimpleSlug)}
+            <div class="ulug-section-head">
+              <div>
+                <div class="ulug-section-kicker">Epistemolojik Araç Seti</div>
+                <h2 class="ulug-section-title">{stats.mental_models} Zihinsel Model &amp; Düşünürler Panteonu</h2>
+              </div>
+              <div class="ulug-hero-actions">
+                <button
+                  type="button"
+                  class="ulug-filter-btn"
+                  data-ulug-models-toggle=""
+                  aria-expanded="false"
                 >
-                  <span>{ex.title}</span>
+                  16 Modelin Tümünü Göster
+                </button>
+                <a
+                  class="ulug-inline-link internal"
+                  href={resolveRelative(slug, "00-Baslangic/16-zihinsel-model" as SimpleSlug)}
+                >
+                  Tam Rehber →
+                </a>
+              </div>
+            </div>
+
+            <div class="ulug-models-grid" data-ulug-models-grid="">
+              {mental_models.map((mm) => (
+                <a
+                  class="ulug-model-card internal"
+                  href={resolveRelative(slug, mm.slug as SimpleSlug)}
+                >
+                  <div class="ulug-pillar-top">
+                    <span class="ulug-code-badge">{mm.code}</span>
+                    <span class="ulug-sample-meta">{mm.thinker}</span>
+                  </div>
+                  <strong>{mm.name}</strong>
+                  <span class="ulug-pillar-desc">{mm.desc}</span>
                 </a>
               ))}
             </div>
-          </details>
-        </section>
 
-        {/* 9. 16 Mental Models & Pantheon Quotes */}
-        <section class="ulug-section" id="ulug-models">
-          <div class="ulug-section-head">
-            <div>
-              <div class="ulug-section-kicker">Epistemolojik Çerçeve</div>
-              <h2 class="ulug-section-title">
-                {stats.mental_models} Zihinsel Model &amp; Düşünürler Panteonu
-              </h2>
+            <div class="ulug-quotes-grid">
+              {secondaryQuotes.map((q) => (
+                <figure class="ulug-quote-card">
+                  <blockquote>“{q.quote}”</blockquote>
+                  <figcaption>— {q.author}</figcaption>
+                </figure>
+              ))}
             </div>
-            <div class="ulug-hero-actions">
-              <button
-                type="button"
-                class="ulug-filter-btn"
-                data-ulug-models-toggle=""
-                aria-expanded="false"
-              >
-                16 Modelin Tümünü Göster
-              </button>
-              <a
-                class="ulug-inline-link internal"
-                href={resolveRelative(slug, "00-Baslangic/16-zihinsel-model" as SimpleSlug)}
-              >
-                Tam Liste →
-              </a>
-            </div>
-          </div>
-
-          <div class="ulug-models-grid" data-ulug-models-grid="">
-            {mental_models.map((mm) => (
-              <a
-                class="ulug-model-card internal"
-                href={resolveRelative(slug, mm.slug as SimpleSlug)}
-              >
-                <div class="ulug-pillar-top">
-                  <span class="ulug-code-badge">{mm.code}</span>
-                  <span class="ulug-sample-meta">{mm.thinker}</span>
-                </div>
-                <strong>{mm.name}</strong>
-                <span class="ulug-pillar-desc">{mm.desc}</span>
-              </a>
-            ))}
-          </div>
-
-          <div class="ulug-quotes-grid">
-            {quotes.map((q) => (
-              <figure class="ulug-quote-card">
-                <blockquote>“{q.quote}”</blockquote>
-                <figcaption>— {q.author}</figcaption>
-              </figure>
-            ))}
           </div>
         </section>
       </div>

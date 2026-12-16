@@ -4,13 +4,12 @@ import { FullSlug, SimpleSlug, resolveRelative } from "../util/path"
 import script from "./scripts/ulugTopNav.inline"
 
 const NAV_ITEMS: ReadonlyArray<{ label: string; slug: string }> = [
-  { label: "Ana Sayfa", slug: "index" },
+  { label: "Keşfet", slug: "index" },
   { label: "Mimari", slug: "00-Baslangic/ulug-mimarisi" },
   { label: "374 Katalog", slug: "00-Baslangic/374-disiplin-katalogu" },
-  { label: "Amiral (26)", slug: "tags/amiral-bolum" },
   { label: "Rotalar", slug: "06-Polimatik-Rotalar/index" },
-  { label: "Laboratuvar", slug: "07-Kod-Laboratuvarlari/index" },
-  { label: "Ek Rehberler", slug: "08-Ek-Alan-Rehberleri/index" },
+  { label: "Kod Lab", slug: "07-Kod-Laboratuvarlari/index" },
+  { label: "Amiral (26)", slug: "tags/amiral-bolum" },
 ]
 
 function isNavActive(currentSlug: FullSlug | undefined, targetSlug: string): boolean {
@@ -36,18 +35,19 @@ export default (() => {
             fill="none"
             aria-hidden="true"
           >
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.4" />
             <rect
-              x="6"
-              y="6"
-              width="20"
-              height="20"
-              rx="2"
+              x="7.5"
+              y="7.5"
+              width="17"
+              height="17"
+              rx="1.5"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="1.6"
               transform="rotate(45 16 16)"
             />
-            <rect x="6" y="6" width="20" height="20" rx="2" stroke="currentColor" stroke-width="1.75" />
-            <circle cx="16" cy="16" r="3.2" fill="currentColor" />
+            <rect x="7.5" y="7.5" width="17" height="17" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="16" cy="16" r="2.6" fill="currentColor" />
           </svg>
           <span class="ulug-topnav-name">ULUĞ</span>
           <span class="ulug-topnav-badge">v5.5</span>
@@ -99,6 +99,22 @@ export default (() => {
             </svg>
             <span>Bilgi Grafiği</span>
           </button>
+
+          <button
+            type="button"
+            class="ulug-nav-btn ulug-theme-btn"
+            data-ulug-toggle-theme=""
+            aria-label="Aydınlık ve karanlık tema arasında geçiş yap"
+            title="Tema değiştir"
+          >
+            <svg class="ulug-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="ulug-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
         </div>
       </nav>
     )
@@ -113,34 +129,32 @@ export default (() => {
 
 .ulug-topnav {
   position: sticky;
-  top: 0;
-  z-index: 40;
+  top: 0.65rem;
+  z-index: 45;
   width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem 1rem;
-  padding: 0.65rem 1rem;
-  margin-bottom: 1.1rem;
-  border-radius: 12px;
+  padding: 0.65rem 1.05rem;
+  margin-bottom: 1.35rem;
+  border-radius: 14px;
   border: 1px solid var(--lightgray);
   background: color-mix(in srgb, var(--light) 86%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 4px 20px rgba(15, 20, 30, 0.04);
 }
 
 .ulug-topnav-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   text-decoration: none;
   color: var(--dark);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  padding: 0.1rem 0.2rem;
   background: none !important;
-  padding: 0.15rem 0.2rem;
 }
 
 .ulug-topnav-crest {
@@ -149,8 +163,10 @@ export default (() => {
 }
 
 .ulug-topnav-name {
-  font-family: var(--headerFont);
-  font-size: 1rem;
+  font-family: var(--titleFont);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
@@ -158,18 +174,18 @@ export default (() => {
   font-family: var(--codeFont);
   font-size: 0.68rem;
   font-weight: 700;
-  padding: 0.15rem 0.45rem;
+  padding: 0.14rem 0.45rem;
   border-radius: 999px;
   border: 1px solid var(--lightgray);
-  color: var(--secondary);
-  background: var(--highlight);
+  color: var(--tertiary);
+  background: color-mix(in srgb, var(--tertiary) 10%, transparent);
 }
 
 .ulug-topnav-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.22rem;
 }
 
 .ulug-topnav-link {
@@ -177,7 +193,7 @@ export default (() => {
   font-weight: 500;
   color: var(--darkgray);
   text-decoration: none;
-  padding: 0.34rem 0.62rem;
+  padding: 0.36rem 0.65rem;
   border-radius: 8px;
   background: none !important;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -211,8 +227,8 @@ export default (() => {
   color: var(--darkgray);
   background: var(--light);
   border: 1px solid var(--lightgray);
-  border-radius: 8px;
-  padding: 0.36rem 0.65rem;
+  border-radius: 9px;
+  padding: 0.38rem 0.68rem;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
@@ -224,7 +240,7 @@ export default (() => {
 
 .ulug-nav-btn kbd {
   font-family: var(--codeFont);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   padding: 0.08rem 0.35rem;
   border-radius: 4px;
   border: 1px solid var(--lightgray);
@@ -244,9 +260,22 @@ export default (() => {
   border-color: var(--secondary);
 }
 
-@media (max-width: 900px) {
+.ulug-theme-btn {
+  padding: 0.38rem 0.5rem;
+}
+
+:root[saved-theme="dark"] .ulug-theme-btn .ulug-moon {
+  display: none;
+}
+
+:root:not([saved-theme="dark"]) .ulug-theme-btn .ulug-sun {
+  display: none;
+}
+
+@media (max-width: 960px) {
   .ulug-topnav {
-    padding: 0.55rem 0.7rem;
+    top: 0.35rem;
+    padding: 0.55rem 0.75rem;
   }
   .ulug-topnav-links {
     order: 3;

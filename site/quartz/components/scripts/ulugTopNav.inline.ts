@@ -1,6 +1,7 @@
 document.addEventListener("nav", () => {
   const searchTriggers = document.querySelectorAll<HTMLButtonElement>("[data-ulug-open-search]")
   const graphTriggers = document.querySelectorAll<HTMLButtonElement>("[data-ulug-open-graph]")
+  const themeTriggers = document.querySelectorAll<HTMLButtonElement>("[data-ulug-toggle-theme]")
 
   const handleOpenSearch = (ev: Event) => {
     ev.preventDefault()
@@ -20,6 +21,16 @@ document.addEventListener("nav", () => {
     }
   }
 
+  const handleToggleTheme = (ev: Event) => {
+    ev.preventDefault()
+    const nativeToggle =
+      document.querySelector<HTMLButtonElement>(".sidebar .darkmode") ??
+      document.querySelector<HTMLButtonElement>(".darkmode")
+    if (nativeToggle) {
+      nativeToggle.click()
+    }
+  }
+
   for (const btn of searchTriggers) {
     btn.addEventListener("click", handleOpenSearch)
     window.addCleanup(() => btn.removeEventListener("click", handleOpenSearch))
@@ -28,5 +39,10 @@ document.addEventListener("nav", () => {
   for (const btn of graphTriggers) {
     btn.addEventListener("click", handleOpenGraph)
     window.addCleanup(() => btn.removeEventListener("click", handleOpenGraph))
+  }
+
+  for (const btn of themeTriggers) {
+    btn.addEventListener("click", handleToggleTheme)
+    window.addCleanup(() => btn.removeEventListener("click", handleToggleTheme))
   }
 })
