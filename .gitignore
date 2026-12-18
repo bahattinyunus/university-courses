@@ -9,6 +9,8 @@ Thumbs.db
 Desktop.ini
 
 # Editor Files
+# Visual Studio local state
+.vs/
 .vscode/
 .idea/
 *.swp
