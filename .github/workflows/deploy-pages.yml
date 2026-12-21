@@ -1,0 +1,74 @@
+name: Publish UAOS at university-courses
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout UAOS source
+        uses: actions/checkout@v4
+        with:
+          repository: bahattinyunus/solopreneur-ai-knowledge-os
+          ref: main
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Regenerate catalogue
+        run: python web/scripts/generate-catalog.py
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - name: Install dependencies
+        working-directory: web
+        run: bun install --frozen-lockfile
+      - name: Build for university-courses
+        working-directory: web
+        env:
+          GITHUB_PAGES_BASE: /university-courses/
+        run: bun run build
+      - name: Verify static output
+        working-directory: web/dist/client
+        run: |
+          test -f index.html
+          test -f 404.html
+          test -f fakulteler/index.html
+          test "$(find . -name index.html | wc -l)" -ge 3000
+          test "$(find oku -name index.html | wc -l)" -ge 2600
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist/client
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
