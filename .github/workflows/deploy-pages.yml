@@ -1,4 +1,4 @@
-name: Publish UAOS at university-courses
+name: Publish ZEHRA at university-courses
 
 on:
   push:
@@ -20,10 +20,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout UAOS source
+      - name: Checkout ZEHRA source
         uses: actions/checkout@v4
         with:
-          repository: bahattinyunus/solopreneur-ai-knowledge-os
+          repository: bahattinyunus/zehra-university
           ref: main
           persist-credentials: false
       - name: Set up Python
@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Regenerate catalogue
-        run: python web/scripts/generate-catalog.py
+        run: python apps/web/scripts/generate-catalog.py
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -41,27 +41,35 @@ jobs:
         with:
           bun-version: '1.4.5'
       - name: Install dependencies
-        working-directory: web
+        working-directory: apps/web
         run: bun install --frozen-lockfile
       - name: Build for university-courses
-        working-directory: web
+        working-directory: apps/web
         env:
           GITHUB_PAGES_BASE: /university-courses/
         run: bun run build
+      - name: Ship lesson illustrations with the site
+        run: |
+          mkdir -p apps/web/dist/client/gorsel
+          cp assets/lessons/*.webp apps/web/dist/client/gorsel/
+          echo "Lesson illustrations: $(ls apps/web/dist/client/gorsel | wc -l)"
       - name: Verify static output
-        working-directory: web/dist/client
+        working-directory: apps/web/dist/client
         run: |
           test -f index.html
           test -f 404.html
           test -f fakulteler/index.html
-          test "$(find . -name index.html | wc -l)" -ge 3000
-          test "$(find oku -name index.html | wc -l)" -ge 2600
+          test "$(ls gorsel | wc -l)" -ge 1000
+          test "$(find . -name index.html | wc -l)" -ge 3200
+          test "$(find oku -name index.html | wc -l)" -ge 2500
+      - name: Write sitemap.xml and point robots.txt at it
+        run: python apps/web/scripts/generate-sitemap.py apps/web/dist/client "https://bahattinyunus.github.io/university-courses/"
       - name: Set up Pages
         uses: actions/configure-pages@v5
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: web/dist/client
+          path: apps/web/dist/client
   deploy:
     needs: build
     runs-on: ubuntu-latest
