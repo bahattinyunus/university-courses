@@ -2,9 +2,6 @@
 
 # university-courses
 
-> *“İnsan bu dünyaya ilim ve dua vasıtasıyla tekemmül etmek için gelmiştir.”*  
-> — **Bediüzzaman Said Nursî**
-
 **ZEHRA (Zihinsel Etkileşim, Hakikat ve Rehberlik Atlası)** web portalının `university-courses` adresindeki otomatik GitHub Pages yayın deposu.
 
 [![Canlı Site](https://img.shields.io/badge/Canl%C4%B1%20Site-bahattinyunus.github.io%2Funiversity--courses-0B1020?style=flat-square&logo=githubpages&logoColor=E8B84B)](https://bahattinyunus.github.io/university-courses/)
