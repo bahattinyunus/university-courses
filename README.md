@@ -190,3 +190,10 @@ university-courses/
 ```
 
 > **Not:** Müfredatın tamamı ve web arayüzü kaynak kodu [`bahattinyunus/zehra-university`](https://github.com/bahattinyunus/zehra-university) deposunda tutulmaktadır.
+
+---
+
+<p align="center">
+  <em>“İnsan bu dünyaya ilim ve dua vasıtasıyla tekemmül etmek için gelmiştir.”</em><br>
+  <sub>— Bediüzzaman Said Nursî</sub>
+</p>
