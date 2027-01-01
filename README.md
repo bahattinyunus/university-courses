@@ -7,6 +7,7 @@
 [![Canlı Site](https://img.shields.io/badge/Canl%C4%B1%20Site-bahattinyunus.github.io%2Funiversity--courses-0B1020?style=flat-square&logo=githubpages&logoColor=E8B84B)](https://bahattinyunus.github.io/university-courses/)
 [![Kaynak Depo](https://img.shields.io/badge/Kaynak%20Depo-zehra--university-0B1020?style=flat-square&logo=github&logoColor=38BDF8)](https://github.com/bahattinyunus/zehra-university)
 [![Yayın Döngüsü](https://img.shields.io/badge/GitHub%20Actions-Saatlik%20Y%C3%B6netilen%20Yay%C4%B1n-0B1020?style=flat-square&logo=githubactions&logoColor=38BDF8)](.github/workflows/deploy-pages.yml)
+[![Dalga 5](https://img.shields.io/badge/Dalga%205-2.464%20Ders%20%C2%B7%20100%20Test-0B1020?style=flat-square&color=7fd1c6&labelColor=0B1020)](https://github.com/bahattinyunus/zehra-university/blob/main/CHANGELOG.md)
 
 [Canlı Portalı Aç](https://bahattinyunus.github.io/university-courses/) · [Kaynak Depoyu İncele](https://github.com/bahattinyunus/zehra-university) · [Yayın İş Akışı](.github/workflows/deploy-pages.yml)
 
@@ -16,118 +17,84 @@
 
 ## Genel Bakış
 
-Bu depo, [`bahattinyunus/zehra-university`](https://github.com/bahattinyunus/zehra-university) kaynak deposunda tutulan **ZEHRA (Zihinsel Etkileşim, Hakikat ve Rehberlik Atlası)** açık bilgi ve araştırma atlasını derleyip [`https://bahattinyunus.github.io/university-courses/`](https://bahattinyunus.github.io/university-courses/) adresinde statik bir web portalı olarak yayınlamak için yapılandırılmıştır.
+Bu depo, [`bahattinyunus/zehra-university`](https://github.com/bahattinyunus/zehra-university) kaynak deposunda tutulan **ZEHRA (Zihinsel Etkileşim, Hakikat ve Rehberlik Atlası)** açık bilgi ve araştırma atlasını derleyip [`https://bahattinyunus.github.io/university-courses/`](https://bahattinyunus.github.io/university-courses/) adresinde statik bir web portalı olarak yayınlar.
 
-İçerik üretimi ve müfredat kaynak dosyaları ana kaynak depoda yaşar; bu depo ise GitHub Actions üzerinden saatlik olarak ve `main` dalına yapılan güncellemelerde kataloğu yeniden üretir, statik siteyi derler, çıktı bütünlüğünü doğrular ve GitHub Pages üzerine dağıtır.
+İçerik üretimi, doğrulama testleri ve web/mobil uygulama kaynak kodu ana kaynak depoda yaşar; bu depo ise GitHub Actions üzerinden saatlik olarak ve `main` dalına yapılan güncellemelerde kataloğu yeniden üretir, statik siteyi derler, tüm çıktı ve sayfa bütünlüğü eşiklerini doğrular ve GitHub Pages üzerine dağıtır.
 
 ---
 
-## Ekosistem Ölçeği (Sayılarla UAOS)
+## Ekosistem Ölçeği (Sayılarla ZEHRA)
 
-Aşağıdaki metrikler yerel katalog verisinden (`site/public/data/catalog.json`) doğrulanmıştır:
+Aşağıdaki metrikler [`bahattinyunus/zehra-university`](https://github.com/bahattinyunus/zehra-university) (`assets/curriculum_index.json`, `CHANGELOG.md` ve Dalga 5 CI doğrulamaları) üzerinden doğrulanmıştır:
 
 | Kategori | Sayı | Detay |
 | --- | ---: | --- |
-| **Akademik Sütun** | `5` | Fen, Sağlık, Sosyal, Sanat/Medeniyet, Mesleki/Polimatik |
-| **Kapsayıcı Alan / Fakülte** | `21` | Portalda **13** Lisans Fakültesi + **5** Meslek Yüksekokulu |
-| **Toplam Disiplin** | `374` | **237** Lisans · **72** Ön Lisans · **65** Özel Araştırma & Polimatik |
-| **Toplam Modül** | `2.618` | **2.558** ders modülü · **60** teknik monografi |
-| **Amiral Rehber** | `374` | Her disiplin için çekirdek yönlendirme rehberi |
-| **Uzmanlık İzi** | `6` | Disiplinlerarası stratejik odak yolu |
-| **Kod Laboratuvarı** | `5` | Uygulamalı algoritmik ve hesaplamalı çalışma ortamı |
-| **Zihinsel Model** | `16` | Karar alma ve sistem düşüncesi çerçevesi |
-| **Ek Derinlik Dokümanı** | `12` | Hukuk, iktisat, biyoloji ve mimarlık odaklı referanslar |
-| **Toplam Sayfa** | `5.796` | `5.789` arşiv dosyası · `2.618` katman sayfası · `66` kod dosyası |
-| **Külliyat Kaydı** | `16.686` | Aşağıdaki açık akademik kaynaklardan derlenen kayıtlar |
+| **Fakülte ve Birim** | `19` | Tüm birimlerde tam `7/7` kademe ve araştırma monografı kapsamı |
+| **Bölüm ve Alan** | `360` | Tamamı `00–06` yedi kademeli standart müfredat düzeninde |
+| **Toplam Kademe** | `2.520` | `2.520` kademe `README.md` dizini |
+| **Ders Modülü** | `2.464` | **450 kelime altı: `0`** (min `451` kelime) · **`0` yapısal hata / `0` editoryal öneri** |
+| **Araştırma Monografı** | `60` | 19 birimin tamamında en az 1 ileri teknik monograf |
+| **İnteraktif Bilgi Testi** | `100` | **`400` çoktan seçmeli soru** · **`19/19` birimde aktif kapsam** (Hukuk, Fen, Mimarlık, İletişim, İlahiyat `%100`) |
+| **Görsel Atlas** | `1.295` | Derslere yerleştirilmiş `1.386` kavram görseli ve künyeli odak notu |
+| **Kavram Dosyası & Sözlük** | `360` | Her bölüm için `KAVRAM_DOSYASI.md` · `1.295` kavram sözlüğü maddesi |
+| **Güncel Literatür (2020+)** | `3.316` | `332` bölüm için en çok atıf alan güncel çalışmalar (OpenAlex, CC0) |
+| **Kurucu Çalışmalar** | `3.318` | `332` bölüm için 2020 öncesi en çok atıf alan temel çalışmalar |
+| **Açık Erişimli Derlemeler** | `2.248` | `296` bölüm için 2015+ açık erişimli derleme makaleler |
+| **Bağlantı & Birim Testi** | `46.363` | `6.221` Markdown dosyasında **`0` kırık link** · `92/92` Python birim testi `OK` |
 
-<details>
-<summary><strong>Külliyat Kaynak Dağılımı</strong></summary>
+---
 
-| Açık Kaynak | Kayıt / Öğe Sayısı |
-| --- | ---: |
-| OpenAlex Konuları | `4.516` |
-| OpenAlex Makaleleri | `4.200` |
-| OpenLibrary Kitapları | `2.792` |
-| MIT OpenCourseWare Dersleri | `2.585` |
-| arXiv Makaleleri | `1.794` |
-| Külliyat Görselleri | `899` |
-| Wikipedia Makaleleri | `669` |
-| Teknik Diyagramlar | `180` |
-| OpenStax Kitapları | `130` |
-| Polimat Profilleri | `66` |
+## 19 Fakülte ve Birim Dağılımı
+
+<details open>
+<summary><strong>Birim Bazlı Bölüm, Modül ve Monograf Tablosu (360 Bölüm · 2.464 Modül · 60 Monograf)</strong></summary>
+
+| Birim / Fakülte | Bölüm | Ders Modülü | Monograf |
+| --- | ---: | ---: | ---: |
+| **Mühendislik Fakültesi** (`muhendislik_fakultesi`) | `47` | `315` | `14` |
+| **Fen Fakültesi** (`fen_fakultesi`) | `11` | `71` | `6` |
+| **Edebiyat Fakültesi** (`edebiyat_fakultesi`) | `30` | `205` | `5` |
+| **İktisadi ve İdari Bilimler Fakültesi** (`iktisadi_ve_idari_bilimler_fakultesi`) | `20` | `139` | `2` |
+| **Hukuk Fakültesi** (`hukuk_fakultesi`) | `2` | `13` | `1` |
+| **Eğitim Fakültesi** (`egitim_fakultesi`) | `16` | `110` | `2` |
+| **Tıp ve Sağlık Bilimleri Fakülteleri** (`tip_ve_saglik_bilimleri`) | `18` | `124` | `3` |
+| **Mimarlık Fakültesi** (`mimarlik_fakultesi`) | `6` | `40` | `2` |
+| **Güzel Sanatlar Fakültesi ve Konservatuvar** (`guzel_sanatlar_fakultesi`) | `16` | `110` | `2` |
+| **İletişim Fakültesi** (`iletisim_fakultesi`) | `5` | `34` | `1` |
+| **İlahiyat Fakültesi** (`ilahiyat_fakultesi`) | `1` | `6` | `1` |
+| **Ziraat Fakültesi** (`ziraat_fakultesi`) | `12` | `82` | `2` |
+| **Spor Bilimleri Fakültesi** (`spor_bilimleri_fakultesi`) | `8` | `54` | `2` |
+| **Turizm Fakültesi** (`turizm_fakultesi`) | `7` | `48` | `1` |
+| **Meslek Yüksekokulları (Ön Lisans)** (`meslek_yuksekokullari`) | `73` | `509` | `2` |
+| **Savunma ve Güvenlik Bilimleri** (`savunma_ve_guvenlik_bilimleri`) | `14` | `97` | `1` |
+| **Disiplinlerarası Alanlar ve Yeni Teknolojiler** (`disiplinlerarasi_alanlar`) | `48` | `330` | `8` |
+| **Sertifika Programları** (`sertifika_programlari`) | `12` | `82` | `2` |
+| **Ortak Dersler ve Yetkinlikler** (`ortak_dersler_ve_yetkinlikler`) | `14` | `95` | `3` |
+| **Toplam** | **`360`** | **`2.464`** | **`60`** |
 
 </details>
 
 ---
 
-## 5 Akademik Sütun
+## 00–06 Yedi Kademeli Müfredat Mimarisi
 
-| Kod | Sütun | Odak Alanı | Disiplin | Modül | Monografi |
-| :---: | --- | --- | ---: | ---: | ---: |
-| `01` | **Fen, Mühendislik ve Teknoloji** | Temel bilimler, ileri mühendislik, savunma teknolojileri ve sınır Ar-Ge | `121` | `819` | `28` |
-| `02` | **Sağlık, Yaşam ve Doğa Bilimleri** | Klinik tıp, sağlık bilimleri, tarım, biyosistem ve spor kinetiği | `46` | `315` | `7` |
-| `03` | **Sosyal Bilimler, Hukuk ve Eğitim** | İktisat, hukuk kuramı, siyaset, iletişim ve pedagojik bilimler | `61` | `418` | `9` |
-| `04` | **Mimarlık, Sanat, Dil ve Medeniyet** | Mimarlık, güzel sanatlar, dünya edebiyatı, ilahiyat ve gastronomi | `48` | `328` | `8` |
-| `05` | **Mesleki Eğitim, Polimatik ve Kariyer** | Ön lisans programları, endüstriyel sertifikalar, epistemik sistemler ve meta-zihin | `98` | `678` | `8` |
+Her bölüm, temelden ustalığa ve endüstriyel standartlara uzanan 7 kademeli tek tip bir müfredat yapısını izler:
 
----
-
-## 13 Lisans Fakültesi & 5 Meslek Yüksekokulu
-
-<details>
-<summary><strong>Fakülte ve MYO Listesini Göster (Toplam 309 Üniversite Disiplini)</strong></summary>
-
-### Lisans Fakülteleri (`F01`–`F13`)
-
-| Kod | Fakülte | Bölüm Sayısı | Modül | Monografi |
-| :---: | --- | ---: | ---: | ---: |
-| `F01` | Bilişim ve Yapay Zeka Fakültesi | `11` | `73` | `4` |
-| `F02` | Mühendislik Fakültesi | `54` | `368` | `10` |
-| `F03` | Tıp ve Sağlık Bilimleri Fakültesi | `30` | `207` | `3` |
-| `F04` | Fen Bilimleri Fakültesi | `12` | `79` | `5` |
-| `F05` | İktisadi ve İdari Bilimler Fakültesi | `19` | `132` | `1` |
-| `F06` | Hukuk ve Siyasal Bilgiler Fakültesi | `11` | `74` | `3` |
-| `F07` | İnsan ve Toplum Bilimleri Fakültesi | `17` | `115` | `4` |
-| `F08` | Eğitim Fakültesi | `16` | `110` | `2` |
-| `F09` | Mimarlık ve Tasarım Fakültesi | `15` | `103` | `2` |
-| `F10` | Güzel Sanatlar ve İletişim Fakültesi | `12` | `81` | `3` |
-| `F11` | Dil ve Edebiyat Fakültesi | `17` | `117` | `2` |
-| `F12` | Tarım ve Doğa Bilimleri Fakültesi | `8` | `54` | `2` |
-| `F13` | Spor, Turizm ve Gastronomi Fakültesi | `15` | `102` | `3` |
-
-### Meslek Yüksekokulları (`M01`–`M05`)
-
-| Kod | Meslek Yüksekokulu | Program Sayısı | Modül | Monografi |
-| :---: | --- | ---: | ---: | ---: |
-| `M01` | Sağlık Hizmetleri MYO | `18` | `126` | `0` |
-| `M02` | Teknik Bilimler ve Bilişim MYO | `17` | `117` | `2` |
-| `M03` | Ulaştırma, Havacılık ve Denizcilik MYO | `9` | `63` | `0` |
-| `M04` | Sosyal Bilimler, Adalet ve Güvenlik MYO | `16` | `112` | `0` |
-| `M05` | Tarım, Gıda ve Doğa MYO | `12` | `84` | `0` |
-
-</details>
+| Katman | Aşama | Kapsam | Çıktı |
+| :---: | --- | --- | --- |
+| `00` | **Akademik Hazırlık ve Dil** | Temel kavramlar, matematiksel ve kavramsal dil, epistemolojik çerçeve | Kavram haritası ve temel terminoloji hakimiyeti |
+| `01` | **Temel Bilimler ve Seminerler** | Giriş düzeyi çekirdek ilkeler, kurucu teoriler ve başlangıç problemleri | Temel problem çözme ve literatüre giriş becerisi |
+| `02` | **Alan Dersleri ve Pratik** | Orta düzey sistem analizi, çekirdek yöntemler, kod/hesap laboratuvarları ve interaktif bilgi testleri | Disiplinin ana araç setiyle bağımsız çözüm üretme |
+| `03` | **Seçmeli ve İleri Uygulama** | İleri uzmanlık alanları, ödünleşim analizi ve proje tasarımı | Karmaşık vakalarda ileri analiz ve mimari tasarım |
+| `04` | **Araştırma ve Bitirme** | Araştırma metodolojisi, deney/vaka tasarımı ve bitirme projesi | Uçtan uca doğrulanmış uygulama ve proje portföyü |
+| `05` | **Lisansüstü ve Akademik Kariyer** | Güncel araştırma sınırları, makale sentezi ve açık problemler | Özgün araştırma önerisi ve teknik monograf sentezi |
+| `06` | **Sertifikasyon ve Endüstriyel Standartlar** | Uluslararası standartlar, uyum, denetim ve kariyer merdiveni | Savunulabilir kapsamlı sentez ve mesleki referans rehber |
 
 ---
 
-## 00–06 Yedi Katmanlı Müfredat Mimarisi
+## Öğrenme Rotaları ve Zihinsel Modeller
 
-Her disiplin, temelden ustalığa ve endüstriyel standartlara uzanan 7 aşamalı tek tip bir müfredat yapısını izler:
-
-| Katman | Aşama | Kapsam | Çıktı | Modül |
-| :---: | --- | --- | --- | ---: |
-| `00` | **Akademik Hazırlık ve Dil** | Temel kavramlar, matematiksel ve kavramsal dil, epistemolojik çerçeve | Kavram haritası ve temel terminoloji hakimiyeti | `374` |
-| `01` | **Temel Bilimler ve Seminerler** | Giriş düzeyi çekirdek ilkeler, kurucu teoriler ve başlangıç problemleri | Temel problem çözme ve literatüre giriş becerisi | `374` |
-| `02` | **Alan Dersleri ve Pratik** | Orta düzey sistem analizi, çekirdek yöntemler ve yapısal modeller | Disiplinin ana araç setiyle bağımsız çözüm üretme | `374` |
-| `03` | **Seçmeli ve İleri Uygulama** | İleri uzmanlık alanları, derin kuramsal çerçeveler ve optimizasyon | Karmaşık vakalarda ileri analiz ve mimari tasarım | `374` |
-| `04` | **Araştırma ve Bitirme** | Uygulamalı laboratuvarlar, gerçek dünya projeleri, vaka analizleri ve prototipleme | Uçtan uca doğrulanmış uygulama ve proje portföyü | `314` |
-| `05` | **Lisansüstü ve Akademik Kariyer** | Güncel araştırma sınırları, makale sentezi, açık problemler ve metodoloji | Özgün araştırma önerisi ve teknik monograf sentezi | `374` |
-| `06` | **Sertifikasyon ve Endüstriyel Standartlar** | Bitirme tezi, disiplinlerarası sentez, standartlar ve mesleki ustalık | Savunulabilir kapsamlı sentez çalışması ve referans rehber | `374` |
-
----
-
-## Uzmanlık İzleri, Kod Laboratuvarları ve Zihinsel Modeller
-
-### 6 Uzmanlık İzi
+### 6 Disiplinlerarası Öğrenme Rotası
 - Yapay Zeka & Bilişsel Sistemler
 - Uzay, Havacılık & İleri Enerji
 - Siber Egemenlik & Stratejik Savunma
@@ -135,28 +102,30 @@ Her disiplin, temelden ustalığa ve endüstriyel standartlara uzanan 7 aşamal�
 - Solopreneur Kaldıraç & Fintek
 - Medeniyet, Estetik & Mekân
 
-### 5 Uygulamalı Kod Laboratuvarı
-- Algoritma & Arama Laboratuvarı
-- Betik Diller, Bash & Otomasyon Laboratuvarı
-- Veri Tabanı & SQL Sorgu Laboratuvarı
-- Görüntü İşleme & Bilgisayarlı Görü Laboratuvarı
-- Fizik Hesaplamaları Kod Laboratuvarı
-
 ### 16 Zihinsel Model
-`First Principles (İlk İlkeler)` · `Second-Order Thinking` · `Inversion (Tersine Çevirme)` · `Systems Thinking` · `Occam's Razor` · `Antifragility (Antikırılganlık)` · `Pareto İlkesi (80/20)` · `Circle of Competence` · `Bayesian Updating` · `Game Theory & Nash Dengesi` · `Entropi & Termodinamik` · `Lindy Etkisi` · `Harita Bölge Değildir` · `Chesterton'ın Çiti` · `Kaldıraç & Bileşik Etki` · `Yanlışlanabilirlik`
+`İlk İlkeler` · `İkinci Derece Düşünme` · `Tersine Çevirme` · `Sistem Düşüncesi` · `Ockham'ın Usturası` · `Antikırılganlık` · `Pareto İlkesi (80/20)` · `Yetkinlik Çemberi` · `Bayesci Güncelleme` · `Oyun Kuramı & Nash Dengesi` · `Entropi & Termodinamik Sınır` · `Lindy Etkisi` · `Harita Bölge Değildir` · `Chesterton'ın Çiti` · `Kaldıraç ve Bileşik Etki` · `Yanlışlanabilirlik`
+
+---
+
+## Dalga 2–5 İçerik ve Portal Geliştirmeleri
+
+- **Dalga 2:** 201 ders modülü genişletildi (`0` editoryal öneri) ve 24 yeni interaktif bilgi testi eklendi.
+- **Dalga 3:** En kısa 200 ders uzun makale biçimine çıkarıldı (`400 kelime altı: 0`).
+- **Dalga 4:** 208 ders uzun makale biçimine çıkarıldı (`430 kelime altı: 0`) ve 25 yeni test eklendi (`60 bölüm / 240 soru`).
+- **Dalga 5 (Güncel):** En kısa 210 ders disipline özgü tarihsel/yöntemsel/kurumsal çerçeve, çözümlü örnek, kavram yanılgıları ve ipuçlu öz değerlendirme sorularıyla genişletildi (**`450 kelime altı: 0`**, min `451`, genişletilenlerde ort. `887` kelime). **40 yeni interaktif bilgi testi** eklenerek toplam **`100 bölüm / 400 soru` (`19/19` birim)** kapsamına ulaşıldı.
 
 ---
 
 ## Otomatik Yayın Hattı (GitHub Pages CI/CD)
 
-[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) iş akışı aşağıdaki hattı uçtan uca otomatik çalıştırır:
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) iş akışı aşağıdaki hattı `zehra-university` kaynak deposuyla tam doğrulama paritesinde çalıştırır:
 
 ```mermaid
 flowchart LR
     A["Kaynak Depo\nzehra-university"] --> B["Python 3.11\napps/web/scripts/generate-catalog.py"]
     B --> C["Node 22 + Bun 1.4.5\nbun run build"]
-    C --> D["Görseller + Doğrulama\n3.200+ / 2.500+ sayfa"]
-    D --> E["GitHub Pages\n/university-courses/"]
+    C --> D["Görseller + Tam Doğrulama\n3.200+ sayfa · 2.500+ ders · ≤50k dosya"]
+    D --> E["Sitemap & Robots\nGitHub Pages /university-courses/"]
 ```
 
 - **Tetikleyiciler:** `main` dalına push, manuel `workflow_dispatch` ve saatlik zamanlayıcı (`cron: '23 * * * *'`).
@@ -165,10 +134,9 @@ flowchart LR
 - **Derleme:** Node.js `22` ve Bun `1.4.5` ile `apps/web/` dizininde `bun install --frozen-lockfile` ardından `GITHUB_PAGES_BASE=/university-courses/ bun run build` çalıştırılır.
 - **Ders Görselleri:** `assets/lessons/*.webp` dosyaları `apps/web/dist/client/gorsel/` dizinine kopyalanır.
 - **Statik Çıktı Doğrulaması (`apps/web/dist/client`):**
-  - `index.html`, `404.html` ve `fakulteler/index.html` dosyalarının varlığı
-  - En az `1.000` adet ders görseli (`gorsel/`)
-  - En az `3.200` adet `index.html` sayfası
-  - En az `2.500` adet `oku/.../index.html` okuma sayfası
+  - Temel rotalar ve varlıklar: `index.html`, `404.html`, `atlas/index.html`, `arastirma/index.html`, `fakulteler/index.html`, `bolumler/index.html`, `rotalar/index.html`, `masam/index.html`, `yardimci/index.html`, `sozluk/index.html`, `tekrar/index.html`, `gizlilik/index.html`, `uygulama/index.html`, `panel/index.html`, `manifest.webmanifest`, `app-icon-512.png`
+  - Eşik kontrolleri: en az `1.000` ders görseli (`gorsel/`), en az `3.200` `index.html` sayfası, en az `2.500` `oku/.../index.html` okuma sayfası
+  - Bütçe kontrolleri: toplam dosya sayısı `<= 50.000`, toplam çıktı boyutu `<= 3 GiB` (`3.221.225.472` bayt)
 - **Site Haritası & Dağıtım:** `apps/web/scripts/generate-sitemap.py` ile `sitemap.xml` ve `robots.txt` üretilir; ardından `actions/configure-pages@v5`, `actions/upload-pages-artifact@v3` ve `actions/deploy-pages@v4` ile GitHub Pages üzerinde yayınlanır.
 
 ---
@@ -182,11 +150,11 @@ university-courses/
 ├── .github/
 │   └── workflows/
 │       └── deploy-pages.yml   # Saatlik ve push tetiklemeli GitHub Pages yayın hattı
-├── README.md                  # Depo ve UAOS portal dokümantasyonu
+├── README.md                  # Depo ve ZEHRA ekosistem dokümantasyonu
 └── test.txt                   # Açılış notu
 ```
 
-> **Not:** Müfredatın tamamı ve web arayüzü kaynak kodu [`bahattinyunus/zehra-university`](https://github.com/bahattinyunus/zehra-university) deposunda tutulmaktadır.
+> **Not:** Müfredatın tamamı ve web/mobil arayüz kaynak kodu [`bahattinyunus/zehra-university`](https://github.com/bahattinyunus/zehra-university) deposunda tutulmaktadır.
 
 ---
 

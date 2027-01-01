@@ -57,11 +57,33 @@ jobs:
         working-directory: apps/web/dist/client
         run: |
           test -f index.html
+          test -f atlas/index.html
+          test -f arastirma/index.html
+          test "$(ls gorsel | wc -l)" -ge 1000
           test -f 404.html
           test -f fakulteler/index.html
-          test "$(ls gorsel | wc -l)" -ge 1000
-          test "$(find . -name index.html | wc -l)" -ge 3200
-          test "$(find oku -name index.html | wc -l)" -ge 2500
+          test -f bolumler/index.html
+          test -f rotalar/index.html
+          test -f masam/index.html
+          test -f yardimci/index.html
+          test -f sozluk/index.html
+          test -f tekrar/index.html
+          test -f gizlilik/index.html
+          test -f uygulama/index.html
+          test -f manifest.webmanifest
+          test -f app-icon-512.png
+          test -f panel/index.html
+          pages=$(find . -name index.html | wc -l)
+          echo "Prerendered pages: $pages"
+          test "$pages" -ge 3200
+          lessons=$(find oku -name index.html | wc -l)
+          echo "Prerendered lessons: $lessons"
+          test "$lessons" -ge 2500
+          files=$(find . -type f | wc -l)
+          bytes=$(du -sb . | cut -f1)
+          echo "Output files: $files; bytes: $bytes"
+          test "$files" -le 50000
+          test "$bytes" -le 3221225472
       - name: Write sitemap.xml and point robots.txt at it
         run: python apps/web/scripts/generate-sitemap.py apps/web/dist/client "https://bahattinyunus.github.io/university-courses/"
       - name: Set up Pages
